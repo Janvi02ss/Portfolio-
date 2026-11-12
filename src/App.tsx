@@ -13,37 +13,34 @@ export function App() {
   const [data] = useState(initialPortfolioData);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans selection:bg-purple-100 selection:text-purple-900">
-      {/* Navigation Header with Resume button and Contact link */}
+    <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-[#0F172A] font-sans selection:bg-purple-100 selection:text-purple-900">
+      {/* 1. Header Navigation with Section Highlights & Resume PDF */}
       <Header />
 
       <main className="flex-1">
-        {/* 1. Hero with centered portrait, waving hand animation, UI/UX code badge, and moving interactive toolkit */}
+        {/* 2. Hero Section: Refined Portrait, Animated Cursor, Workspace Artifacts, Balanced Typography & Curious About */}
         <Hero />
 
-        {/* 2. About Me Section (Colorful, highlighted, UI/UX & Graphic design pillars) */}
-        <About
-          quote={data.about.quote}
-          paragraphs={data.about.paragraphs}
-        />
+        {/* 3. About Me Section: FigJam Progressive Typewriter Quote & Interactive Skills Orbit */}
+        <About quote={data.about.quote} />
 
-        {/* 3. Work Experience (All 3 experiences) */}
+        {/* 4. Work Experience Section: Clean Editorial Timeline without Warnings */}
         <Experience experiences={data.experience} />
 
-        {/* 4. Education & Achievements */}
+        {/* 5. Education & Leadership Section: Actual Credentials without High School or Reference Labels */}
         <EducationAchievements
           education={data.education}
           achievements={data.achievements}
         />
 
-        {/* 5. Selected Work (Projects coming soon placeholder) */}
+        {/* 6. Selected Work Section: Disciplined Project Grid & Destination Links */}
         <ProjectsPlaceholder />
 
-        {/* 6. Contact Section (Direct contact channels only, animated cards, resume download, revived per user request) */}
+        {/* 7. Contact Section: Editorial Intro Quote, Direct Contact Channels & Copy Toast */}
         <Contact />
       </main>
 
-      {/* Footer */}
+      {/* 8. Footer: Back-to-top & Verified Links */}
       <Footer />
     </div>
   );

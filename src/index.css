@@ -5,137 +5,123 @@
     --color-dark: #0F172A;
     --color-dark-surface: #1E293B;
     --color-light: #FFFFFF;
-    --color-bg: #F8FAFC;
-    --color-accent-purple: #7C3AED;
-    --color-accent-violet: #8B5CF6;
+    --color-bg: #FAFAF9;
+    --color-accent-violet: #7C3AED;
+    --color-accent-lavender: #DDD6FE;
     --color-border: #E2E8F0;
   }
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #F8FAFC;
+    background-color: #FAFAF9;
     color: #0F172A;
     overflow-x: hidden;
   }
 
-  /* Poppins Bold Capitalized Headings as requested */
+  /* Poppins Bold Capitalized Headings as previously configured */
   h1, h2, h3, .font-poppins {
     font-family: 'Poppins', sans-serif;
     text-transform: uppercase;
   }
 
-  /* Italic editorial font for About Me */
-  .font-about-italic {
+  /* Editorial Serif for Quote */
+  .font-editorial, .font-about-italic {
     font-family: 'Lora', Georgia, serif;
     font-style: italic;
   }
 }
 
-/* Custom scrollbar in crisp slate and vibrant purple */
+/* Custom scrollbar in crisp slate and subtle violet */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: #FAFAF9;
 }
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
-  border-radius: 4px;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #7C3AED;
 }
 
-/* Waving Hand Animation */
-@keyframes waveHand {
+/* Subtle Waving Hand Animation */
+@keyframes subtleWave {
   0% { transform: rotate(0deg); }
-  10% { transform: rotate(16deg); }
-  20% { transform: rotate(-8deg); }
-  30% { transform: rotate(16deg); }
-  40% { transform: rotate(-4deg); }
-  50% { transform: rotate(10deg); }
-  60% { transform: rotate(0deg); }
+  12% { transform: rotate(14deg); }
+  24% { transform: rotate(-6deg); }
+  36% { transform: rotate(12deg); }
+  48% { transform: rotate(-3deg); }
+  60% { transform: rotate(8deg); }
+  72% { transform: rotate(0deg); }
   100% { transform: rotate(0deg); }
 }
 
 .animate-wave {
   display: inline-block;
-  transform-origin: 70% 70%;
-  animation: waveHand 2.2s infinite ease-in-out;
+  transform-origin: 75% 75%;
+  animation: subtleWave 2.4s infinite ease-in-out;
 }
 
-/* Keyframe animations for scroll indicator and text transitions */
-@keyframes scrollHandSwipe {
-  0% {
-    transform: translateY(0px) rotate(0deg);
-    opacity: 0.9;
-  }
-  50% {
-    transform: translateY(12px) rotate(-6deg);
-    opacity: 0.4;
-  }
-  100% {
-    transform: translateY(0px) rotate(0deg);
-    opacity: 0.9;
-  }
+/* Gentle floating animations for design artifacts */
+@keyframes floatGentle1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(0.8deg); }
 }
 
-@keyframes mouseWheel {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(8px);
-    opacity: 0;
-  }
+@keyframes floatGentle2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(6px) rotate(-0.8deg); }
 }
 
-.animate-scroll-hand {
-  animation: scrollHandSwipe 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+.animate-float-1 {
+  animation: floatGentle1 5s ease-in-out infinite;
 }
 
-.animate-mouse-wheel {
-  animation: mouseWheel 1.6s ease-in-out infinite;
+.animate-float-2 {
+  animation: floatGentle2 6s ease-in-out infinite;
 }
 
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+/* Smooth Blinking Cursor for FigJam Typewriter */
+@keyframes figjamBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
-@keyframes floatReverse {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(7px);
-  }
+.animate-figjam-caret {
+  animation: figjamBlink 0.9s infinite;
 }
 
-@keyframes pulseSubtle {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.03);
-  }
+/* Very Slow, Smooth Orbital Rotation */
+@keyframes slowOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-.animate-float {
-  animation: floatSlow 3.8s ease-in-out infinite;
+@keyframes counterOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
 }
 
-.animate-float-reverse {
-  animation: floatReverse 4.2s ease-in-out infinite;
+.animate-orbit-slow {
+  animation: slowOrbit 50s linear infinite;
 }
 
-.animate-pulse-subtle {
-  animation: pulseSubtle 3s ease-in-out infinite;
+.animate-orbit-counter {
+  animation: counterOrbit 50s linear infinite;
+}
+
+.paused {
+  animation-play-state: paused !important;
+}
+
+/* Mouse Wheel Scroll Indicator */
+@keyframes mouseScrollDot {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(7px); opacity: 0; }
+}
+
+.animate-mouse-dot {
+  animation: mouseScrollDot 1.6s ease-in-out infinite;
 }

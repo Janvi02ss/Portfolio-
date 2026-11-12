@@ -1,211 +1,330 @@
 import React, { useState, useRef } from 'react';
-import { ArrowDown, FileText, MousePointer, Layers, Palette, ExternalLink, Code2, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-
-const FigmaIcon: React.FC<{ className?: string }> = ({ className = "w-3.5 h-3.5" }) => (
-  <svg className={className} viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M19 28.5C19 33.7467 14.7467 38 9.5 38C4.25329 38 0 33.7467 0 28.5C0 23.2533 4.25329 19 9.5 19H19V28.5Z" fill="#0ACF83"/>
-    <path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#1ABCFE"/>
-    <path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/>
-    <path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/>
-    <path d="M19 19V38H28.5C33.7467 38 38 33.7467 38 28.5C38 23.2533 33.7467 19 28.5 19H19Z" fill="#A259FF"/>
-  </svg>
-);
+import { ArrowDown, FileText, ExternalLink, MousePointer, Layers, Layout, Palette, Sparkles, Check, MoveRight, Eye } from 'lucide-react';
 
 export const Hero: React.FC = () => {
-  const [activeChip, setActiveChip] = useState<string | null>('figma');
-  const toolbarRef = useRef<HTMLDivElement>(null);
+  // Interactive "Curious About" toggles state
+  const [activeCuriousTab, setActiveCuriousTab] = useState<string>('design-systems');
 
-  const uiChips = [
+  // Interactive FigJam Sticky Note state
+  const [isStickyExpanded, setIsStickyExpanded] = useState(false);
+  const [isWireframeExpanded, setIsWireframeExpanded] = useState(false);
+
+  // Mouse parallax state for subtle interactive feel
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const heroRef = useRef<HTMLElement>(null);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setMousePos({ x, y });
+  };
+
+  const curiousAreas = [
     {
-      id: 'figma',
-      label: 'Figma Prototyping',
-      icon: FigmaIcon,
-      isHighlighted: true,
-      highlightStyle: 'bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white border-purple-400 shadow-lg shadow-purple-500/25 ring-2 ring-purple-300 scale-105',
-    },
-    {
-      id: 'research',
-      label: 'User Research & Flows',
-      icon: MousePointer,
-      isHighlighted: true,
-      highlightStyle: 'bg-gradient-to-r from-amber-500 via-rose-500 to-pink-600 text-white border-amber-300 shadow-lg shadow-rose-500/25 ring-2 ring-amber-300 scale-105',
-    },
-    {
-      id: 'systems',
-      label: 'Design Systems & Grids',
-      icon: Layers,
-      isHighlighted: false,
-      highlightStyle: 'bg-white text-slate-800 border-slate-200 hover:border-purple-300 hover:bg-purple-50/50',
-    },
-    {
-      id: 'ia',
-      label: 'Information Architecture',
-      icon: Sparkles,
-      isHighlighted: false,
-      highlightStyle: 'bg-white text-slate-800 border-slate-200 hover:border-purple-300 hover:bg-purple-50/50',
-    },
-    {
-      id: 'visual',
-      label: 'Visual Hierarchy & Typography',
+      id: 'design-systems',
+      title: 'Colour & Design Systems',
+      subtitle: 'Systemic consistency & tokens',
       icon: Palette,
-      isHighlighted: false,
-      highlightStyle: 'bg-white text-slate-800 border-slate-200 hover:border-purple-300 hover:bg-purple-50/50',
+      insight: 'Constructing robust token architectures, intentional contrast ratios, and semantic colour variables that seamlessly bridge Figma libraries with production code.',
+      artifacts: ['Semantic color tokens', 'Accessible contrast (WCAG AA)', 'Figma component variants', 'Design-to-code alignment'],
+    },
+    {
+      id: 'grids-layouts',
+      title: 'Grids & Layouts',
+      subtitle: 'Mathematical rhythm & spatial harmony',
+      icon: Layout,
+      insight: 'Employing rigorous 8pt/4pt spatial grids, modular horizontal scale, and adaptive flex layouts so every screen breathes naturally across mobile, tablet, and widescreen viewports.',
+      artifacts: ['8pt spatial rules', 'Fluid responsive breakpoints', 'Nested border-radius math', 'Optical vertical balance'],
+    },
+    {
+      id: 'information-architecture',
+      title: 'Information Architecture',
+      subtitle: 'Clarity, wayfinding & taxonomy',
+      icon: Layers,
+      insight: 'Distilling complex user workflows into clear mental models, logical user journeys, and hierarchy-driven navigation that eliminates cognitive friction.',
+      artifacts: ['Card sorting & taxonomy', 'End-to-end user flows', 'Progressive disclosure', 'Navigation schemas'],
+    },
+    {
+      id: 'visual-hierarchy',
+      title: 'Visual Hierarchy',
+      subtitle: 'Typographic order & focal control',
+      icon: Sparkles,
+      insight: 'Directing the user eye with deliberate scale, weight contrast, and restrained whitespace—ensuring key actions are immediately discoverable without visual clutter.',
+      artifacts: ['Typographic scale (1.25 ratio)', 'Intentional negative space', 'Focal path orchestration', 'Content-first prioritization'],
     },
   ];
 
-  const scrollToolbar = (direction: 'left' | 'right') => {
-    if (toolbarRef.current) {
-      const scrollAmount = direction === 'left' ? -220 : 220;
-      toolbarRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-  };
+  const activeCuriousItem = curiousAreas.find((item) => item.id === activeCuriousTab) || curiousAreas[0];
 
   return (
-    <section id="top" className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
-      {/* Ambient background glow */}
-      <div className="absolute top-16 left-1/2 -translate-x-1/2 w-[720px] h-[400px] bg-gradient-to-tr from-purple-400/15 via-violet-300/15 to-indigo-300/15 blur-3xl pointer-events-none rounded-full" />
-      <div className="absolute top-64 right-10 w-72 h-72 bg-purple-200/20 blur-3xl pointer-events-none rounded-full" />
+    <section
+      id="top"
+      ref={heroRef}
+      onMouseMove={handleMouseMove}
+      className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-[#FAFAF9]"
+    >
+      {/* Subtle architectural grid lines for authentic design workspace feel */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.035]"
+        style={{
+          backgroundImage: `radial-gradient(#0F172A 1px, transparent 1px)`,
+          backgroundSize: '24px 24px',
+        }}
+      />
 
       <div className="max-w-5xl mx-auto px-6 sm:px-8 relative z-10">
-        <div className="text-center flex flex-col items-center">
-          
-          {/* Central Profile Picture with Floating UI Elements */}
-          <div className="relative mb-8 group">
-            {/* Outer soft glowing purple rings */}
-            <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-purple-500/25 via-violet-500/20 to-indigo-500/25 blur-lg opacity-70 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            <div className="absolute -inset-1 rounded-full border-2 border-dashed border-purple-400/40 animate-spin [animation-duration:28s] pointer-events-none" />
+        
+        {/* Main Hero Container */}
+        <div className="flex flex-col items-center text-center">
 
-            {/* Main Profile Image Circle */}
-            <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-full overflow-hidden border-4 border-white shadow-2xl bg-slate-100">
-              <img
-                src="/assets/profile.jpg"
-                alt="Janvi Gupta - UI/UX Designer"
-                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                loading="eager"
-              />
+          {/* Creative Workspace Composition around Portrait & Name */}
+          <div className="relative mb-8 w-full max-w-2xl flex flex-col items-center">
+            
+            {/* Artifact 1: Figma Frame Selection Label (Top-Left) */}
+            <div
+              style={{
+                transform: `translate(${mousePos.x * -10}px, ${mousePos.y * -10}px)`,
+                transition: 'transform 0.15s ease-out',
+              }}
+              className="hidden lg:flex absolute -top-8 -left-6 items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200/90 shadow-2xs text-[11px] font-mono text-slate-600 select-none"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]" />
+              <span className="font-semibold text-slate-800">Frame: 01_Hero</span>
+              <span className="text-slate-400">·</span>
+              <span className="text-slate-500">Auto-layout ⬡</span>
             </div>
 
-            {/* Floating Element 1: "Hi, this is Janvi 👋" with cursor only (no Figma cursor label) and animated waving hand */}
-            <div className="absolute -top-3 -right-6 sm:-right-10 md:-right-14 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg rounded-2xl px-4 py-2.5 flex items-center gap-3 animate-float select-none">
-              <div className="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center shadow-xs">
-                <MousePointer className="w-3.5 h-3.5 fill-current" />
-              </div>
-              <div className="text-left font-poppins font-black text-xs sm:text-sm text-slate-900 leading-tight flex items-center gap-1.5">
-                <span>Hi, this is Janvi</span>
-                <span className="animate-wave text-base">👋</span>
-              </div>
-            </div>
-
-            {/* Floating Element 2: UI/UX Code & Curiosity badge */}
-            <div className="absolute -bottom-4 -left-6 sm:-left-12 md:-left-16 bg-[#0F172A] text-white backdrop-blur-md border border-slate-700 shadow-xl rounded-2xl px-4 py-2.5 flex items-center gap-3 animate-float-reverse select-none">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-500 text-white flex items-center justify-center shadow-xs">
-                <Code2 className="w-3.5 h-3.5" />
-              </div>
-              <div className="text-left">
-                <div className="text-[11px] font-mono text-purple-400 font-bold leading-tight">
-                  &lt;CuriousAboutUX /&gt;
+            {/* Artifact 2: Interactive FigJam Sticky Note (Top-Right) */}
+            <div
+              style={{
+                transform: `translate(${mousePos.x * 12}px, ${mousePos.y * 12}px)`,
+                transition: 'transform 0.15s ease-out',
+              }}
+              onClick={() => setIsStickyExpanded(!isStickyExpanded)}
+              className={`hidden md:block absolute -top-4 -right-10 lg:-right-16 z-20 cursor-pointer select-none transition-all duration-300 ${
+                isStickyExpanded ? 'scale-105' : 'hover:-translate-y-1'
+              }`}
+              title="Click sticky note to expand thought"
+            >
+              <div className="p-3.5 rounded-xl bg-[#FEF9C3] border border-amber-300/80 shadow-sm text-left max-w-[200px] text-amber-950 font-sans text-xs rotate-2 transition-transform">
+                <div className="flex items-center justify-between text-[10px] text-amber-700/80 font-mono mb-1 font-semibold">
+                  <span>✦ Note</span>
+                  <span className="text-[9px] underline">tap</span>
                 </div>
-                <div className="text-[10px] text-slate-300 font-medium leading-tight">
-                  Driven by human behavior & empathy
-                </div>
+                <p className="font-medium leading-snug">
+                  {isStickyExpanded
+                    ? '“Clarity and user empathy always triumph over decorative clutter.”'
+                    : '“User clarity > ornamental noise ✦”'}
+                </p>
               </div>
             </div>
+
+            {/* Centerpiece: Profile Photograph (Circle Layout) with Refined Animated Cursor */}
+            <div className="relative group my-2">
+              {/* Refined subtle border & quiet shadow in circle layout */}
+              <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-56 md:h-56 rounded-full overflow-hidden border-2 border-slate-900/10 shadow-lg bg-white p-1">
+                <img
+                  src="/assets/profile.jpg"
+                  alt="Janvi Gupta - UI/UX & Visual Designer"
+                  className="w-full h-full object-cover rounded-full transition-transform duration-700 group-hover:scale-105"
+                  loading="eager"
+                />
+              </div>
+
+              {/* Refined Animated Figma-style Cursor Badge: "This is Janvi 👋" */}
+              <div
+                style={{
+                  transform: `translate(${mousePos.x * 8}px, ${mousePos.y * 8}px)`,
+                  transition: 'transform 0.1s ease-out',
+                }}
+                className="absolute -top-3.5 -right-4 sm:-right-8 z-30 bg-[#0F172A] text-white shadow-md rounded-full px-3 py-1.5 flex items-center gap-2 select-none border border-slate-700/80 transition-all hover:scale-105"
+              >
+                {/* Modern Figma Cursor Pointer */}
+                <MousePointer className="w-3.5 h-3.5 text-[#A78BFA] fill-[#7C3AED]" />
+                <span className="font-poppins font-semibold text-xs tracking-tight">
+                  This is Janvi
+                </span>
+                <span className="animate-wave text-sm select-none" role="img" aria-label="waving hand">
+                  👋
+                </span>
+              </div>
+
+              {/* Artifact 3: Mini Wireframe Flow Preview Card (Bottom-Left) */}
+              <div
+                style={{
+                  transform: `translate(${mousePos.x * -12}px, ${mousePos.y * 10}px)`,
+                  transition: 'transform 0.15s ease-out',
+                }}
+                onClick={() => setIsWireframeExpanded(!isWireframeExpanded)}
+                className={`hidden md:block absolute -bottom-5 -left-10 lg:-left-16 z-20 cursor-pointer select-none transition-all duration-300 ${
+                  isWireframeExpanded ? 'scale-105' : 'hover:scale-102'
+                }`}
+                title="Click to toggle wireframe detail"
+              >
+                <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-sm text-left w-44 -rotate-2">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2 border-b border-slate-100 pb-1">
+                    <span className="text-[#7C3AED] font-semibold">Wireframe</span>
+                    <span>{isWireframeExpanded ? 'expanded' : 'low-fi'}</span>
+                  </div>
+                  {/* Wireframe skeleton UI blocks */}
+                  <div className="space-y-1.5">
+                    <div className="w-16 h-2 bg-slate-200 rounded-sm" />
+                    <div className="w-full h-5 bg-slate-100 rounded border border-dashed border-slate-300 flex items-center justify-center">
+                      <span className="text-[8px] font-mono text-slate-400">❖ hero.component</span>
+                    </div>
+                    {isWireframeExpanded && (
+                      <div className="grid grid-cols-2 gap-1 pt-1 animate-fadeIn">
+                        <div className="h-6 bg-purple-50 rounded border border-purple-200 flex items-center justify-center text-[7px] text-purple-700 font-mono">card_A</div>
+                        <div className="h-6 bg-slate-50 rounded border border-slate-200 flex items-center justify-center text-[7px] text-slate-600 font-mono">card_B</div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Artifact 4: Design Shortcut Chip (Bottom-Right, subtle) */}
+            <div
+              style={{
+                transform: `translate(${mousePos.x * 10}px, ${mousePos.y * -8}px)`,
+                transition: 'transform 0.15s ease-out',
+              }}
+              className="hidden lg:flex absolute bottom-0 -right-6 items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 shadow-2xs text-[10px] font-mono text-slate-500 select-none"
+            >
+              <span className="px-1 py-0.2 bg-slate-100 border border-slate-200 rounded text-[9px] text-slate-700 font-bold">⇧A</span>
+              <span>Auto Layout</span>
+            </div>
+
           </div>
 
-          {/* Headline and Narrative */}
-          <div className="max-w-3xl space-y-3">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-poppins font-black text-[#0F172A] tracking-tight leading-tight">
+          {/* Name & Title with Refined Typographic Scale */}
+          <div className="space-y-2.5 max-w-2xl">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-poppins text-[#0F172A] tracking-tight leading-tight uppercase">
               JANVI GUPTA
             </h1>
 
-            <p className="text-sm sm:text-base md:text-lg font-poppins font-bold uppercase tracking-wider text-purple-600">
-              Human-Centered Design • UI/UX • Digital Experiences
-            </p>
-
-            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed pt-1">
-              Creative designer focused on understanding user needs and crafting intuitive, accessible, and meaningful digital interactions through thoughtful research and design systems.
+            <p className="text-xs sm:text-sm font-bold tracking-wider text-slate-600 uppercase font-poppins">
+              Human-Centered Design <span className="text-slate-300 mx-1.5">·</span> UI/UX <span className="text-slate-300 mx-1.5">·</span> Visual Experience
             </p>
           </div>
 
-          {/* Action Buttons with Purple Styling */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            {/* Primary Purple Resume Button */}
+          {/* Action Buttons: Clean, Sophisticated Editorial Button System */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <a
               href="/assets/Janvi_Gupta_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-purple-600 text-white font-poppins text-xs font-bold uppercase tracking-wider hover:bg-purple-700 transition-all shadow-md hover:shadow-xl hover:scale-105 active:scale-95 cursor-pointer"
+              className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#7C3AED] text-white text-xs font-poppins font-bold tracking-wider uppercase transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
             >
-              <FileText className="w-4 h-4" />
-              <span>VIEW RESUME (PDF)</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <FileText className="w-3.5 h-3.5" />
+              <span>View Resume (PDF)</span>
+              <ExternalLink className="w-3 h-3 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
 
-            {/* Explore Work Button */}
             <a
-              href="#about"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-slate-800 font-poppins text-xs font-bold uppercase tracking-wider border border-slate-300 hover:border-purple-400 hover:text-purple-600 hover:bg-purple-50/40 transition-all shadow-xs hover:shadow-sm cursor-pointer"
+              href="#projects"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-slate-100 text-slate-800 text-xs font-poppins font-bold tracking-wider uppercase border border-slate-300 transition-all duration-300 shadow-2xs hover:shadow-xs cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
             >
-              <span>ABOUT ME</span>
+              <span>Selected Work</span>
               <ArrowDown className="w-3.5 h-3.5 text-slate-500" />
             </a>
           </div>
 
-          {/* Animated, Moving Interactive Toolbar with Highlighted Figma & Research */}
-          <div className="mt-12 pt-8 border-t border-slate-200/80 w-full max-w-3xl">
-            <div className="flex items-center justify-between mb-3 px-2">
-              <span className="text-[11px] font-poppins font-bold uppercase tracking-wider text-slate-400">
-                INTERACTIVE UI/UX TOOLKIT (TAP OR SLIDE)
-              </span>
-              {/* Arrow navigation to move toolbars */}
-              <div className="flex items-center gap-1.5">
-                <button
-                  onClick={() => scrollToolbar('left')}
-                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-600 hover:text-purple-700 transition-colors cursor-pointer shadow-2xs"
-                  aria-label="Slide toolkit left"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  onClick={() => scrollToolbar('right')}
-                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-600 hover:text-purple-700 transition-colors cursor-pointer shadow-2xs"
-                  aria-label="Slide toolkit right"
-                >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
+        </div>
 
-            {/* Smooth Scrollable Toolbar with Highlights */}
-            <div
-              ref={toolbarRef}
-              className="flex items-center gap-3 overflow-x-auto py-3 px-2 scroll-smooth no-scrollbar"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              {uiChips.map((chip) => {
-                const Icon = chip.icon;
-                const isSelected = activeChip === chip.id;
-                return (
-                  <button
-                    key={chip.id}
-                    onClick={() => setActiveChip(isSelected ? null : chip.id)}
-                    className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl border text-xs font-poppins font-bold whitespace-nowrap transition-all duration-300 cursor-pointer shrink-0 ${
-                      chip.isHighlighted
-                        ? chip.highlightStyle
-                        : isSelected
-                        ? 'bg-purple-600 text-white border-purple-600 shadow-md scale-105'
-                        : chip.highlightStyle
-                    } hover:scale-105 active:scale-95`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    <span>{chip.label}</span>
-                  </button>
-                );
-              })}
+        {/* Section 3: "Curious About" Interactive Skills Section */}
+        <div className="mt-20 pt-12 border-t border-slate-200/90">
+          
+          {/* Section Header */}
+          <div className="text-center mb-8">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#7C3AED] font-semibold block mb-1">
+              Things I love exploring through design
+            </span>
+            <h2 className="text-xl sm:text-2xl font-poppins font-black text-[#0F172A] tracking-tight uppercase">
+              CURIOUS ABOUT
+            </h2>
+          </div>
+
+          {/* Interactive Segmented Skill Area Toggles */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 max-w-4xl mx-auto mb-6">
+            {curiousAreas.map((area) => {
+              const Icon = area.icon;
+              const isActive = activeCuriousTab === area.id;
+              return (
+                <button
+                  key={area.id}
+                  onClick={() => setActiveCuriousTab(area.id)}
+                  className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
+                    isActive
+                      ? 'bg-white border-[#7C3AED] shadow-sm ring-1 ring-[#7C3AED]/20'
+                      : 'bg-white/60 hover:bg-white border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <div className={`p-2 rounded-xl transition-colors ${
+                      isActive ? 'bg-[#7C3AED] text-white' : 'bg-slate-100 text-slate-600'
+                    }`}>
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]" />
+                    )}
+                  </div>
+                  <div>
+                    <h3 className={`text-xs font-poppins font-bold tracking-tight leading-snug ${
+                      isActive ? 'text-[#0F172A]' : 'text-slate-700'
+                    }`}>
+                      {area.title}
+                    </h3>
+                    <p className="text-[10px] text-slate-400 mt-0.5 line-clamp-1">
+                      {area.subtitle}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Area Detailed Editorial Insight Panel */}
+          <div className="max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-2xs transition-all duration-300 animate-fadeIn">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              
+              <div className="md:col-span-8 space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#7C3AED] font-semibold bg-purple-50 px-2 py-0.5 rounded-md border border-purple-100">
+                    Active Focus
+                  </span>
+                  <h4 className="font-poppins font-black text-slate-900 text-base sm:text-lg tracking-tight">
+                    {activeCuriousItem.title}
+                  </h4>
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {activeCuriousItem.insight}
+                </p>
+              </div>
+
+              {/* Artifacts Checklist */}
+              <div className="md:col-span-4 bg-slate-50/80 rounded-2xl p-4 border border-slate-100 space-y-2">
+                <span className="text-[10px] font-mono uppercase text-slate-400 font-semibold block mb-1">
+                  Deliverables & Artifacts
+                </span>
+                {activeCuriousItem.artifacts.map((artifact, aIdx) => (
+                  <div key={aIdx} className="flex items-center gap-2 text-[11px] text-slate-700 font-medium">
+                    <Check className="w-3.5 h-3.5 text-[#7C3AED] shrink-0" />
+                    <span>{artifact}</span>
+                  </div>
+                ))}
+              </div>
+
             </div>
           </div>
 
         </div>
+
       </div>
     </section>
   );

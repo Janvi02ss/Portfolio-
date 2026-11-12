@@ -1,192 +1,295 @@
-import React from 'react';
-import { Quote, Layers, Layout, Palette, Sparkles, MoveRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { PenTool, Layout, Layers, Palette, Pause, Play, CheckCircle2 } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
-
-const FigmaIcon: React.FC<{ className?: string }> = ({ className = "w-6 h-6" }) => (
-  <svg className={className} viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M19 28.5C19 33.7467 14.7467 38 9.5 38C4.25329 38 0 33.7467 0 28.5C0 23.2533 4.25329 19 9.5 19H19V28.5Z" fill="#0ACF83"/>
-    <path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#1ABCFE"/>
-    <path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/>
-    <path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/>
-    <path d="M19 19V38H28.5C33.7467 38 38 33.7467 38 28.5C38 23.2533 33.7467 19 28.5 19H19Z" fill="#A259FF"/>
-  </svg>
-);
 
 interface AboutProps {
   quote: string;
-  paragraphs: string[];
 }
 
-export const About: React.FC<AboutProps> = ({ quote, paragraphs }) => {
-  const uiUxPillars = [
+export const About: React.FC<AboutProps> = ({ quote }) => {
+  // FigJam Typewriter progressive reveal on scroll
+  const fullQuote = quote || "I gather moments like souvenirs and turn them into something of my own.";
+  const [displayedQuote, setDisplayedQuote] = useState("");
+  const [hasStartedTyping, setHasStartedTyping] = useState(false);
+  const [isTypingComplete, setIsTypingComplete] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Orbital skills state
+  const [activeSkillId, setActiveSkillId] = useState<number>(0);
+  const [isOrbitPaused, setIsOrbitPaused] = useState<boolean>(false);
+
+  // Trigger typing once scrolled into view
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasStartedTyping) {
+          setHasStartedTyping(true);
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [hasStartedTyping]);
+
+  // Progressive FigJam writing reveal
+  useEffect(() => {
+    if (!hasStartedTyping) return;
+
+    let index = 0;
+    const interval = setInterval(() => {
+      if (index <= fullQuote.length) {
+        setDisplayedQuote(fullQuote.slice(0, index));
+        index++;
+      } else {
+        setIsTypingComplete(true);
+        clearInterval(interval);
+      }
+    }, 42);
+
+    return () => clearInterval(interval);
+  }, [hasStartedTyping, fullQuote]);
+
+  const skills = [
     {
-      title: 'WIREFRAMING & PROTOTYPING',
-      category: 'UI/UX Design',
-      desc: 'Translating concepts into interactive low-to-high fidelity Figma prototypes, user flows, and streamlined navigation structures.',
-      icon: FigmaIcon,
-      gradient: 'from-blue-500 to-indigo-600',
-      badgeColor: 'bg-blue-100 text-blue-700',
-      borderColor: 'border-blue-200 hover:border-blue-400',
+      id: 0,
+      title: "Wireframing & Prototyping",
+      angle: 0, // Top
+      icon: PenTool,
+      summary: "Low-to-high fidelity interactive Figma prototypes, user journeys, and responsive user flows.",
+      deliverables: ["Interactive Figma Prototypes", "Wireframe Component Sets", "Micro-interaction specs"],
     },
     {
-      title: 'INFORMATION ARCHITECTURE',
-      category: 'UI/UX Design',
-      desc: 'Organizing intuitive navigation schemes, content hierarchies, and user journeys based on genuine human behavior and research.',
+      id: 1,
+      title: "Information Architecture",
+      angle: 90, // Right
       icon: Layout,
-      gradient: 'from-purple-500 to-indigo-600',
-      badgeColor: 'bg-purple-100 text-purple-700',
-      borderColor: 'border-purple-200 hover:border-purple-400',
+      summary: "Translating ambiguous problems into structured mental models, taxonomy, and intuitive wayfinding.",
+      deliverables: ["User Journey Maps", "Taxonomy & Card Sorting", "Navigation Hierarchies"],
     },
     {
-      title: 'DESIGN SYSTEMS & GRIDS',
-      category: 'Interface Systems',
-      desc: 'Building scalable UI components, consistent typographic hierarchies, 8pt responsive grids, and accessible color palettes.',
+      id: 2,
+      title: "Design Systems & Grids",
+      angle: 180, // Bottom
       icon: Layers,
-      gradient: 'from-emerald-500 to-teal-600',
-      badgeColor: 'bg-emerald-100 text-emerald-700',
-      borderColor: 'border-emerald-200 hover:border-emerald-400',
+      summary: "Scalable UI component libraries, 8pt spatial grid alignment, tokens, and WCAG AA accessibility standards.",
+      deliverables: ["Semantic Token Architecture", "Component Variants & Auto-layout", "Responsive Grid Math"],
     },
     {
-      title: 'GRAPHIC DESIGN & BRANDING',
-      category: 'Visual Communication',
-      desc: 'Creating visual identity systems, campaign creatives, promotional banners, and multimedia assets with Adobe Photoshop & Illustrator.',
+      id: 3,
+      title: "Graphic Design & Branding",
+      angle: 270, // Left
       icon: Palette,
-      gradient: 'from-rose-500 to-pink-600',
-      badgeColor: 'bg-rose-100 text-rose-700',
-      borderColor: 'border-rose-200 hover:border-rose-400',
+      summary: "Expressive visual hierarchy, typography craft, campaign creatives, and brand storytelling.",
+      deliverables: ["Visual Identity Systems", "Marketing Collateral", "Editorial Typography"],
     },
   ];
 
-  const tools = [
-    { name: 'Figma', color: 'bg-purple-100 text-purple-800 border-purple-200' },
-    { name: 'Adobe Photoshop', color: 'bg-blue-100 text-blue-800 border-blue-200' },
-    { name: 'Adobe Illustrator', color: 'bg-amber-100 text-amber-900 border-amber-200' },
-    { name: 'Adobe InDesign', color: 'bg-rose-100 text-rose-800 border-rose-200' },
-    { name: 'Adobe AfterEffects', color: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
-  ];
+  const activeSkill = skills[activeSkillId];
 
   return (
-    <section id="about" className="py-20 md:py-28 bg-gradient-to-b from-white via-slate-50/50 to-white border-t border-slate-200 relative overflow-hidden">
-      {/* Decorative colorful ambient glows */}
-      <div className="absolute top-10 right-0 w-80 h-80 bg-blue-100/50 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-0 w-80 h-80 bg-purple-100/40 rounded-full blur-3xl pointer-events-none" />
-
+    <section
+      id="about"
+      ref={sectionRef}
+      className="py-24 md:py-32 bg-white border-t border-slate-200/90 relative overflow-hidden"
+    >
       <div className="max-w-5xl mx-auto px-6 sm:px-8 relative z-10">
-        {/* Section Header: Poppins Bold in ALL CAPS with vibrant purple gradient underline */}
+
+        {/* Section Title: Poppins Bold Uppercase */}
         <ScrollReveal direction="up" distance="sm">
           <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-poppins font-black text-[#0F172A] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-black text-[#0F172A] tracking-tight uppercase">
               ABOUT ME
             </h2>
-            <div className="w-20 h-1.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-600 mx-auto mt-4 rounded-full" />
+            <div className="w-16 h-1 bg-[#7C3AED] mx-auto mt-3 rounded-full" />
           </div>
         </ScrollReveal>
 
-        {/* Quote Callout Card with colorful border and subtle gradient */}
+        {/* FigJam-Inspired Progressive Typing Quote Presentation */}
         <ScrollReveal direction="up" distance="sm" delay={100}>
-          <div className="mb-14 p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-blue-50/80 via-white to-purple-50/80 border-2 border-indigo-100/80 relative overflow-hidden shadow-sm group hover:shadow-md transition-shadow">
-            <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500" />
-            <Quote className="w-14 h-14 text-indigo-500/15 absolute top-4 right-4 sm:top-6 sm:right-6 pointer-events-none group-hover:scale-110 transition-transform" />
-            <blockquote className="text-2xl sm:text-3xl font-about-italic text-slate-900 leading-relaxed font-normal pl-2 sm:pl-4">
-              "{quote}"
-            </blockquote>
-          </div>
-        </ScrollReveal>
+          <div className="mb-16 max-w-3xl mx-auto">
+            {/* FigJam Board Canvas Container */}
+            <div className="relative rounded-3xl bg-[#FAFAF9] border border-slate-200 p-8 sm:p-12 shadow-xs overflow-hidden">
+              
+              {/* Subtle FigJam Canvas Dot Grid */}
+              <div
+                className="absolute inset-0 pointer-events-none opacity-[0.04]"
+                style={{
+                  backgroundImage: `radial-gradient(#0F172A 1.5px, transparent 1.5px)`,
+                  backgroundSize: '20px 20px',
+                }}
+              />
 
-        {/* Story Paragraphs with Colorful Highlights */}
-        <div className="mb-16">
-          <ScrollReveal direction="up" distance="sm" delay={150}>
-            <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-xs space-y-6">
-              <div className="flex items-center gap-2 mb-2">
-                <Sparkles className="w-4 h-4 text-amber-500" />
-                <span className="text-xs font-poppins font-bold uppercase tracking-wider text-slate-500">
-                  Core Background & Vision
-                </span>
-              </div>
-
-              {paragraphs.map((para, idx) => (
-                <p
-                  key={idx}
-                  className="font-about-italic text-lg sm:text-xl text-slate-800 leading-relaxed font-normal"
-                >
-                  {para}
-                </p>
-              ))}
-
-              {/* Colorful software tools row */}
-              <div className="pt-6 border-t border-slate-100">
-                <span className="text-xs font-poppins font-bold uppercase tracking-wider text-slate-500 block mb-3">
-                  PRIMARY DESIGN TOOLKIT
-                </span>
-                <div className="flex flex-wrap gap-2.5">
-                  {tools.map((t) => (
-                    <span
-                      key={t.name}
-                      className={`px-3 py-1.5 rounded-xl border text-xs font-poppins font-bold shadow-2xs hover:scale-105 transition-transform ${t.color}`}
-                    >
-                      {t.name}
-                    </span>
-                  ))}
+              {/* FigJam Top Tag */}
+              <div className="flex items-center justify-between mb-6 border-b border-slate-200/70 pb-3">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#7C3AED]" />
+                  <span className="text-[11px] font-mono text-slate-500 uppercase font-semibold">
+                    FigJam Board · Guiding Philosophy
+                  </span>
+                </div>
+                <div className="text-[10px] font-mono text-slate-400">
+                  {isTypingComplete ? '● Completed' : '✎ Writing...'}
                 </div>
               </div>
-            </div>
-          </ScrollReveal>
-        </div>
 
-        {/* UI/UX & Graphic Design Pillars (Updated per user request) */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <span className="text-xs font-poppins font-bold uppercase tracking-wider text-purple-600 block">
-                SPECIALIZATION
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-poppins font-black text-[#0F172A] tracking-tight">
-                UI/UX & GRAPHIC DESIGN PILLARS
-              </h3>
+              {/* Typed Quote */}
+              <blockquote className="min-h-[90px] sm:min-h-[80px] flex items-center">
+                <p className="font-editorial italic text-2xl sm:text-3xl md:text-4xl text-slate-900 leading-snug">
+                  <span>“{displayedQuote}</span>
+                  {!isTypingComplete && (
+                    <span className="inline-block w-2.5 h-7 sm:h-8 bg-[#7C3AED] ml-1 align-middle animate-figjam-caret rounded-xs" />
+                  )}
+                  <span>”</span>
+                </p>
+              </blockquote>
+
+              <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-400 font-mono">
+                <span>Janvi Gupta</span>
+                <span className="text-[#7C3AED] font-semibold">UX Core Value</span>
+              </div>
             </div>
           </div>
+        </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {uiUxPillars.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <ScrollReveal
-                  key={pillar.title}
-                  direction="up"
-                  distance="sm"
-                  delay={100 + idx * 80}
-                >
-                  <div className={`h-full bg-white rounded-3xl p-7 border-2 ${pillar.borderColor} shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between group`}>
-                    <div>
-                      {/* Top icon and badge */}
-                      <div className="flex items-center justify-between gap-3 mb-5">
-                        <div className={`w-12 h-12 rounded-2xl bg-gradient-to-tr ${pillar.gradient} text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform`}>
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <span className={`text-[11px] font-poppins font-bold uppercase tracking-wider px-3 py-1 rounded-full ${pillar.badgeColor}`}>
-                          {pillar.category}
-                        </span>
+        {/* Skills Orbit in Black Background with White Orbit Circles (Per User Request) */}
+        <div className="rounded-3xl bg-[#090D16] border border-slate-800 p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+          
+          {/* Subtle Ambient Glow */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-purple-900/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-950/30 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-10 md:gap-14">
+            
+            {/* The Circular Orbit Visualizer with White Orbit Rings */}
+            <div
+              onMouseEnter={() => setIsOrbitPaused(true)}
+              onMouseLeave={() => setIsOrbitPaused(false)}
+              className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 shrink-0 flex items-center justify-center select-none"
+            >
+              {/* Outer White Dashed Orbit Track */}
+              <div className="absolute inset-4 rounded-full border-2 border-dashed border-white/60 pointer-events-none shadow-[0_0_15px_rgba(255,255,255,0.15)]" />
+              
+              {/* Inner White Concentric Track */}
+              <div className="absolute inset-16 rounded-full border border-white/30 pointer-events-none" />
+
+              {/* The Rotating Orbit Ring (Continuous Movement & Play/Pause) */}
+              <div
+                className={`absolute inset-4 rounded-full ${
+                  isOrbitPaused ? 'paused' : 'animate-orbit-slow'
+                }`}
+              >
+                {/* 4 Orbital Nodes positioned around circle */}
+                {skills.map((skill) => {
+                  const Icon = skill.icon;
+                  const isSelected = activeSkillId === skill.id;
+
+                  // Compute orbital position (percentage from center)
+                  const rad = (skill.angle * Math.PI) / 180;
+                  const x = 50 + 44 * Math.cos(rad);
+                  const y = 50 + 44 * Math.sin(rad);
+
+                  return (
+                    <div
+                      key={skill.id}
+                      style={{
+                        left: `${x}%`,
+                        top: `${y}%`,
+                        transform: 'translate(-50%, -50%)',
+                      }}
+                      className="absolute z-20"
+                    >
+                      {/* Counter-rotating container keeps content upright */}
+                      <div
+                        className={isOrbitPaused ? 'paused' : 'animate-orbit-counter'}
+                      >
+                        <button
+                          onClick={() => setActiveSkillId(skill.id)}
+                          onMouseEnter={() => setActiveSkillId(skill.id)}
+                          className={`group relative p-3 sm:p-3.5 rounded-full border-2 transition-all duration-300 cursor-pointer flex items-center justify-center shadow-md ${
+                            isSelected
+                              ? 'bg-[#7C3AED] border-white text-white shadow-[0_0_20px_rgba(124,58,237,0.7)] scale-110 ring-4 ring-white/40'
+                              : 'bg-white border-white text-slate-900 hover:scale-110 hover:shadow-white/20'
+                          }`}
+                          aria-label={skill.title}
+                        >
+                          <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${isSelected ? 'text-white' : 'text-[#7C3AED]'}`} />
+
+                          {/* Skill label tooltip badge in white card */}
+                          <span className={`absolute -bottom-7 whitespace-nowrap text-[10px] font-poppins font-bold uppercase px-2.5 py-0.5 rounded-md border shadow-md transition-all pointer-events-none ${
+                            isSelected
+                              ? 'bg-white text-slate-900 border-white opacity-100'
+                              : 'bg-slate-900 text-white border-slate-700 opacity-0 group-hover:opacity-100'
+                          }`}>
+                            {skill.title}
+                          </span>
+                        </button>
                       </div>
-
-                      {/* Title */}
-                      <h4 className="text-base sm:text-lg font-poppins font-black text-slate-900 uppercase tracking-tight mb-2.5 group-hover:text-blue-600 transition-colors">
-                        {pillar.title}
-                      </h4>
-
-                      {/* Description */}
-                      <p className="text-sm text-slate-600 leading-relaxed">
-                        {pillar.desc}
-                      </p>
                     </div>
+                  );
+                })}
+              </div>
 
-                    <div className="mt-5 pt-4 border-t border-slate-100 flex items-center text-xs font-poppins font-bold uppercase tracking-wider text-blue-600 gap-1.5 opacity-90 group-hover:translate-x-1 transition-transform">
-                      <span>EXPLORE METHODOLOGY</span>
-                      <MoveRight className="w-3.5 h-3.5" />
-                    </div>
+              {/* Clean White Central Hub */}
+              <div className="relative z-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white text-slate-900 border-4 border-white shadow-2xl flex flex-col items-center justify-center p-3 text-center">
+                <span className="w-2 h-2 rounded-full bg-[#7C3AED] mb-1 animate-pulse" />
+                <span className="text-[10px] font-mono text-slate-500 uppercase font-bold">
+                  FOCUS
+                </span>
+                <span className="text-xs font-poppins font-black text-slate-900 tracking-tight leading-tight mt-0.5 uppercase">
+                  {activeSkill.title}
+                </span>
+
+                {/* Pause/Play toggle indicator button */}
+                <button
+                  onClick={() => setIsOrbitPaused(!isOrbitPaused)}
+                  className="mt-2 text-[9px] font-mono text-slate-500 hover:text-[#7C3AED] flex items-center gap-1 transition-colors cursor-pointer font-bold"
+                  title={isOrbitPaused ? 'Resume Orbit' : 'Pause Orbit'}
+                >
+                  {isOrbitPaused ? <Play className="w-2.5 h-2.5 fill-current" /> : <Pause className="w-2.5 h-2.5 fill-current" />}
+                  <span>{isOrbitPaused ? 'PLAY' : 'PAUSE'}</span>
+                </button>
+              </div>
+
+            </div>
+
+            {/* Orbit Active Detail Card on Black Background */}
+            <div className="w-full md:w-80 bg-slate-900/90 backdrop-blur-md rounded-3xl p-6 sm:p-7 border border-slate-800 shadow-xl">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-9 h-9 rounded-xl bg-[#7C3AED] text-white flex items-center justify-center shadow-md">
+                  {React.createElement(activeSkill.icon, { className: 'w-4 h-4 text-white' })}
+                </div>
+                <div>
+                  <span className="text-[10px] font-mono uppercase text-[#DDD6FE] font-bold block">
+                    Discipline 0{activeSkill.id + 1}
+                  </span>
+                  <h4 className="font-poppins font-black text-white text-sm tracking-tight uppercase">
+                    {activeSkill.title}
+                  </h4>
+                </div>
+              </div>
+
+              <p className="text-xs text-slate-300 leading-relaxed mb-5">
+                {activeSkill.summary}
+              </p>
+
+              <div className="space-y-2 pt-4 border-t border-slate-800">
+                <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block">
+                  Core Competencies
+                </span>
+                {activeSkill.deliverables.map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-2 text-[11px] text-slate-200 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#A78BFA] shrink-0" />
+                    <span>{item}</span>
                   </div>
-                </ScrollReveal>
-              );
-            })}
+                ))}
+              </div>
+            </div>
+
           </div>
         </div>
 
