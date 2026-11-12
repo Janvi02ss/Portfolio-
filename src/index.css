@@ -6,8 +6,8 @@
     --color-dark-surface: #1E293B;
     --color-light: #FFFFFF;
     --color-bg: #F8FAFC;
-    --color-accent-blue: #2563EB;
-    --color-accent-sky: #0284C7;
+    --color-accent-purple: #7C3AED;
+    --color-accent-violet: #8B5CF6;
     --color-border: #E2E8F0;
   }
 
@@ -31,7 +31,7 @@
   }
 }
 
-/* Custom scrollbar in crisp slate and vibrant blue */
+/* Custom scrollbar in crisp slate and vibrant purple */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -43,7 +43,25 @@
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563EB;
+  background: #7C3AED;
+}
+
+/* Waving Hand Animation */
+@keyframes waveHand {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(16deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(16deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+  60% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: waveHand 2.2s infinite ease-in-out;
 }
 
 /* Keyframe animations for scroll indicator and text transitions */
@@ -79,4 +97,45 @@
 
 .animate-mouse-wheel {
   animation: mouseWheel 1.6s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 3.8s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 4.2s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 3s ease-in-out infinite;
 }

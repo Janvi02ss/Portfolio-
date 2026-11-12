@@ -12,18 +12,18 @@ export const ProjectsPlaceholder: React.FC = () => {
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-poppins font-black text-[#0F172A] tracking-tight">
               SELECTED WORK
             </h2>
-            <div className="w-16 h-1.5 bg-blue-600 mx-auto mt-4 rounded-full" />
+            <div className="w-20 h-1.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-600 mx-auto mt-4 rounded-full" />
           </div>
         </ScrollReveal>
 
         {/* Primary "Projects Coming Soon" Placeholder Card */}
         <ScrollReveal direction="up" distance="sm" delay={120}>
           <div className="bg-slate-50 rounded-3xl p-8 sm:p-14 border-2 border-dashed border-slate-200 text-center relative overflow-hidden shadow-xs">
-            <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-6 shadow-2xs border border-blue-100">
+            <div className="w-16 h-16 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-6 shadow-2xs border border-purple-100">
               <FolderGit2 className="w-8 h-8" />
             </div>
 
-            <span className="inline-block px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-700 font-bold text-xs tracking-wider uppercase mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-purple-100/80 text-purple-700 font-bold text-xs tracking-wider uppercase mb-3">
               IN ACTIVE CURATION
             </span>
 

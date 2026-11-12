@@ -27,7 +27,7 @@ export const Experience: React.FC<ExperienceProps> = ({ experiences }) => {
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-poppins font-black text-[#0F172A] tracking-tight">
               WORK EXPERIENCE
             </h2>
-            <div className="w-16 h-1.5 bg-blue-600 mx-auto mt-4 rounded-full" />
+            <div className="w-20 h-1.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-600 mx-auto mt-4 rounded-full" />
             <p className="text-sm text-slate-600 max-w-lg mx-auto mt-3">
               Hands-on background in visual design, brand assets, social campaigns, and dashboard interface support.
             </p>
@@ -48,10 +48,10 @@ export const Experience: React.FC<ExperienceProps> = ({ experiences }) => {
                 distance="sm"
                 delay={idx * 120}
               >
-                <div className="relative bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 transition-all duration-300 hover:shadow-lg hover:border-blue-300 md:ml-12">
+                <div className="relative bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 transition-all duration-300 hover:shadow-lg hover:border-purple-300 md:ml-12">
                   {/* Timeline node icon */}
-                  <div className="hidden md:flex absolute -left-12 top-7 w-6 h-6 rounded-full bg-blue-50 border-2 border-blue-600 items-center justify-center -translate-x-1/2 z-10 shadow-xs">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+                  <div className="hidden md:flex absolute -left-12 top-7 w-6 h-6 rounded-full bg-purple-50 border-2 border-purple-600 items-center justify-center -translate-x-1/2 z-10 shadow-xs">
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-600" />
                   </div>
 
                   {/* Top header row */}

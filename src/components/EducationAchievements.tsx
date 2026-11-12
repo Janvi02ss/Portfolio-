@@ -21,7 +21,7 @@ export const EducationAchievements: React.FC<EducationAchievementsProps> = ({
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-poppins font-black text-[#0F172A] tracking-tight">
               EDUCATION & ACHIEVEMENTS
             </h2>
-            <div className="w-16 h-1.5 bg-blue-600 mx-auto mt-4 rounded-full" />
+            <div className="w-20 h-1.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-600 mx-auto mt-4 rounded-full" />
           </div>
         </ScrollReveal>
 
@@ -30,7 +30,7 @@ export const EducationAchievements: React.FC<EducationAchievementsProps> = ({
           <div className="lg:col-span-7 space-y-5">
             <ScrollReveal direction="up" distance="sm" delay={100}>
               <div className="flex items-center gap-2.5 mb-3">
-                <div className="p-2.5 rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
+                <div className="p-2.5 rounded-xl bg-purple-50 text-purple-600 border border-purple-100">
                   <GraduationCap className="w-4 h-4" />
                 </div>
                 <h3 className="text-xs font-poppins font-bold uppercase tracking-wider text-slate-900">
@@ -42,7 +42,7 @@ export const EducationAchievements: React.FC<EducationAchievementsProps> = ({
                 {education.map((edu, idx) => (
                   <div
                     key={idx}
-                    className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-2xs hover:border-blue-300 transition-colors"
+                    className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-2xs hover:border-purple-300 transition-colors"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 mb-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-blue-600">

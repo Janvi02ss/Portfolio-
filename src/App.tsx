@@ -4,44 +4,24 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
-import SkillsInterests from './components/SkillsInterests';
 import EducationAchievements from './components/EducationAchievements';
 import ProjectsPlaceholder from './components/ProjectsPlaceholder';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import ConfirmationDrawer from './components/ConfirmationDrawer';
 
 export function App() {
   const [data] = useState(initialPortfolioData);
-  const [isChecklistOpen, setIsChecklistOpen] = useState(false);
-  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({
-    degree_institution: true,
-  });
-
-  const totalChecklistCount = 6;
-  const completedCount = Object.values(checkedItems).filter(Boolean).length;
-  const pendingCount = totalChecklistCount - completedCount;
-
-  const handleToggleCheck = (key: string) => {
-    setCheckedItems((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
-  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans selection:bg-blue-100 selection:text-blue-900">
-      {/* Navigation Header */}
-      <Header
-        onOpenChecklist={() => setIsChecklistOpen(true)}
-        pendingConfirmationsCount={pendingCount}
-      />
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans selection:bg-purple-100 selection:text-purple-900">
+      {/* Navigation Header with Resume button and Contact link */}
+      <Header />
 
       <main className="flex-1">
-        {/* 1. Hero Banner with Animated JG Logo and All-caps headline */}
+        {/* 1. Hero with centered portrait, waving hand animation, UI/UX code badge, and moving interactive toolkit */}
         <Hero />
 
-        {/* 2. About Me Section (Exact quote & text, normalized typography) */}
+        {/* 2. About Me Section (Colorful, highlighted, UI/UX & Graphic design pillars) */}
         <About
           quote={data.about.quote}
           paragraphs={data.about.paragraphs}
@@ -50,41 +30,21 @@ export function App() {
         {/* 3. Work Experience (All 3 experiences) */}
         <Experience experiences={data.experience} />
 
-        {/* 4. Skills & Interests with Editable Placeholders */}
-        <SkillsInterests
-          skillsFromCv={data.skills_and_interests.skills_from_cv}
-          interestsFromCv={data.skills_and_interests.interests_from_cv}
-          softwareSkillsNote={data.skills_and_interests.software_skills_note}
-          aiSkillsNote={data.skills_and_interests.ai_skills_note}
-        />
-
-        {/* 5. Education & Achievements (Without design pedagogy box) */}
+        {/* 4. Education & Achievements */}
         <EducationAchievements
           education={data.education}
           achievements={data.achievements}
         />
 
-        {/* 6. Selected Work (Projects coming soon placeholder) */}
+        {/* 5. Selected Work (Projects coming soon placeholder) */}
         <ProjectsPlaceholder />
 
-        {/* 7. Contact Details & Privacy preferences */}
-        <Contact
-          emails={data.contact.emails}
-          phoneNumbers={data.contact.phone_numbers}
-          publishingNote={data.contact.publishing_note}
-        />
+        {/* 6. Contact Section (Direct contact channels only, animated cards, resume download, revived per user request) */}
+        <Contact />
       </main>
 
-      {/* Footer with JG Logo */}
+      {/* Footer */}
       <Footer />
-
-      {/* Pre-launch verification drawer */}
-      <ConfirmationDrawer
-        isOpen={isChecklistOpen}
-        onClose={() => setIsChecklistOpen(false)}
-        checkedItems={checkedItems}
-        onToggleCheck={handleToggleCheck}
-      />
     </div>
   );
 }
