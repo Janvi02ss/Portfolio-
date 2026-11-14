@@ -18,10 +18,9 @@
     overflow-x: hidden;
   }
 
-  /* Poppins Bold Capitalized Headings as previously configured */
+  /* Poppins Font Family */
   h1, h2, h3, .font-poppins {
     font-family: 'Poppins', sans-serif;
-    text-transform: uppercase;
   }
 
   /* Editorial Serif for Quote */

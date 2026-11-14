@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { PenTool, Layout, Layers, Palette, Pause, Play, CheckCircle2 } from 'lucide-react';
+import { PenTool, Layout, Layers, Palette, Pause, Play, CheckCircle2, MousePointer } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 interface AboutProps {
@@ -7,7 +7,7 @@ interface AboutProps {
 }
 
 export const About: React.FC<AboutProps> = ({ quote }) => {
-  // FigJam Typewriter progressive reveal on scroll
+  // Figma-board progressive typing reveal on scroll
   const fullQuote = quote || "I gather moments like souvenirs and turn them into something of my own.";
   const [displayedQuote, setDisplayedQuote] = useState("");
   const [hasStartedTyping, setHasStartedTyping] = useState(false);
@@ -18,8 +18,15 @@ export const About: React.FC<AboutProps> = ({ quote }) => {
   const [activeSkillId, setActiveSkillId] = useState<number>(0);
   const [isOrbitPaused, setIsOrbitPaused] = useState<boolean>(false);
 
-  // Trigger typing once scrolled into view
+  // Trigger typing once scrolled into view (respecting reduced motion)
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayedQuote(fullQuote);
+      setHasStartedTyping(true);
+      setIsTypingComplete(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !hasStartedTyping) {
@@ -34,11 +41,11 @@ export const About: React.FC<AboutProps> = ({ quote }) => {
     }
 
     return () => observer.disconnect();
-  }, [hasStartedTyping]);
+  }, [hasStartedTyping, fullQuote]);
 
-  // Progressive FigJam writing reveal
+  // Progressive Figma typing reveal
   useEffect(() => {
-    if (!hasStartedTyping) return;
+    if (!hasStartedTyping || isTypingComplete) return;
 
     let index = 0;
     const interval = setInterval(() => {
@@ -49,10 +56,10 @@ export const About: React.FC<AboutProps> = ({ quote }) => {
         setIsTypingComplete(true);
         clearInterval(interval);
       }
-    }, 42);
+    }, 45);
 
     return () => clearInterval(interval);
-  }, [hasStartedTyping, fullQuote]);
+  }, [hasStartedTyping, isTypingComplete, fullQuote]);
 
   const skills = [
     {
@@ -101,7 +108,7 @@ export const About: React.FC<AboutProps> = ({ quote }) => {
 
         {/* Section Title: Poppins Bold Uppercase */}
         <ScrollReveal direction="up" distance="sm">
-          <div className="text-center mb-16">
+          <div className="text-center mb-14">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-black text-[#0F172A] tracking-tight uppercase">
               ABOUT ME
             </h2>
@@ -109,54 +116,46 @@ export const About: React.FC<AboutProps> = ({ quote }) => {
           </div>
         </ScrollReveal>
 
-        {/* FigJam-Inspired Progressive Typing Quote Presentation */}
+        {/* Clean Figma-Inspired Progressive Typing Quote Canvas (No extra chrome labels) */}
         <ScrollReveal direction="up" distance="sm" delay={100}>
           <div className="mb-16 max-w-3xl mx-auto">
-            {/* FigJam Board Canvas Container */}
-            <div className="relative rounded-3xl bg-[#FAFAF9] border border-slate-200 p-8 sm:p-12 shadow-xs overflow-hidden">
+            <div className="relative rounded-3xl bg-[#FAFAF9] border border-slate-200 p-8 sm:p-14 shadow-xs overflow-hidden">
               
-              {/* Subtle FigJam Canvas Dot Grid */}
+              {/* Subtle Figma Canvas Dot Grid */}
               <div
-                className="absolute inset-0 pointer-events-none opacity-[0.04]"
+                className="absolute inset-0 pointer-events-none opacity-[0.045]"
                 style={{
                   backgroundImage: `radial-gradient(#0F172A 1.5px, transparent 1.5px)`,
                   backgroundSize: '20px 20px',
                 }}
               />
 
-              {/* FigJam Top Tag */}
-              <div className="flex items-center justify-between mb-6 border-b border-slate-200/70 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#7C3AED]" />
-                  <span className="text-[11px] font-mono text-slate-500 uppercase font-semibold">
-                    FigJam Board · Guiding Philosophy
-                  </span>
-                </div>
-                <div className="text-[10px] font-mono text-slate-400">
-                  {isTypingComplete ? '● Completed' : '✎ Writing...'}
-                </div>
-              </div>
+              {/* Subtle Figma Selection Frame Corner Handles around Quote */}
+              <div className="relative z-10 border border-[#7C3AED]/30 bg-white/60 backdrop-blur-[2px] rounded-xl p-6 sm:p-8">
+                <span className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border-2 border-[#7C3AED] rounded-[2px]" />
+                <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border-2 border-[#7C3AED] rounded-[2px]" />
+                <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border-2 border-[#7C3AED] rounded-[2px]" />
+                <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border-2 border-[#7C3AED] rounded-[2px]" />
 
-              {/* Typed Quote */}
-              <blockquote className="min-h-[90px] sm:min-h-[80px] flex items-center">
-                <p className="font-editorial italic text-2xl sm:text-3xl md:text-4xl text-slate-900 leading-snug">
-                  <span>“{displayedQuote}</span>
-                  {!isTypingComplete && (
-                    <span className="inline-block w-2.5 h-7 sm:h-8 bg-[#7C3AED] ml-1 align-middle animate-figjam-caret rounded-xs" />
-                  )}
-                  <span>”</span>
-                </p>
-              </blockquote>
-
-              <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-400 font-mono">
-                <span>Janvi Gupta</span>
-                <span className="text-[#7C3AED] font-semibold">UX Core Value</span>
+                <blockquote className="min-h-[96px] sm:min-h-[84px] flex items-center justify-center text-center">
+                  <p className="font-editorial italic text-2xl sm:text-3xl md:text-4xl text-slate-900 leading-snug">
+                    <span>“{displayedQuote}</span>
+                    {!isTypingComplete ? (
+                      <span className="inline-flex items-center align-middle ml-0.5">
+                        <span className="inline-block w-[2.5px] h-7 sm:h-8 bg-[#7C3AED] animate-figjam-caret rounded-xs" />
+                        <MousePointer className="w-3.5 h-3.5 text-[#7C3AED] fill-[#7C3AED] -ml-0.5 translate-y-3" />
+                      </span>
+                    ) : (
+                      <span>”</span>
+                    )}
+                  </p>
+                </blockquote>
               </div>
             </div>
           </div>
         </ScrollReveal>
 
-        {/* Skills Orbit in Black Background with White Orbit Circles (Per User Request) */}
+        {/* Skills Orbit in Black Background with White Orbit Circles */}
         <div className="rounded-3xl bg-[#090D16] border border-slate-800 p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
           
           {/* Subtle Ambient Glow */}
@@ -237,7 +236,7 @@ export const About: React.FC<AboutProps> = ({ quote }) => {
               {/* Clean White Central Hub */}
               <div className="relative z-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white text-slate-900 border-4 border-white shadow-2xl flex flex-col items-center justify-center p-3 text-center">
                 <span className="w-2 h-2 rounded-full bg-[#7C3AED] mb-1 animate-pulse" />
-                <span className="text-[10px] font-mono text-slate-500 uppercase font-bold">
+                <span className="text-[10px] font-poppins text-slate-500 uppercase font-bold tracking-wider">
                   FOCUS
                 </span>
                 <span className="text-xs font-poppins font-black text-slate-900 tracking-tight leading-tight mt-0.5 uppercase">
@@ -247,7 +246,7 @@ export const About: React.FC<AboutProps> = ({ quote }) => {
                 {/* Pause/Play toggle indicator button */}
                 <button
                   onClick={() => setIsOrbitPaused(!isOrbitPaused)}
-                  className="mt-2 text-[9px] font-mono text-slate-500 hover:text-[#7C3AED] flex items-center gap-1 transition-colors cursor-pointer font-bold"
+                  className="mt-2 text-[9px] font-poppins text-slate-500 hover:text-[#7C3AED] flex items-center gap-1 transition-colors cursor-pointer font-bold uppercase"
                   title={isOrbitPaused ? 'Resume Orbit' : 'Pause Orbit'}
                 >
                   {isOrbitPaused ? <Play className="w-2.5 h-2.5 fill-current" /> : <Pause className="w-2.5 h-2.5 fill-current" />}
@@ -259,13 +258,13 @@ export const About: React.FC<AboutProps> = ({ quote }) => {
 
             {/* Orbit Active Detail Card on Black Background */}
             <div className="w-full md:w-80 bg-slate-900/90 backdrop-blur-md rounded-3xl p-6 sm:p-7 border border-slate-800 shadow-xl">
-              <div className="flex items-center gap-2 mb-3">
+              <div className="flex items-center gap-2.5 mb-3">
                 <div className="w-9 h-9 rounded-xl bg-[#7C3AED] text-white flex items-center justify-center shadow-md">
                   {React.createElement(activeSkill.icon, { className: 'w-4 h-4 text-white' })}
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-[#DDD6FE] font-bold block">
-                    Discipline 0{activeSkill.id + 1}
+                  <span className="text-[10px] font-poppins uppercase text-[#DDD6FE] font-bold tracking-wider block">
+                    0{activeSkill.id + 1}
                   </span>
                   <h4 className="font-poppins font-black text-white text-sm tracking-tight uppercase">
                     {activeSkill.title}
@@ -278,7 +277,7 @@ export const About: React.FC<AboutProps> = ({ quote }) => {
               </p>
 
               <div className="space-y-2 pt-4 border-t border-slate-800">
-                <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block">
+                <span className="text-[10px] font-poppins uppercase text-slate-400 font-bold tracking-wider block">
                   Core Competencies
                 </span>
                 {activeSkill.deliverables.map((item, idx) => (

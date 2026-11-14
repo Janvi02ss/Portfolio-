@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Mail, Phone, ExternalLink, Copy, Check, FileText, ArrowUpRight, Sparkles } from 'lucide-react';
+import React from 'react';
+import { Mail, Phone, ExternalLink, FileText, ArrowUpRight, Sparkles } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 const LinkedInIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" }) => (
@@ -9,14 +9,6 @@ const LinkedInIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" 
 );
 
 export const Contact: React.FC = () => {
-  const [copiedItem, setCopiedItem] = useState<string | null>(null);
-
-  const handleCopy = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedItem(label);
-    setTimeout(() => setCopiedItem(null), 2500);
-  };
-
   const contactChannels = [
     {
       id: 'email',
@@ -26,24 +18,27 @@ export const Contact: React.FC = () => {
       actionType: 'Send Email',
       icon: Mail,
       gradient: 'from-[#7C3AED] to-[#4F46E5]',
+      isEmail: true,
     },
     {
       id: 'phone1',
-      title: '', // Removed "direct phone" text as requested
+      title: '',
       value: '+91 9330765991',
       actionUrl: 'tel:+919330765991',
       actionType: 'Call Now',
       icon: Phone,
       gradient: 'from-violet-600 to-purple-600',
+      isEmail: false,
     },
     {
       id: 'phone2',
-      title: '', // Removed "alternative contact" text as requested
+      title: '',
       value: '+91 9123792824',
       actionUrl: 'tel:+919123792824',
       actionType: 'Call Now',
       icon: Phone,
       gradient: 'from-purple-600 to-indigo-600',
+      isEmail: false,
     },
   ];
 
@@ -51,8 +46,8 @@ export const Contact: React.FC = () => {
     <section id="contact" className="py-24 md:py-32 bg-[#090D16] text-white border-t border-slate-800 relative overflow-hidden">
       
       {/* Background Animated Elements */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-[#7C3AED]/20 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
-      <div className="absolute bottom-10 left-10 w-96 h-96 bg-indigo-900/20 rounded-full blur-3xl pointer-events-none animate-float-1" />
+      <div className="absolute top-10 right-10 w-96 h-96 bg-[#7C3AED]/20 rounded-full blur-3xl pointer-events-none animate-float-2" />
+      <div className="absolute bottom-10 left-10 w-96 h-96 bg-indigo-900/25 rounded-full blur-3xl pointer-events-none animate-float-1" />
       
       {/* Subtle Dot Grid */}
       <div
@@ -73,9 +68,9 @@ export const Contact: React.FC = () => {
             </h2>
             <div className="w-16 h-1 bg-[#7C3AED] mx-auto mt-3 rounded-full" />
             
-            {/* Requested Exact Editorial Intro Quote */}
+            {/* Editorial Intro without quotes or trailing period */}
             <p className="font-editorial italic text-lg sm:text-xl text-slate-300 max-w-xl mx-auto mt-6 leading-relaxed">
-              “Have an interesting problem to solve, a project to explore, or simply want to connect? I’d love to hear from you.”
+              Have an interesting problem to solve, a project to explore, or simply want to connect? I’d love to hear from you
             </p>
           </div>
         </ScrollReveal>
@@ -85,7 +80,6 @@ export const Contact: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {contactChannels.map((channel, idx) => {
               const Icon = channel.icon;
-              const isCopied = copiedItem === channel.id;
 
               return (
                 <ScrollReveal
@@ -102,7 +96,7 @@ export const Contact: React.FC = () => {
                           <Icon className="w-5 h-5" />
                         </div>
                         {channel.title && (
-                          <span className="text-[10px] font-mono text-[#DDD6FE] uppercase font-bold tracking-wider">
+                          <span className="text-[10px] font-poppins text-[#DDD6FE] uppercase font-bold tracking-wider">
                             {channel.title}
                           </span>
                         )}
@@ -111,7 +105,9 @@ export const Contact: React.FC = () => {
                       {/* Contact Value */}
                       <a
                         href={channel.actionUrl}
-                        className="text-base font-bold text-white hover:text-[#A78BFA] transition-colors block break-words font-poppins"
+                        className={`text-base font-semibold text-white hover:text-[#A78BFA] transition-colors block break-words ${
+                          channel.isEmail ? 'lowercase font-sans' : 'font-poppins'
+                        }`}
                       >
                         {channel.value}
                       </a>
@@ -120,29 +116,11 @@ export const Contact: React.FC = () => {
                     <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
                       <a
                         href={channel.actionUrl}
-                        className="text-xs font-poppins font-bold uppercase tracking-wider text-[#A78BFA] hover:text-white flex items-center gap-1 transition-colors"
+                        className="text-xs font-poppins font-bold uppercase tracking-wider text-[#A78BFA] hover:text-white flex items-center gap-1.5 transition-colors"
                       >
                         <span>{channel.actionType}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
-
-                      <button
-                        onClick={() => handleCopy(channel.value, channel.id)}
-                        className="p-1.5 rounded-lg bg-slate-800 hover:bg-[#7C3AED] text-slate-300 hover:text-white transition-all cursor-pointer text-xs flex items-center gap-1 shadow-2xs"
-                        title="Copy to clipboard"
-                      >
-                        {isCopied ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            <span className="text-[10px] text-emerald-400 font-mono font-bold">COPIED</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5" />
-                            <span className="text-[10px] text-slate-400 font-mono">COPY</span>
-                          </>
-                        )}
-                      </button>
                     </div>
                   </div>
                 </ScrollReveal>
@@ -150,13 +128,13 @@ export const Contact: React.FC = () => {
             })}
           </div>
 
-          {/* Social Profiles & Resume Row on Dark Theme */}
+          {/* Social Profiles & Improvised Resume Row */}
           <ScrollReveal direction="up" distance="sm" delay={250}>
-            <div className="bg-slate-900/90 backdrop-blur-md rounded-2xl p-6 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+            <div className="bg-slate-900/90 backdrop-blur-md rounded-2xl p-6 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-xl">
               
               {/* Profile links */}
               <div className="flex flex-wrap items-center gap-3 text-xs font-poppins font-semibold">
-                <span className="text-[10px] font-mono uppercase text-slate-400 font-bold mr-1">
+                <span className="text-[10px] font-poppins uppercase text-slate-400 font-bold tracking-wider mr-1">
                   PROFILES:
                 </span>
 
@@ -172,7 +150,7 @@ export const Contact: React.FC = () => {
                 </a>
 
                 <a
-                  href="https://www.behance.net/janvi_gupta4"
+                  href="https://www.behance.net/janvigupta4"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-[#7C3AED] text-white border border-slate-700 hover:border-[#7C3AED] transition-all shadow-2xs hover:scale-105"
@@ -196,16 +174,19 @@ export const Contact: React.FC = () => {
                 </a>
               </div>
 
-              {/* View Resume PDF Action */}
-              <div className="flex items-center gap-2 shrink-0">
+              {/* Improvised Resume PDF Action */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0 pt-4 md:pt-0 border-t md:border-t-0 border-slate-800/80">
+                <span className="text-xs text-slate-400 font-medium">
+                  Want the full breakdown?
+                </span>
                 <a
                   href="/assets/Janvi_Gupta_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-poppins font-bold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-poppins font-bold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-[0_0_20px_rgba(124,58,237,0.45)] hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>RESUME (PDF)</span>
+                  <span>VIEW COMPLETE CV</span>
                   <ExternalLink className="w-3 h-3 opacity-80" />
                 </a>
               </div>

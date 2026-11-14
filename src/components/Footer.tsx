@@ -1,61 +1,105 @@
-import React from 'react';
-import { ArrowUp, FileText } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ArrowUp, Clock, Sparkles } from 'lucide-react';
+
+const DESIGN_MANTRAS = [
+  'Empathy first, pixels second',
+  'Clarity turns complexity into delight',
+  'Every micro-interaction tells a story',
+  'Designed for humans, crafted with intent',
+];
 
 export const Footer: React.FC = () => {
+  const [mantraIdx, setMantraIdx] = useState(0);
+  const [istTime, setIstTime] = useState('');
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date());
+        setIstTime(formatted);
+      } catch {
+        setIstTime('');
+      }
+    };
+
+    updateClock();
+    const clockTimer = setInterval(updateClock, 30000);
+    return () => clearInterval(clockTimer);
+  }, []);
+
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const mantraTimer = setInterval(() => {
+      setMantraIdx((prev) => (prev + 1) % DESIGN_MANTRAS.length);
+    }, 4000);
+    return () => clearInterval(mantraTimer);
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const cycleMantra = () => {
+    setMantraIdx((prev) => (prev + 1) % DESIGN_MANTRAS.length);
+  };
+
   return (
-    <footer className="bg-white border-t border-slate-200/90 py-12 text-[#0F172A]">
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-100">
-          <div>
-            <span className="text-lg font-poppins font-black tracking-tight text-[#0F172A]">
-              Janvi Gupta
+    <footer className="bg-[#060911] border-t border-slate-800/80 py-10 text-white relative overflow-hidden">
+      {/* Subtle bottom accent glow */}
+      <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-[28rem] h-32 bg-[#7C3AED]/15 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 relative z-10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          
+          {/* Useful Live Local Time & Availability Pulse for Recruiters */}
+          <div className="flex items-center gap-3 text-xs text-slate-300 bg-slate-900/80 border border-slate-800 px-4 py-2 rounded-full">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
             </span>
-            <span className="block text-[11px] font-mono uppercase tracking-wider text-[#7C3AED] mt-0.5 font-semibold">
-              Human-Centered UI/UX & Visual Design
+            <Clock className="w-3.5 h-3.5 text-[#A78BFA]" />
+            <span className="font-poppins font-medium">
+              India (IST){istTime ? ` · ${istTime}` : ''}
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-poppins font-bold uppercase tracking-wider text-slate-600">
-            <a href="#about" className="hover:text-[#7C3AED] transition-colors">ABOUT</a>
-            <a href="#experience" className="hover:text-[#7C3AED] transition-colors">EXPERIENCE</a>
-            <a href="#education" className="hover:text-[#7C3AED] transition-colors">EDUCATION</a>
-            <a href="#projects" className="hover:text-[#7C3AED] transition-colors">MY WORK</a>
-            <a href="#contact" className="hover:text-[#7C3AED] transition-colors">CONTACT</a>
-          </div>
-
+          {/* Interactive & Animated Design Mantra Cycler */}
           <button
+            type="button"
+            onClick={cycleMantra}
+            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/60 hover:bg-purple-950/50 border border-slate-800 hover:border-purple-500/40 transition-all duration-300 cursor-pointer"
+            title="Click to cycle design note"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#A78BFA] group-hover:rotate-12 transition-transform" />
+            <span
+              key={mantraIdx}
+              className="font-editorial italic text-sm text-slate-200 transition-opacity duration-500"
+            >
+              {DESIGN_MANTRAS[mantraIdx]}
+            </span>
+          </button>
+
+          {/* Animated Back-to-Top Action */}
+          <button
+            type="button"
             onClick={scrollToTop}
-            className="p-2.5 rounded-full bg-slate-50 border border-slate-200 text-slate-700 hover:bg-[#0F172A] hover:text-white transition-all duration-200 shadow-2xs hover:shadow-xs cursor-pointer"
-            aria-label="Scroll to top"
+            className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#7C3AED]/15 hover:bg-[#7C3AED] border border-[#7C3AED]/40 text-xs font-poppins font-bold uppercase tracking-wider text-[#DDD6FE] hover:text-white transition-all duration-300 cursor-pointer hover:shadow-[0_0_20px_rgba(124,58,237,0.45)]"
+            aria-label="Scroll back to top"
             title="Back to top"
           >
-            <ArrowUp className="w-4 h-4" />
+            <span>Back to top</span>
+            <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-1" />
           </button>
-        </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2 font-mono">
-          <p>
-            © {new Date().getFullYear()} Janvi Gupta. Crafted with intention.
-          </p>
-          <div className="flex items-center gap-3">
-            <a
-              href="/assets/Janvi_Gupta_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#7C3AED] hover:underline font-semibold flex items-center gap-1"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Resume PDF</span>
-            </a>
-            <span className="text-slate-300">·</span>
-            <span className="text-slate-500">
-              Designer Portfolio
-            </span>
-          </div>
         </div>
       </div>
     </footer>

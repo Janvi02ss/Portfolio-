@@ -47,15 +47,7 @@ export const Header: React.FC = () => {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 flex items-center justify-between">
-        
-        {/* Janvi Gupta in Clean Editorial Typography */}
-        <a href="#top" className="group focus:outline-none">
-          <span className="text-lg font-poppins font-black tracking-tight text-[#0F172A] group-hover:text-[#7C3AED] transition-colors">
-            Janvi Gupta
-          </span>
-        </a>
-
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 flex items-center justify-end">
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-6" aria-label="Main Navigation">
           {navLinks.map((link) => {
@@ -85,7 +77,7 @@ export const Header: React.FC = () => {
             href="/assets/Janvi_Gupta_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-poppins font-bold rounded-full bg-[#0F172A] hover:bg-[#7C3AED] text-white transition-all duration-200 shadow-2xs hover:shadow-xs cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            className="group flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-poppins font-bold uppercase rounded-full bg-[#0F172A] hover:bg-[#7C3AED] text-white transition-all duration-200 shadow-2xs hover:shadow-xs cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
             title="Open Janvi Gupta's Resume (PDF)"
           >
             <FileText className="w-3.5 h-3.5" />
@@ -100,7 +92,7 @@ export const Header: React.FC = () => {
             href="/assets/Janvi_Gupta_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-poppins font-bold shadow-xs"
+            className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-poppins font-bold uppercase shadow-xs"
             aria-label="Open Resume PDF"
           >
             <FileText className="w-3 h-3" />
@@ -141,7 +133,7 @@ export const Header: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-xs py-2.5 bg-[#0F172A] hover:bg-[#7C3AED] text-white rounded-xl flex items-center justify-center gap-2 font-poppins font-bold shadow-xs transition-colors"
+                className="w-full text-xs py-2.5 bg-[#0F172A] hover:bg-[#7C3AED] text-white rounded-xl flex items-center justify-center gap-2 font-poppins font-bold uppercase shadow-xs transition-colors"
               >
                 <FileText className="w-4 h-4" />
                 <span>Open Resume (PDF)</span>
