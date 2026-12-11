@@ -1,7 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, FileText, ExternalLink } from 'lucide-react';
+import { Menu, X, FileText, ExternalLink, Sun, Moon } from 'lucide-react';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
@@ -10,9 +15,8 @@ export const Header: React.FC = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      // Identify active section in viewport
-      const sections = ['about', 'experience', 'education', 'projects', 'contact'];
-      const scrollPos = window.scrollY + 120;
+      const sections = ['craft', 'about', 'experience', 'education', 'projects', 'contact'];
+      const scrollPos = window.scrollY + 140;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
@@ -32,114 +36,135 @@ export const Header: React.FC = () => {
   }, []);
 
   const navLinks = [
-    { id: 'about', label: 'ABOUT', href: '#about' },
-    { id: 'experience', label: 'EXPERIENCE', href: '#experience' },
-    { id: 'education', label: 'EDUCATION', href: '#education' },
-    { id: 'projects', label: 'MY WORK', href: '#projects' },
-    { id: 'contact', label: 'CONTACT', href: '#contact' },
+    { id: 'craft', label: 'UI/UX', href: '#craft' },
+    { id: 'about', label: 'About', href: '#about' },
+    { id: 'experience', label: 'Experience', href: '#experience' },
+    { id: 'education', label: 'Education', href: '#education' },
+    { id: 'projects', label: 'My Work', href: '#projects' },
+    { id: 'contact', label: 'Contact', href: '#contact' },
   ];
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/90 py-3 shadow-2xs'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 flex items-center justify-end">
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6" aria-label="Main Navigation">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`text-xs font-poppins font-semibold tracking-wide transition-colors relative py-1 ${
-                  isActive
-                    ? 'text-[#7C3AED] font-bold'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <span>{link.label}</span>
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#7C3AED] rounded-full" />
-                )}
-              </a>
-            );
-          })}
+    <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+      <div
+        className={`max-w-5xl mx-auto pointer-events-auto transition-all duration-300 rounded-2xl border ${
+          isScrolled
+            ? 'bg-white/90 dark:bg-[#111420]/90 backdrop-blur-md border-slate-200/90 dark:border-slate-800 shadow-sm py-2.5 px-4 sm:px-5'
+            : 'bg-white/65 dark:bg-[#111420]/65 backdrop-blur-sm border-slate-200/60 dark:border-slate-800/60 py-2.5 px-4 sm:px-5'
+        }`}
+      >
+        <div className="flex items-center justify-between md:justify-end gap-4">
+          {/* Mobile Left Anchor: Quick Theme Toggle so mobile stays balanced without adding top-left name */}
+          <div className="flex md:hidden items-center">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-100/90 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 transition-colors cursor-pointer"
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+            </button>
+          </div>
 
-          <span className="w-px h-4 bg-slate-200 mx-1" />
+          {/* Desktop Navigation with Roll-Over Link Animation */}
+          <nav className="hidden md:flex items-center gap-6" aria-label="Main Navigation">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`roll-link text-xs font-poppins font-semibold tracking-wide transition-colors whitespace-nowrap shrink-0 py-1 ${
+                    isActive
+                      ? 'text-[#7C3AED] dark:text-[#A78BFA]'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                  }`}
+                >
+                  <span className="roll-link-inner h-[1.25em]">
+                    <span>{link.label}</span>
+                    <span aria-hidden="true" className="text-[#7C3AED] dark:text-[#A78BFA]">
+                      {link.label}
+                    </span>
+                  </span>
+                </a>
+              );
+            })}
 
-          {/* Resume PDF Action Button */}
-          <a
-            href="/assets/Janvi_Gupta_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-poppins font-bold uppercase rounded-full bg-[#0F172A] hover:bg-[#7C3AED] text-white transition-all duration-200 shadow-2xs hover:shadow-xs cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
-            title="Open Janvi Gupta's Resume (PDF)"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Resume</span>
-            <ExternalLink className="w-3 h-3 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
-        </nav>
+            <span className="w-px h-4 bg-slate-200 dark:bg-slate-700 mx-0.5 shrink-0" />
 
-        {/* Mobile menu trigger */}
-        <div className="flex md:hidden items-center gap-2">
-          <a
-            href="/assets/Janvi_Gupta_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-poppins font-bold uppercase shadow-xs"
-            aria-label="Open Resume PDF"
-          >
-            <FileText className="w-3 h-3" />
-            <span>Resume</span>
-          </a>
+            {/* Light / Dark Mode Switch */}
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="p-2 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 hover:bg-violet-100 dark:hover:bg-violet-950/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200 cursor-pointer shrink-0"
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+            </button>
 
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 text-slate-800 hover:text-[#7C3AED] transition-colors focus:outline-none cursor-pointer"
-            aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5 text-slate-800" />}
-          </button>
+            {/* Primary Resume PDF Action Button */}
+            <a
+              href="/assets/Janvi_Gupta_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1.5 px-4 py-2 text-xs font-poppins font-bold rounded-xl bg-[#111827] dark:bg-[#7C3AED] hover:bg-[#7C3AED] dark:hover:bg-[#6D28D9] text-white transition-all duration-200 shadow-2xs hover:shadow-sm cursor-pointer whitespace-nowrap shrink-0"
+              title="Open Janvi Gupta's Resume (PDF)"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Resume</span>
+              <ExternalLink className="w-3 h-3 opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          </nav>
+
+          {/* Mobile Right Actions: Resume + Burger (touch targets >= 44px) */}
+          <div className="flex md:hidden items-center gap-2">
+            <a
+              href="/assets/Janvi_Gupta_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111827] dark:bg-[#7C3AED] text-white text-xs font-poppins font-bold shadow-xs whitespace-nowrap"
+              aria-label="Open Resume PDF"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Resume</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-100/90 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700/80 hover:text-[#7C3AED] transition-colors cursor-pointer"
+              aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-6 py-5 shadow-lg animate-fadeIn">
-          <nav className="flex flex-col gap-3.5">
+        <div className="md:hidden mt-2 max-w-5xl mx-auto pointer-events-auto rounded-2xl bg-white/95 dark:bg-[#111420]/95 backdrop-blur-lg border border-slate-200 dark:border-slate-800 px-5 py-4 shadow-xl">
+          <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`text-sm font-poppins py-1 transition-colors ${
+                className={`min-h-[44px] flex items-center justify-between px-3 rounded-xl text-sm font-poppins transition-colors ${
                   activeSection === link.id
-                    ? 'text-[#7C3AED] font-bold'
-                    : 'text-slate-800 hover:text-[#7C3AED] font-medium'
+                    ? 'bg-violet-50 dark:bg-violet-950/50 text-[#7C3AED] dark:text-[#A78BFA] font-bold'
+                    : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 font-medium'
                 }`}
               >
-                {link.label}
+                <span>{link.label}</span>
+                {activeSection === link.id && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED] dark:bg-[#A78BFA]" />
+                )}
               </a>
             ))}
-            <div className="pt-3 border-t border-slate-200">
-              <a
-                href="/assets/Janvi_Gupta_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-xs py-2.5 bg-[#0F172A] hover:bg-[#7C3AED] text-white rounded-xl flex items-center justify-center gap-2 font-poppins font-bold uppercase shadow-xs transition-colors"
-              >
-                <FileText className="w-4 h-4" />
-                <span>Open Resume (PDF)</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-              </a>
-            </div>
           </nav>
         </div>
       )}

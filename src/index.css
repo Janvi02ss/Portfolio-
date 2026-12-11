@@ -1,45 +1,52 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    --color-dark: #0F172A;
-    --color-dark-surface: #1E293B;
-    --color-light: #FFFFFF;
-    --color-bg: #FAFAF9;
-    --color-accent-violet: #7C3AED;
-    --color-accent-lavender: #DDD6FE;
-    --color-border: #E2E8F0;
+    --color-canvas: #FAFAF9;
+    --color-surface: #FFFFFF;
+    --color-ink: #111827;
+    --color-accent: #7C3AED;
+    --color-accent-soft: #EDE9FE;
+  }
+
+  .dark {
+    --color-canvas: #090B11;
+    --color-surface: #121521;
+    --color-ink: #F3F4F6;
+    --color-accent: #A78BFA;
+    --color-accent-soft: rgba(124, 58, 237, 0.16);
   }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #FAFAF9;
-    color: #0F172A;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     overflow-x: hidden;
   }
 
-  /* Poppins Font Family */
-  h1, h2, h3, .font-poppins {
-    font-family: 'Poppins', sans-serif;
+  /* Display Sans */
+  h1, h2, .font-poppins {
+    font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
   }
 
-  /* Editorial Serif for Quote */
-  .font-editorial, .font-about-italic {
-    font-family: 'Lora', Georgia, serif;
-    font-style: italic;
+  /* Editorial Serif for Quote & Academic Elegance */
+  .font-editorial, .font-about-italic, .font-playfair {
+    font-family: 'Playfair Display', Georgia, serif;
   }
 }
 
-/* Custom scrollbar in crisp slate and subtle violet */
+/* Custom scrollbar in slate & violet */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAFAF9;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
   border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #7C3AED;
@@ -48,11 +55,11 @@
 /* Subtle Waving Hand Animation */
 @keyframes subtleWave {
   0% { transform: rotate(0deg); }
-  12% { transform: rotate(14deg); }
+  12% { transform: rotate(16deg); }
   24% { transform: rotate(-6deg); }
-  36% { transform: rotate(12deg); }
-  48% { transform: rotate(-3deg); }
-  60% { transform: rotate(8deg); }
+  36% { transform: rotate(14deg); }
+  48% { transform: rotate(-4deg); }
+  60% { transform: rotate(10deg); }
   72% { transform: rotate(0deg); }
   100% { transform: rotate(0deg); }
 }
@@ -63,7 +70,7 @@
   animation: subtleWave 2.4s infinite ease-in-out;
 }
 
-/* Gentle floating animations for design artifacts */
+/* Gentle floating animations for workspace artifacts */
 @keyframes floatGentle1 {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
   50% { transform: translateY(-6px) rotate(0.8deg); }
@@ -115,12 +122,59 @@
   animation-play-state: paused !important;
 }
 
-/* Mouse Wheel Scroll Indicator */
-@keyframes mouseScrollDot {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(7px); opacity: 0; }
+/* Rhythmic Marquee Strip */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-.animate-mouse-dot {
-  animation: mouseScrollDot 1.6s ease-in-out infinite;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Rolling Link Micro-interaction */
+.roll-link {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.roll-link-inner {
+  display: inline-flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roll-link:hover .roll-link-inner,
+.roll-link:focus-visible .roll-link-inner {
+  transform: translateY(-50%);
+}
+
+/* Subtle Pulse Ripple for Prototypes */
+@keyframes softPing {
+  0% { transform: scale(0.85); opacity: 0.8; }
+  80%, 100% { transform: scale(2.1); opacity: 0; }
+}
+
+.animate-soft-ping {
+  animation: softPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave,
+  .animate-float-1,
+  .animate-float-2,
+  .animate-orbit-slow,
+  .animate-orbit-counter,
+  .animate-marquee,
+  .animate-soft-ping {
+    animation: none !important;
+  }
 }

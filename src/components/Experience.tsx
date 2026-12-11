@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ExperienceItem } from '../data/portfolioContent';
-import { Calendar, Briefcase, ChevronRight } from 'lucide-react';
+import { Briefcase, ChevronRight, ChevronDown } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 interface ExperienceProps {
@@ -8,86 +8,104 @@ interface ExperienceProps {
 }
 
 export const Experience: React.FC<ExperienceProps> = ({ experiences }) => {
+  const [expandedId, setExpandedId] = useState<string>(experiences[0]?.id || 'exp-1');
+
   return (
     <section
       id="experience"
-      className="py-24 md:py-32 bg-gradient-to-b from-[#090D16] via-[#130D24] to-[#090D16] text-white border-t border-slate-800 relative overflow-hidden"
+      className="py-20 md:py-28 bg-white dark:bg-[#0D1019] border-b border-slate-200/80 dark:border-slate-800/80 relative overflow-hidden transition-colors duration-300"
     >
-      {/* Subtle ambient deep purple glow */}
-      <div className="absolute top-12 left-1/4 w-96 h-96 bg-[#7C3AED]/12 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-12 right-1/4 w-80 h-80 bg-purple-700/12 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 relative z-10">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 relative z-10">
         
         {/* Section Header */}
         <ScrollReveal direction="up" distance="sm">
-          <div className="text-center mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-black text-white tracking-tight uppercase">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-black text-[#111827] dark:text-white tracking-tight uppercase">
               WORK EXPERIENCE
             </h2>
-            <div className="w-16 h-1 bg-[#7C3AED] mx-auto mt-3 rounded-full" />
-            <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mt-3">
-              Hands-on background in visual design, brand assets, social campaigns, and dashboard interface support.
+            <div className="w-16 h-1 bg-[#7C3AED] dark:bg-[#A78BFA] mx-auto mt-3 rounded-full" />
+            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mt-4">
+              Hands-on experience across visual design, brand assets, social campaigns, and analytics interface support.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* Editorial Timeline Layout */}
-        <div className="relative space-y-10">
-          
-          {/* Subtle vertical spine line */}
-          <div className="hidden sm:block absolute top-4 bottom-4 left-[15px] w-[1px] bg-purple-500/25" />
+        {/* Clean Editorial Interactive Timeline Cards */}
+        <div className="space-y-4">
+          {experiences.map((exp, idx) => {
+            const isExpanded = expandedId === exp.id;
+            const indexLabel = `0${idx + 1}`;
 
-          {experiences.map((exp, idx) => (
-            <ScrollReveal
-              key={exp.id}
-              direction="up"
-              distance="sm"
-              delay={idx * 100}
-            >
-              <div className="relative sm:pl-12 group">
-                
-                {/* Timeline node */}
-                <div className="hidden sm:flex absolute left-0 top-1.5 w-[31px] h-[31px] rounded-full bg-[#130D24] border border-purple-500/35 items-center justify-center transition-all duration-300 group-hover:border-[#A78BFA] group-hover:shadow-[0_0_12px_rgba(167,139,250,0.4)]">
-                  <span className="w-2 h-2 rounded-full bg-[#DDD6FE] group-hover:bg-[#A78BFA] transition-colors" />
-                </div>
-
-                {/* Experience Banner Card */}
-                <div className="bg-slate-900/85 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-purple-500/25 shadow-xl transition-all duration-300 group-hover:border-[#A78BFA]/60 group-hover:shadow-[0_0_28px_rgba(124,58,237,0.2)]">
-                  
-                  {/* Role Header & Date */}
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pb-4 mb-4 border-b border-purple-500/15">
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-poppins font-black text-white tracking-tight">
-                        {exp.role}
-                      </h3>
-                      <div className="text-xs font-semibold text-[#DDD6FE] mt-1 flex items-center gap-1.5 font-poppins">
-                        <Briefcase className="w-3.5 h-3.5 text-[#A78BFA]" />
-                        <span>{exp.organisation}</span>
+            return (
+              <ScrollReveal
+                key={exp.id}
+                direction="up"
+                distance="sm"
+                delay={idx * 80}
+              >
+                <div
+                  className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                    isExpanded
+                      ? 'bg-[#FAFAF9] dark:bg-[#141826] border-[#7C3AED]/60 dark:border-[#A78BFA]/50 shadow-sm'
+                      : 'bg-white dark:bg-[#111420] border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setExpandedId(isExpanded ? '' : exp.id)}
+                    className="w-full text-left p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"
+                    aria-expanded={isExpanded}
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="text-sm font-poppins font-extrabold text-[#7C3AED] dark:text-[#A78BFA] tabular-nums pt-0.5 shrink-0">
+                        {indexLabel}
+                      </span>
+                      <div>
+                        <h3 className="text-base sm:text-xl font-poppins font-bold text-slate-900 dark:text-white tracking-tight">
+                          {exp.role}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-200">
+                            <Briefcase className="w-3.5 h-3.5 text-[#7C3AED] dark:text-[#A78BFA]" />
+                            {exp.organisation}
+                          </span>
+                          <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                          <span className="text-slate-500 dark:text-slate-400 tabular-nums font-medium">
+                            {exp.dates}
+                          </span>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 text-xs font-poppins font-semibold tracking-wide text-[#DDD6FE] bg-purple-950/70 px-3.5 py-1.5 rounded-full border border-purple-500/30 w-fit">
-                      <Calendar className="w-3.5 h-3.5 text-[#A78BFA]" />
-                      <span>{exp.dates}</span>
+                    <div className="flex items-center justify-end sm:pl-4">
+                      <span
+                        className={`p-2 rounded-xl border transition-transform duration-300 ${
+                          isExpanded
+                            ? 'bg-[#7C3AED] border-[#7C3AED] text-white rotate-180'
+                            : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </span>
                     </div>
-                  </div>
+                  </button>
 
-                  {/* Responsibilities */}
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    {exp.responsibilities.map((resp, rIdx) => (
-                      <li key={rIdx} className="flex items-start gap-2.5">
-                        <ChevronRight className="w-3.5 h-3.5 text-[#A78BFA] shrink-0 mt-1" />
-                        <span>{resp}</span>
-                      </li>
-                    ))}
-                  </ul>
-
+                  {isExpanded && (
+                    <div className="px-5 sm:px-7 pb-6 pt-1 pl-5 sm:pl-16 border-t border-slate-200/70 dark:border-slate-800/80">
+                      <ul className="space-y-2.5 pt-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {exp.responsibilities.map((resp, rIdx) => (
+                          <li key={rIdx} className="flex items-start gap-2.5">
+                            <ChevronRight className="w-4 h-4 text-[#7C3AED] dark:text-[#A78BFA] shrink-0 mt-0.5" />
+                            <span>{resp}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
-              </div>
-            </ScrollReveal>
-          ))}
-
+              </ScrollReveal>
+            );
+          })}
         </div>
 
       </div>

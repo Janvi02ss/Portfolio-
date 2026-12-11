@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { initialPortfolioData } from './data/portfolioContent';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import DesignCraftSection from './components/DesignCraftSection';
 import About from './components/About';
 import Experience from './components/Experience';
 import EducationAchievements from './components/EducationAchievements';
@@ -11,36 +12,63 @@ import Footer from './components/Footer';
 
 export function App() {
   const [data] = useState(initialPortfolioData);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof document !== 'undefined') {
+      return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('janvi-theme', theme);
+    } catch {
+      // Ignore storage failures
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-[#0F172A] font-sans selection:bg-purple-100 selection:text-purple-900">
-      {/* 1. Header Navigation with Section Highlights & Resume PDF */}
-      <Header />
+    <div className="min-h-screen flex flex-col bg-[#FAFAF9] dark:bg-[#090B11] text-[#111827] dark:text-[#F3F4F6] transition-colors duration-300">
+      {/* 1. Floating Header with Rolling Nav Links, Light/Dark Switch & Resume */}
+      <Header theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="flex-1">
-        {/* 2. Hero Section: Refined Portrait, Animated Cursor, Workspace Artifacts, Balanced Typography & Curious About */}
+        {/* 2. Split-Screen Editorial Hero with Portrait, IST Live Time & Location, and Studio Artifacts */}
         <Hero />
 
-        {/* 3. About Me Section: FigJam Progressive Typewriter Quote & Interactive Skills Orbit */}
+        {/* 3. Dedicated UI, UX & Digital Experiences Section with Custom SVG Infographics & Icons */}
+        <DesignCraftSection />
+
+        {/* 4. About Me Section: FigJam Progressive Typewriter Quote & Dual-Theme Orbital Skills */}
         <About quote={data.about.quote} />
 
-        {/* 4. Work Experience Section: Clean Editorial Timeline without Warnings */}
+        {/* 5. Work Experience Section: Clean Editorial Timeline */}
         <Experience experiences={data.experience} />
 
-        {/* 5. Education & Leadership Section: Actual Credentials without High School or Reference Labels */}
+        {/* 6. Education & Leadership Section: Editorial Serif Fonts & Studio Architecture Backdrop */}
         <EducationAchievements
           education={data.education}
           achievements={data.achievements}
         />
 
-        {/* 6. Selected Work Section: Disciplined Project Grid & Destination Links */}
+        {/* 7. Check Out My Work Section: Tactile Layered Showcase Card & Behance Link */}
         <ProjectsPlaceholder />
 
-        {/* 7. Contact Section: Editorial Intro Quote, Direct Contact Channels & Copy Toast */}
+        {/* 8. Contact Section: Editorial Intro & Verified Direct Channels */}
         <Contact />
       </main>
 
-      {/* 8. Footer: Back-to-top & Verified Links */}
+      {/* 9. Footer: Live IST Time & Location, Interactive Design Note & Back-to-Top */}
       <Footer />
     </div>
   );

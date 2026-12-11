@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUp, Clock, Sparkles } from 'lucide-react';
+import { ArrowUp, Sparkles } from 'lucide-react';
+import IndianTimeClock from './IndianTimeClock';
 
 const DESIGN_MANTRAS = [
   'Empathy first, pixels second',
@@ -10,27 +11,6 @@ const DESIGN_MANTRAS = [
 
 export const Footer: React.FC = () => {
   const [mantraIdx, setMantraIdx] = useState(0);
-  const [istTime, setIstTime] = useState('');
-
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
-        }).format(new Date());
-        setIstTime(formatted);
-      } catch {
-        setIstTime('');
-      }
-    };
-
-    updateClock();
-    const clockTimer = setInterval(updateClock, 30000);
-    return () => clearInterval(clockTimer);
-  }, []);
 
   useEffect(() => {
     const prefersReducedMotion =
@@ -40,7 +20,7 @@ export const Footer: React.FC = () => {
 
     const mantraTimer = setInterval(() => {
       setMantraIdx((prev) => (prev + 1) % DESIGN_MANTRAS.length);
-    }, 4000);
+    }, 4500);
     return () => clearInterval(mantraTimer);
   }, []);
 
@@ -53,51 +33,38 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#060911] border-t border-slate-800/80 py-10 text-white relative overflow-hidden">
-      {/* Subtle bottom accent glow */}
-      <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-[28rem] h-32 bg-[#7C3AED]/15 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="bg-[#FAFAF9] dark:bg-[#06080E] py-8 sm:py-10 text-slate-900 dark:text-white relative overflow-hidden transition-colors duration-300">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 relative z-10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
           
-          {/* Useful Live Local Time & Availability Pulse for Recruiters */}
-          <div className="flex items-center gap-3 text-xs text-slate-300 bg-slate-900/80 border border-slate-800 px-4 py-2 rounded-full">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-            </span>
-            <Clock className="w-3.5 h-3.5 text-[#A78BFA]" />
-            <span className="font-poppins font-medium">
-              India (IST){istTime ? ` · ${istTime}` : ''}
-            </span>
+          {/* Live Indian Standard Time & Location */}
+          <div className="px-4 py-2 rounded-xl bg-white dark:bg-[#111420] border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+            <IndianTimeClock variant="footer" />
           </div>
 
           {/* Interactive & Animated Design Mantra Cycler */}
           <button
             type="button"
             onClick={cycleMantra}
-            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/60 hover:bg-purple-950/50 border border-slate-800 hover:border-purple-500/40 transition-all duration-300 cursor-pointer"
-            title="Click to cycle design note"
+            className="group min-h-[40px] inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white dark:bg-[#111420] hover:bg-violet-50 dark:hover:bg-[#1A1633] border border-slate-200/90 dark:border-slate-800 hover:border-[#7C3AED]/50 transition-all duration-200 cursor-pointer"
+            title="Click to view next design note"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#A78BFA] group-hover:rotate-12 transition-transform" />
-            <span
-              key={mantraIdx}
-              className="font-editorial italic text-sm text-slate-200 transition-opacity duration-500"
-            >
+            <Sparkles className="w-3.5 h-3.5 text-[#7C3AED] dark:text-[#A78BFA] group-hover:rotate-12 transition-transform shrink-0" />
+            <span className="font-editorial italic text-sm text-slate-700 dark:text-slate-200">
               {DESIGN_MANTRAS[mantraIdx]}
             </span>
           </button>
 
-          {/* Animated Back-to-Top Action */}
+          {/* Back-to-Top Action */}
           <button
             type="button"
             onClick={scrollToTop}
-            className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#7C3AED]/15 hover:bg-[#7C3AED] border border-[#7C3AED]/40 text-xs font-poppins font-bold uppercase tracking-wider text-[#DDD6FE] hover:text-white transition-all duration-300 cursor-pointer hover:shadow-[0_0_20px_rgba(124,58,237,0.45)]"
+            className="group min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] dark:bg-[#7C3AED]/20 hover:bg-[#7C3AED] dark:hover:bg-[#7C3AED] border border-transparent dark:border-[#7C3AED]/40 text-xs font-poppins font-bold uppercase tracking-wider text-white dark:text-[#DDD6FE] transition-all duration-200 cursor-pointer whitespace-nowrap"
             aria-label="Scroll back to top"
             title="Back to top"
           >
             <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-1" />
+            <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
           </button>
 
         </div>
