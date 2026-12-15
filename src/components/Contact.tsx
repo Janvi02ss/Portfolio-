@@ -169,7 +169,7 @@ export const Contact: React.FC = () => {
                   Want the full breakdown?
                 </span>
                 <a
-                  href="/assets/Janvi_Gupta_Resume.pdf"
+                  href="https://drive.google.com/drive/folders/1_SAtcgPR2ocQhWOhpc3EnT3EwAED3JGr?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#111827] dark:bg-[#7C3AED] hover:bg-[#7C3AED] dark:hover:bg-[#6D28D9] text-white text-xs font-poppins font-bold uppercase tracking-wider transition-all duration-200 shadow-sm cursor-pointer whitespace-nowrap"

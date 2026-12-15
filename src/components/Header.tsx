@@ -104,13 +104,13 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
               {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
             </button>
 
-            {/* Primary Resume PDF Action Button */}
+            {/* Primary Resume Action Button */}
             <a
-              href="/assets/Janvi_Gupta_Resume.pdf"
+              href="https://drive.google.com/drive/folders/1_SAtcgPR2ocQhWOhpc3EnT3EwAED3JGr?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-1.5 px-4 py-2 text-xs font-poppins font-bold rounded-xl bg-[#111827] dark:bg-[#7C3AED] hover:bg-[#7C3AED] dark:hover:bg-[#6D28D9] text-white transition-all duration-200 shadow-2xs hover:shadow-sm cursor-pointer whitespace-nowrap shrink-0"
-              title="Open Janvi Gupta's Resume (PDF)"
+              title="Open Janvi Gupta's Resume"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
@@ -121,11 +121,11 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
           {/* Mobile Right Actions: Resume + Burger (touch targets >= 44px) */}
           <div className="flex md:hidden items-center gap-2">
             <a
-              href="/assets/Janvi_Gupta_Resume.pdf"
+              href="https://drive.google.com/drive/folders/1_SAtcgPR2ocQhWOhpc3EnT3EwAED3JGr?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111827] dark:bg-[#7C3AED] text-white text-xs font-poppins font-bold shadow-xs whitespace-nowrap"
-              aria-label="Open Resume PDF"
+              aria-label="Open Resume"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>

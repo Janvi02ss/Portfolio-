@@ -275,13 +275,13 @@ export const Hero: React.FC = () => {
             {/* Action Buttons (Touch-Friendly, Single-Line & Subtle Hover Lift) */}
             <div className="hero-enter hero-delay-5 pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 w-full sm:w-auto">
               <a
-                href="/assets/Janvi_Gupta_Resume.pdf"
+                href="https://drive.google.com/drive/folders/1_SAtcgPR2ocQhWOhpc3EnT3EwAED3JGr?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#111827] dark:bg-[#7C3AED] hover:bg-[#7C3AED] dark:hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-poppins font-bold tracking-wide transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
               >
                 <FileText className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
-                <span>View Resume (PDF)</span>
+                <span>View Resume</span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </a>
 

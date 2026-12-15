@@ -12,7 +12,7 @@ export const ResumeSection: React.FC = () => {
   const [copiedText, setCopiedText] = useState<string | null>(null);
   const [showPdfEmbed, setShowPdfEmbed] = useState(false);
 
-  const resumeUrl = '/assets/Janvi_Gupta_Resume.pdf';
+  const resumeUrl = 'https://drive.google.com/drive/folders/1_SAtcgPR2ocQhWOhpc3EnT3EwAED3JGr?usp=sharing';
 
   const handleCopy = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
