@@ -138,6 +138,48 @@
   animation-play-state: paused;
 }
 
+/* Right-to-Left Sliding Photo Journal Gallery */
+@keyframes slideLeft {
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-slide-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: slideLeft 48s linear infinite;
+}
+
+.gallery-track-wrap:hover .animate-slide-left,
+.gallery-track-wrap:focus-within .animate-slide-left {
+  animation-play-state: paused;
+}
+
+/* Staggered Hero Micro-Entrance */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-delay-1 { animation-delay: 60ms; }
+.hero-delay-2 { animation-delay: 140ms; }
+.hero-delay-3 { animation-delay: 220ms; }
+.hero-delay-4 { animation-delay: 300ms; }
+.hero-delay-5 { animation-delay: 380ms; }
+
 /* Rolling Link Micro-interaction */
 .roll-link {
   position: relative;
@@ -174,7 +216,11 @@
   .animate-orbit-slow,
   .animate-orbit-counter,
   .animate-marquee,
-  .animate-soft-ping {
+  .animate-slide-left,
+  .animate-soft-ping,
+  .hero-enter {
     animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

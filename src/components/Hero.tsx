@@ -246,43 +246,51 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-7 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5">
             
             {/* Live Location & Indian Standard Time Row */}
-            <div className="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white/80 dark:bg-[#121623]/90 border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+            <div className="hero-enter inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white/80 dark:bg-[#121623]/90 border border-slate-200/90 dark:border-slate-800 shadow-2xs transition-colors duration-200 hover:border-[#7C3AED]/40">
               <IndianTimeClock variant="hero" />
             </div>
 
             <div className="space-y-3 max-w-2xl">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black font-poppins text-[#111827] dark:text-white tracking-tight leading-[1.06] text-balance">
-                JANVI GUPTA
+              {/* Small Editorial Introduction Label */}
+              <span className="hero-enter hero-delay-1 block text-[11px] font-poppins font-semibold tracking-[0.28em] uppercase text-slate-400 dark:text-slate-500">
+                INTRODUCTION
+              </span>
+
+              {/* Main Welcoming Heading */}
+              <h1 className="hero-enter hero-delay-2 text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold font-poppins text-[#111827] dark:text-white tracking-tight leading-[1.15] text-balance">
+                Hello, I&apos;m Janvi Gupta.
               </h1>
 
-              <p className="text-sm sm:text-base font-bold tracking-wide text-[#7C3AED] dark:text-[#A78BFA] font-poppins">
-                UI/UX &amp; Visual Experience Designer
+              {/* Updated Designation */}
+              <p className="hero-enter hero-delay-3 text-sm sm:text-base font-bold tracking-wide text-[#7C3AED] dark:text-[#A78BFA] font-poppins">
+                UI/UX &amp; Experience Designer
               </p>
 
-              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                A storyteller at heart crafting intuitive, human-centered digital products—bridging thoughtful research, visual craft, and interactive Figma prototypes.
+              {/* Updated Conversational Intro Copy */}
+              <p className="hero-enter hero-delay-4 text-base sm:text-[17px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                I enjoy exploring ideas and turning them into thoughtful, meaningful digital experiences. Beyond design, I&apos;m a sports enthusiast who loves staying active, trying new things and being involved in experiences that bring people together.
               </p>
             </div>
 
-            {/* Action Buttons (Touch-Friendly & Single-Line) */}
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 w-full sm:w-auto">
+            {/* Action Buttons (Touch-Friendly, Single-Line & Subtle Hover Lift) */}
+            <div className="hero-enter hero-delay-5 pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 w-full sm:w-auto">
               <a
                 href="/assets/Janvi_Gupta_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#111827] dark:bg-[#7C3AED] hover:bg-[#7C3AED] dark:hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-poppins font-bold tracking-wide transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer whitespace-nowrap"
+                className="group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#111827] dark:bg-[#7C3AED] hover:bg-[#7C3AED] dark:hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-poppins font-bold tracking-wide transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
               >
-                <FileText className="w-4 h-4" />
+                <FileText className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
                 <span>View Resume (PDF)</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ExternalLink className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </a>
 
               <a
                 href="#projects"
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-white dark:bg-[#141826] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-poppins font-bold tracking-wide border border-slate-300 dark:border-slate-700 transition-all duration-200 shadow-2xs cursor-pointer whitespace-nowrap"
+                className="group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-white dark:bg-[#141826] hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-[#7C3AED]/50 dark:hover:border-[#A78BFA]/50 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-poppins font-bold tracking-wide border border-slate-300 dark:border-slate-700 transition-all duration-200 shadow-2xs hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
               >
                 <span>Check Out My Work</span>
-                <ArrowDown className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                <ArrowDown className="w-4 h-4 text-slate-500 dark:text-slate-400 transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-[#7C3AED] dark:group-hover:text-[#A78BFA]" />
               </a>
             </div>
           </div>
