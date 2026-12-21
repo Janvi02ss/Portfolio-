@@ -5,12 +5,14 @@ import Hero from './components/Hero';
 import About from './components/About';
 import ProjectsPlaceholder from './components/ProjectsPlaceholder';
 import FreelanceProjectsPage from './components/FreelanceProjectsPage';
+import VyaapaarSaathiModal from './components/VyaapaarSaathiModal';
 import Experience from './components/Experience';
 import EducationAchievements from './components/EducationAchievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 const FREELANCE_ROUTE = '/work/freelance-projects';
+const VYAAPAAR_ROUTE = '/work/vyaapaar-saathi';
 
 function normalizePath(pathname: string): string {
   return pathname.length > 1 && pathname.endsWith('/')
@@ -63,6 +65,13 @@ export function App() {
     setRoute(FREELANCE_ROUTE);
   }, []);
 
+  const openVyaapaarRoute = useCallback(() => {
+    if (typeof window !== 'undefined' && normalizePath(window.location.pathname) !== VYAAPAAR_ROUTE) {
+      window.history.pushState({}, '', VYAAPAAR_ROUTE);
+    }
+    setRoute(VYAAPAAR_ROUTE);
+  }, []);
+
   const backToWork = useCallback(() => {
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', '/#projects');
@@ -77,6 +86,16 @@ export function App() {
       }, 40);
     });
   }, []);
+
+  if (route === VYAAPAAR_ROUTE) {
+    return (
+      <VyaapaarSaathiModal
+        onBack={backToWork}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
+  }
 
   if (route === FREELANCE_ROUTE && data.freelance.visible) {
     return (
@@ -105,6 +124,7 @@ export function App() {
           projects={data.projects}
           freelance={data.freelance}
           onOpenFreelance={openFreelanceRoute}
+          onOpenVyaapaarSaathi={openVyaapaarRoute}
         />
 
         {/* 4. Experience (with locations) */}

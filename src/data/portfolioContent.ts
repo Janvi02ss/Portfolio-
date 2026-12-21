@@ -150,7 +150,7 @@ export const initialPortfolioData: PortfolioData = {
   freelance: {
     id: "freelance-projects",
     visible: true,
-    label: "Client work",
+    label: "Client work / Freelance projects",
     title: "Freelance Projects",
     brief: "A collection of client-based graphic design work. Tap to open it.",
     intro: "Client-based graphic design work.",

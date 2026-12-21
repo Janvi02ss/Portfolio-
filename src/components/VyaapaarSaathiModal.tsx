@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { X, ArrowUpRight, ArrowDown, FileText, Home, Briefcase, IndianRupee, User, CheckCircle2, Lightbulb } from 'lucide-react';
+import { X, ArrowLeft, ArrowUpRight, ArrowDown, Home, Briefcase, IndianRupee, User, CheckCircle2, Lightbulb, Sun, Moon } from 'lucide-react';
 
 interface VyaapaarSaathiModalProps {
-  isOpen: boolean;
-  onClose: () => void;
+  onBack: () => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
 const BEHANCE_URL = 'https://www.behance.net/janvigupta4';
-const PDF_URL = '/assets/aistudio/User_flow_58dded29.pdf';
 
 const FIVE_W = [
   { label: 'What', text: 'Challenges related to government financial support, digital financial services, and independent financial management.' },
@@ -317,21 +317,30 @@ const PhoneFrame: React.FC<{
   </button>
 );
 
-export const VyaapaarSaathiModal: React.FC<VyaapaarSaathiModalProps> = ({ isOpen, onClose }) => {
+export const VyaapaarSaathiModal: React.FC<VyaapaarSaathiModalProps> = ({
+  onBack,
+  theme,
+  onToggleTheme,
+}) => {
   const [zoomImg, setZoomImg] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    const prevTitle = document.title;
+    document.title = 'Vyaapaar Saathi | Janvi Gupta';
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    return () => {
+      document.title = prevTitle;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!zoomImg) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (zoomImg) {
-          setZoomImg(null);
-        } else {
-          onClose();
-        }
+        setZoomImg(null);
       }
     };
     window.addEventListener('keydown', handleKey);
@@ -339,68 +348,52 @@ export const VyaapaarSaathiModal: React.FC<VyaapaarSaathiModalProps> = ({ isOpen
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKey);
     };
-  }, [isOpen, onClose, zoomImg]);
-
-  if (!isOpen) return null;
+  }, [zoomImg]);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="vs-case-study-title"
-      className="fixed inset-0 z-50 bg-[#131011]/75 backdrop-blur-sm overflow-y-auto"
-      onClick={onClose}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="max-w-5xl mx-auto my-4 sm:my-10 bg-[#FAF7F4] dark:bg-[#151113] border border-[#E4D5DA] dark:border-[#34282C] rounded-2xl shadow-2xl overflow-hidden"
-      >
-        {/* Sticky Top Bar */}
-        <div className="sticky top-0 z-30 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 bg-[#FAF7F4]/95 dark:bg-[#151113]/95 backdrop-blur-sm border-b border-[#E8DCE0] dark:border-[#2E2528]">
-          <div className="flex items-center gap-3 min-w-0">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F4] dark:bg-[#131011] text-[#1E1A1B] dark:text-[#F6EFF1] transition-colors duration-300">
+      {/* Sticky Website Top Bar */}
+      <header className="sticky top-0 z-40 bg-[#FAF7F4]/95 dark:bg-[#131011]/95 backdrop-blur-sm border-b border-[#E8DCE0] dark:border-[#2E2528]">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <a
+            href="/#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              onBack();
+            }}
+            className="group min-h-[44px] inline-flex items-center gap-2 text-sm font-medium text-[#1E1A1B] dark:text-[#F6EFF1] hover:text-[#8B1E41] dark:hover:text-[#E88FA6] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E41] rounded-md px-1"
+          >
+            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            <span>Back to work</span>
+          </a>
+
+          <div className="hidden sm:flex items-center gap-2.5 min-w-0">
             <img
               src="/assets/case-study/vs-logo.png"
               alt="Vyaapaar Saathi app icon"
-              className="w-8 h-8 rounded-lg object-cover shrink-0"
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-lg object-cover shrink-0"
               referrerPolicy="no-referrer"
             />
-            <div className="min-w-0">
-              <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#9F475C] dark:text-[#E3A2B1] truncate">
-                UI/UX Case Study
-              </p>
-              <h2
-                id="vs-case-study-title"
-                className="font-poppins font-bold text-base sm:text-lg text-[#8B1E41] dark:text-[#E88FA6] leading-tight truncate"
-              >
-                Vyaapaar Saathi
-              </h2>
-            </div>
+            <span className="font-poppins font-bold text-sm text-[#8B1E41] dark:text-[#E88FA6] truncate">
+              Vyaapaar Saathi
+            </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <a
-              href={PDF_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8C5CB] dark:border-[#3D3035] hover:border-[#8B1E41] text-xs font-medium text-[#1E1A1B] dark:text-[#F6EFF1] transition-colors whitespace-nowrap"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>View PDF</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-[#5A4F52] dark:text-[#CFC3C7] hover:bg-[#F4E3E7] dark:hover:bg-[#2A2023] hover:text-[#1E1A1B] dark:hover:text-[#F6EFF1] transition-colors cursor-pointer"
-              aria-label="Close case study"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-[#5A4F52] dark:text-[#CFC3C7] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] hover:bg-[#F4E3E7] dark:hover:bg-[#261D20] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C]"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
         </div>
+      </header>
 
-        {/* Clean Editorial Case Study Body */}
-        <div className="px-5 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-20 sm:space-y-24">
+      {/* Full-Width Responsive Website Body */}
+      <main className="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 space-y-16 sm:space-y-24">
           {/* 01. Overview */}
           <section>
             <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#9F475C] dark:text-[#E3A2B1] mb-3">
@@ -1088,40 +1081,31 @@ export const VyaapaarSaathiModal: React.FC<VyaapaarSaathiModalProps> = ({ isOpen
             </div>
           </section>
 
-          {/* Footer Links inside Modal */}
-          <div className="pt-8 border-t border-[#E8DCE0] dark:border-[#2E2528] flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={BEHANCE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#8B1E41] hover:bg-[#731836] text-white text-sm font-medium transition-colors whitespace-nowrap"
-              >
-                <span>Explore on Behance</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+        {/* Footer Links */}
+        <div className="pt-8 border-t border-[#E8DCE0] dark:border-[#2E2528] flex flex-wrap items-center justify-between gap-4">
+          <a
+            href={BEHANCE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#8B1E41] hover:bg-[#731836] text-white text-sm font-medium transition-colors whitespace-nowrap"
+          >
+            <span>Explore on Behance</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
 
-              <a
-                href={PDF_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg border border-[#D8C5CB] dark:border-[#3D3035] hover:border-[#8B1E41] text-[#1E1A1B] dark:text-[#F6EFF1] text-sm font-medium transition-colors whitespace-nowrap"
-              >
-                <FileText className="w-4 h-4" />
-                <span>Open Full PDF</span>
-              </a>
-            </div>
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="min-h-[44px] px-5 py-2.5 rounded-lg text-sm font-medium text-[#5A4F52] dark:text-[#CFC3C7] hover:text-[#1E1A1B] dark:hover:text-[#F6EFF1] transition-colors cursor-pointer"
-            >
-              Close Case Study
-            </button>
-          </div>
+          <a
+            href="/#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              onBack();
+            }}
+            className="group min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#D8C5CB] dark:border-[#3D3035] hover:border-[#8B1E41] dark:hover:border-[#E88FA6] text-sm font-medium text-[#1E1A1B] dark:text-[#F6EFF1] hover:text-[#8B1E41] dark:hover:text-[#E88FA6] transition-colors whitespace-nowrap"
+          >
+            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            <span>Back to work</span>
+          </a>
         </div>
-      </div>
+      </main>
 
       {/* Image Zoom Lightbox */}
       {zoomImg && (
