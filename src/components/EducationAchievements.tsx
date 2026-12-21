@@ -18,7 +18,7 @@ export const EducationAchievements: React.FC<EducationAchievementsProps> = ({
       id="education"
       className="py-24 md:py-32 bg-[#FAF7F4] dark:bg-[#131011] border-b border-[#E8DCE0] dark:border-[#2E2528] transition-colors duration-300"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <ScrollReveal direction="up" distance="sm">
           <div className="pb-8 border-b border-[#E8DCE0] dark:border-[#2E2528]">
             <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#9F475C] dark:text-[#E3A2B1] mb-3">

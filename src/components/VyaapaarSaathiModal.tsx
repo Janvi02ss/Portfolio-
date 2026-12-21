@@ -354,7 +354,7 @@ export const VyaapaarSaathiModal: React.FC<VyaapaarSaathiModalProps> = ({
     <div className="min-h-screen flex flex-col bg-[#FAF7F4] dark:bg-[#131011] text-[#1E1A1B] dark:text-[#F6EFF1] transition-colors duration-300">
       {/* Sticky Website Top Bar */}
       <header className="sticky top-0 z-40 bg-[#FAF7F4]/95 dark:bg-[#131011]/95 backdrop-blur-sm border-b border-[#E8DCE0] dark:border-[#2E2528]">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between gap-4">
           <a
             href="/#projects"
             onClick={(e) => {
@@ -393,7 +393,7 @@ export const VyaapaarSaathiModal: React.FC<VyaapaarSaathiModalProps> = ({
       </header>
 
       {/* Full-Width Responsive Website Body */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 space-y-16 sm:space-y-24">
+      <main className="flex-1 w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16 space-y-16 sm:space-y-24">
           {/* 01. Overview */}
           <section>
             <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#9F475C] dark:text-[#E3A2B1] mb-3">

@@ -53,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
           : 'bg-[#FAF7F4]/80 dark:bg-[#131011]/80 border-b border-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between md:justify-end gap-6">
+      <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between md:justify-end gap-6">
         {/* Mobile Theme Switch (keeps top-left free of repeated name) */}
         <button
           type="button"

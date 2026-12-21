@@ -9,7 +9,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-[#1B1417] dark:bg-[#090708] py-8 transition-colors duration-300">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B8A8AE]">
+      <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B8A8AE]">
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
           <span className="text-[#FAF7F4] font-medium">Janvi Gupta</span>
           <span className="text-[#524248]" aria-hidden="true">·</span>

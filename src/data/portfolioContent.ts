@@ -170,15 +170,15 @@ export const initialPortfolioData: PortfolioData = {
     sections: [
       {
         id: "menu-design",
-        title: "Menu design",
-        caption: "Designed a menu for The Healthy Whisk.",
+        title: "The Healthy Whisk",
+        caption: "",
         layout: "menu",
         // Optional per-section note: add your role, tools, and deliverables here when ready
-        detailsNote: "",
+        detailsNote: "Menu Design",
         images: [
           {
             src: "/assets/aistudio/The_Healthy_Whisk_Bakery_Menu_0432e686.png",
-            alt: "Menu design for The Healthy Whisk, page 1",
+            alt: "Menu design for The Healthy Whisk",
             width: 1254,
             height: 1254
           }
@@ -186,23 +186,23 @@ export const initialPortfolioData: PortfolioData = {
       },
       {
         id: "social-media-posts",
-        title: "Social media posts",
-        caption: "Designed social media stories for Ber Gourmet, a mithai brand.",
+        title: "Ber Gourmet",
+        caption: "",
         layout: "social",
         // Optional per-section note: add your role, tools, and deliverables here when ready
-        detailsNote: "",
+        detailsNote: "Social Media Stories",
         images: [
           {
-            src: "/assets/aistudio/Maroon_Motichoor_Laddoo_Instagram_Story_c403def6.png",
-            alt: "Social media story for Ber Gourmet, story 1",
-            width: 1122,
-            height: 1402
+            src: "/assets/freelance/ber-gourmet-story-1.png",
+            alt: "Instagram story for Ber Gourmet — Motichoor Laddoo, variation 1",
+            width: 586,
+            height: 1096
           },
           {
-            src: "/assets/aistudio/Motichoor_Laddoo_Instagram_Story_28e0c2c8.png",
-            alt: "Social media story for Ber Gourmet, story 2",
-            width: 1122,
-            height: 1402
+            src: "/assets/freelance/ber-gourmet-story-2.png",
+            alt: "Instagram story for Ber Gourmet — Motichoor Laddoo, variation 2",
+            width: 830,
+            height: 1224
           }
         ]
       }
@@ -240,7 +240,7 @@ export const initialPortfolioData: PortfolioData = {
     {
       id: "exp-3",
       organisation: "Freelance",
-      role: "Graphic Designer & Video Editor",
+      role: "Graphic Designer",
       dates: "2022 – Present",
       responsibilities: [
         "Created visual content for brand strategy clients through social media strategies, Meta Suite, and YouTube ads.",

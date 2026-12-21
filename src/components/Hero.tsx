@@ -108,7 +108,7 @@ export const Hero: React.FC = () => {
     >
       <div id="top" className="sr-only" aria-hidden="true" />
 
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
           {/* Clean Circular Portrait (No Sticky Note, No Polaroid Frame) */}
           <div className="lg:col-span-5 lg:order-2 flex justify-center lg:justify-end lg:pt-8">
@@ -161,12 +161,12 @@ export const Hero: React.FC = () => {
               UI/UX &amp; Experience Designer
             </p>
 
-            <p className="hero-enter hero-delay-4 mt-5 text-[15px] sm:text-base text-[#5A4F52] dark:text-[#CFC3C7] leading-[1.82] max-w-xl">
+            <p className="hero-enter hero-delay-4 mt-5 text-[15px] sm:text-base text-[#5A4F52] dark:text-[#CFC3C7] leading-[1.82] max-w-2xl">
               I&apos;m an ambivert by choice, someone who enjoys both the quiet moments and the energy of new experiences. Since childhood, I dreamt of becoming a pilot, but today, I let my creativity take flight through design. I&apos;ve always been an active and curious child, constantly immersing myself in something new, whether it was playing sports, getting lost in books, or putting my thoughts into words in my journal.
             </p>
 
             {/* Skills I have + Software Logos directly under Introduction paragraph */}
-            <div className="hero-enter hero-delay-4 mt-8 pt-7 border-t border-[#E8DCE0] dark:border-[#2E2528] w-full max-w-xl">
+            <div className="hero-enter hero-delay-4 mt-8 pt-7 border-t border-[#E8DCE0] dark:border-[#2E2528] w-full max-w-2xl">
               <h2 className="font-poppins font-bold text-base sm:text-lg text-[#1E1A1B] dark:text-[#F6EFF1] tracking-tight">
                 Skills I have
               </h2>

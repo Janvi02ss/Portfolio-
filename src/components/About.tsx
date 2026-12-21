@@ -115,11 +115,11 @@ export const About: React.FC = () => {
       className="py-20 md:py-24 bg-[#F6EFF1]/65 dark:bg-[#191416] border-b border-[#E8DCE0] dark:border-[#2E2528] relative overflow-hidden transition-colors duration-300"
     >
       {/* Clean iPhone Photos Album Header */}
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 mb-8 md:mb-10">
+      <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 mb-8 md:mb-10">
         <ScrollReveal direction="up" distance="sm">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-[#E6D6DC] dark:border-[#2E2528]">
             <h2 className="font-poppins font-semibold text-xl sm:text-2xl md:text-[1.75rem] text-[#1E1A1B] dark:text-[#F6EFF1] leading-snug tracking-tight text-balance">
-              “Please free up space” — my iCloud reminder always.
+              The moments that have made me.
             </h2>
             <p className="font-poppins text-xs sm:text-sm text-[#7A6B70] dark:text-[#A39499] whitespace-nowrap shrink-0 tabular-nums">
               Shared Album · {MEMORY_PHOTOS.length} Photos
