@@ -1,6 +1,7 @@
 export interface ExperienceItem {
   id: string;
   organisation: string;
+  location?: string;
   role: string;
   dates: string;
   responsibilities: string[];
@@ -21,6 +22,40 @@ export interface AchievementItem {
   organisation: string;
   role: string;
   description: string;
+}
+
+export interface FreelanceImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface FreelanceSection {
+  id: string;
+  title: string;
+  caption: string;
+  layout: 'menu' | 'social';
+  detailsNote?: string;
+  images: FreelanceImage[];
+}
+
+export interface FreelanceProject {
+  id: string;
+  visible: boolean;
+  label: string;
+  title: string;
+  brief: string;
+  intro: string;
+  hint: string;
+  folderImage: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  tags: string[];
+  sections: FreelanceSection[];
 }
 
 export interface PortfolioData {
@@ -49,6 +84,8 @@ export interface PortfolioData {
     quote: string;
     paragraphs: string[];
   };
+  projects: { id: string; visible: boolean }[];
+  freelance: FreelanceProject;
   experience: ExperienceItem[];
   skills_and_interests: {
     skills_from_cv: string[];
@@ -72,11 +109,10 @@ export const initialPortfolioData: PortfolioData = {
     status: "Initial version; project case studies will be added later",
     sections: [
       "Hero",
-      "About Me",
-      "Work Experience",
-      "Skills & Interests",
-      "Selected Work placeholder",
-      "Education & Achievements",
+      "Gallery",
+      "Selected Work",
+      "Experience",
+      "Education",
       "Contact"
     ],
     palette: {
@@ -107,10 +143,76 @@ export const initialPortfolioData: PortfolioData = {
       "For me, every project is an opportunity to learn, experiment and create something that is uniquely mine."
     ]
   },
+  projects: [
+    { id: "vyaapaar-saathi", visible: true },
+    { id: "freelance-projects", visible: true }
+  ],
+  freelance: {
+    id: "freelance-projects",
+    visible: true,
+    label: "Client work",
+    title: "Freelance Projects",
+    brief: "A collection of client-based graphic design work. Tap to open it.",
+    intro: "Client-based graphic design work.",
+    hint: "Tap to open ↗",
+    folderImage: {
+      src: "/assets/aistudio/Glossy_Burgundy_Folder_Icon_29ca61cd.png",
+      alt: "Maroon freelance projects folder",
+      width: 1536,
+      height: 1024
+    },
+    tags: [
+      "Graphic design projects",
+      "Social media posts",
+      "Social media graphic design",
+      "Client-based work"
+    ],
+    sections: [
+      {
+        id: "menu-design",
+        title: "Menu design",
+        caption: "Designed a menu for The Healthy Whisk.",
+        layout: "menu",
+        // Optional per-section note: add your role, tools, and deliverables here when ready
+        detailsNote: "",
+        images: [
+          {
+            src: "/assets/aistudio/The_Healthy_Whisk_Bakery_Menu_0432e686.png",
+            alt: "Menu design for The Healthy Whisk, page 1",
+            width: 1254,
+            height: 1254
+          }
+        ]
+      },
+      {
+        id: "social-media-posts",
+        title: "Social media posts",
+        caption: "Designed social media stories for Ber Gourmet, a mithai brand.",
+        layout: "social",
+        // Optional per-section note: add your role, tools, and deliverables here when ready
+        detailsNote: "",
+        images: [
+          {
+            src: "/assets/aistudio/Maroon_Motichoor_Laddoo_Instagram_Story_c403def6.png",
+            alt: "Social media story for Ber Gourmet, story 1",
+            width: 1122,
+            height: 1402
+          },
+          {
+            src: "/assets/aistudio/Motichoor_Laddoo_Instagram_Story_28e0c2c8.png",
+            alt: "Social media story for Ber Gourmet, story 2",
+            width: 1122,
+            height: 1402
+          }
+        ]
+      }
+    ]
+  },
   experience: [
     {
       id: "exp-1",
       organisation: "Feliks Marketing LLP",
+      location: "Mumbai, India",
       role: "Graphic Design Intern",
       dates: "May 2026 – August 2026",
       responsibilities: [
@@ -123,6 +225,7 @@ export const initialPortfolioData: PortfolioData = {
     {
       id: "exp-2",
       organisation: "Marched Solutions LLP",
+      location: "(Remote)",
       role: "Graphic Design Intern",
       dates: "November 2023 – May 2025",
       responsibilities: [

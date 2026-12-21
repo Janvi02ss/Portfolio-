@@ -1,16 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { initialPortfolioData } from './data/portfolioContent';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import ProjectsPlaceholder from './components/ProjectsPlaceholder';
+import FreelanceProjectsPage from './components/FreelanceProjectsPage';
 import Experience from './components/Experience';
 import EducationAchievements from './components/EducationAchievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
+const FREELANCE_ROUTE = '/work/freelance-projects';
+
+function normalizePath(pathname: string): string {
+  return pathname.length > 1 && pathname.endsWith('/')
+    ? pathname.slice(0, -1)
+    : pathname;
+}
+
 export function App() {
   const [data] = useState(initialPortfolioData);
+  const [route, setRoute] = useState<string>(() =>
+    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
+  );
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof document !== 'undefined') {
       return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
@@ -32,32 +44,74 @@ export function App() {
     }
   }, [theme]);
 
+  useEffect(() => {
+    const handlePopState = () => {
+      setRoute(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
+
+  const openFreelanceRoute = useCallback(() => {
+    if (typeof window !== 'undefined' && normalizePath(window.location.pathname) !== FREELANCE_ROUTE) {
+      window.history.pushState({}, '', FREELANCE_ROUTE);
+    }
+    setRoute(FREELANCE_ROUTE);
+  }, []);
+
+  const backToWork = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/#projects');
+    }
+    setRoute('/');
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        const el = document.getElementById('projects');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 40);
+    });
+  }, []);
+
+  if (route === FREELANCE_ROUTE && data.freelance.visible) {
+    return (
+      <FreelanceProjectsPage
+        freelance={data.freelance}
+        onBack={backToWork}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F4] dark:bg-[#131011] text-[#1E1A1B] dark:text-[#F6EFF1] transition-colors duration-300">
       <Header theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="flex-1">
-        {/* 1. Hero Section */}
+        {/* 1. Combined Introduction & Skills */}
         <Hero />
 
-        {/* 2. About (includes compact "Skills I have" with tool logos + Polaroid Gallery at the end) */}
+        {/* 2. Personal Gallery (iPhone Photos Album Style) */}
         <About />
 
-        {/* 3. Selected Work (Vyaapaar Saathi Case Study) */}
-        <ProjectsPlaceholder />
+        {/* 3. Selected Work (Vyaapaar Saathi + Stacked Freelance Projects Folder Card) */}
+        <ProjectsPlaceholder
+          projects={data.projects}
+          freelance={data.freelance}
+          onOpenFreelance={openFreelanceRoute}
+        />
 
-        {/* 4. Experience */}
+        {/* 4. Experience (with locations) */}
         <Experience experiences={data.experience} />
 
-        {/* 5. Education */}
-        <EducationAchievements
-          education={data.education}
-          achievements={data.achievements}
-        />
+        {/* 5. Education (Leadership removed) */}
+        <EducationAchievements education={data.education} />
 
         {/* 6. Contact */}
         <Contact />

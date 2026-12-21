@@ -35,6 +35,11 @@ export const Experience: React.FC<ExperienceProps> = ({ experiences }) => {
                   <p className="text-[15px] font-semibold text-[#1E1A1B] dark:text-[#F6EFF1]">
                     {exp.organisation}
                   </p>
+                  {exp.location && (
+                    <p className="text-xs text-[#6F6266] dark:text-[#A39499]">
+                      {exp.location}
+                    </p>
+                  )}
                 </div>
 
                 <div className="md:col-span-8">

@@ -63,12 +63,23 @@ const AfterEffectsLogo: React.FC = () => (
   </svg>
 );
 
+const AdobeXdLogo: React.FC = () => (
+  <svg viewBox="0 0 48 48" className="w-7 h-7" aria-hidden="true">
+    <rect width="48" height="48" rx="9" fill="#470137" />
+    <rect x="1.5" y="1.5" width="45" height="45" rx="7.5" fill="none" stroke="#FF61F6" strokeWidth="2" strokeOpacity="0.35" />
+    <text x="24" y="31" textAnchor="middle" fill="#FF61F6" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="21" letterSpacing="-0.5">
+      Xd
+    </text>
+  </svg>
+);
+
 const TOOLS = [
   { name: 'Figma', Logo: FigmaLogo },
   { name: 'Illustrator', Logo: IllustratorLogo },
   { name: 'Photoshop', Logo: PhotoshopLogo },
   { name: 'InDesign', Logo: InDesignLogo },
   { name: 'After Effects', Logo: AfterEffectsLogo },
+  { name: 'Adobe XD', Logo: AdobeXdLogo },
 ];
 
 export const Hero: React.FC = () => {
