@@ -1,28 +1,79 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ArrowDown, FileText, ExternalLink, MousePointer } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import IndianTimeClock from './IndianTimeClock';
 
+const RESUME_URL = 'https://drive.google.com/drive/folders/1_SAtcgPR2ocQhWOhpc3EnT3EwAED3JGr?usp=sharing';
+
+const CORE_SKILLS = [
+  'User Research',
+  'User Flows & IA',
+  'Wireframing',
+  'Prototyping',
+  'Visual Design',
+  'Storytelling',
+];
+
+const FigmaLogo: React.FC = () => (
+  <svg viewBox="0 0 38 57" className="h-6 w-auto" fill="none" aria-hidden="true">
+    <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE" />
+    <path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83" />
+    <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262" />
+    <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E" />
+    <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF" />
+  </svg>
+);
+
+const IllustratorLogo: React.FC = () => (
+  <svg viewBox="0 0 48 48" className="w-7 h-7" aria-hidden="true">
+    <rect width="48" height="48" rx="9" fill="#330000" />
+    <rect x="1.5" y="1.5" width="45" height="45" rx="7.5" fill="none" stroke="#FF9A00" strokeWidth="2" strokeOpacity="0.35" />
+    <text x="24" y="31" textAnchor="middle" fill="#FF9A00" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="21" letterSpacing="-0.5">
+      Ai
+    </text>
+  </svg>
+);
+
+const PhotoshopLogo: React.FC = () => (
+  <svg viewBox="0 0 48 48" className="w-7 h-7" aria-hidden="true">
+    <rect width="48" height="48" rx="9" fill="#001E36" />
+    <rect x="1.5" y="1.5" width="45" height="45" rx="7.5" fill="none" stroke="#31A8FF" strokeWidth="2" strokeOpacity="0.35" />
+    <text x="24" y="31" textAnchor="middle" fill="#31A8FF" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="21" letterSpacing="-0.5">
+      Ps
+    </text>
+  </svg>
+);
+
+const InDesignLogo: React.FC = () => (
+  <svg viewBox="0 0 48 48" className="w-7 h-7" aria-hidden="true">
+    <rect width="48" height="48" rx="9" fill="#49021F" />
+    <rect x="1.5" y="1.5" width="45" height="45" rx="7.5" fill="none" stroke="#FF3366" strokeWidth="2" strokeOpacity="0.35" />
+    <text x="24" y="31" textAnchor="middle" fill="#FF3366" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="21" letterSpacing="-0.5">
+      Id
+    </text>
+  </svg>
+);
+
+const AfterEffectsLogo: React.FC = () => (
+  <svg viewBox="0 0 48 48" className="w-7 h-7" aria-hidden="true">
+    <rect width="48" height="48" rx="9" fill="#00005B" />
+    <rect x="1.5" y="1.5" width="45" height="45" rx="7.5" fill="none" stroke="#9999FF" strokeWidth="2" strokeOpacity="0.35" />
+    <text x="24" y="31" textAnchor="middle" fill="#9999FF" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="21" letterSpacing="-0.5">
+      Ae
+    </text>
+  </svg>
+);
+
+const TOOLS = [
+  { name: 'Figma', Logo: FigmaLogo },
+  { name: 'Illustrator', Logo: IllustratorLogo },
+  { name: 'Photoshop', Logo: PhotoshopLogo },
+  { name: 'InDesign', Logo: InDesignLogo },
+  { name: 'After Effects', Logo: AfterEffectsLogo },
+];
+
 export const Hero: React.FC = () => {
-  const [isStickyExpanded, setIsStickyExpanded] = useState(false);
-  const [isWireframeExpanded, setIsWireframeExpanded] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [tapPulse, setTapPulse] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        const progress = Math.min(100, Math.max(0, Math.round((window.scrollY / totalScroll) * 100)));
-        setScrollProgress(progress);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (!heroRef.current) return;
@@ -32,281 +83,124 @@ export const Hero: React.FC = () => {
     setMousePos({ x, y });
   };
 
-  const handleKineticWidgetTap = () => {
-    setTapPulse(true);
-    setTimeout(() => setTapPulse(false), 600);
-    const nextSection = document.getElementById('craft');
-    if (nextSection) {
-      nextSection.scrollIntoView({ behavior: 'smooth' });
-    }
+  const handleMouseLeave = () => {
+    setMousePos({ x: 0, y: 0 });
   };
-
-  const circleCircumference = 2 * Math.PI * 16;
-  const strokeDashoffset = circleCircumference - (scrollProgress / 100) * circleCircumference;
-
-  const marqueePhrases = [
-    'USER EXPERIENCE',
-    'INTERFACE DESIGN',
-    'INTERACTIVE PROTOTYPING',
-    'VISUAL STORYTELLING',
-    'DIGITAL EXPERIENCES',
-  ];
 
   return (
     <section
-      id="top"
+      id="about"
       ref={heroRef}
       onMouseMove={handleMouseMove}
-      className="relative pt-24 sm:pt-28 md:pt-32 bg-[#FAFAF9] dark:bg-[#090B11] overflow-hidden transition-colors duration-300"
+      onMouseLeave={handleMouseLeave}
+      className="relative pt-28 sm:pt-32 md:pt-36 pb-20 md:pb-24 bg-[#FAF7F4] dark:bg-[#131011] border-b border-[#E8DCE0] dark:border-[#2E2528] transition-colors duration-300 overflow-x-clip"
     >
-      {/* Subtle architectural sketchbook grid backdrop */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.045] dark:opacity-[0.07]"
-        style={{
-          backgroundImage: `radial-gradient(currentColor 1px, transparent 1px)`,
-          backgroundSize: '24px 24px',
-        }}
-      />
+      <div id="top" className="sr-only" aria-hidden="true" />
 
-      {/* Soft Ambient Aura */}
-      <div className="absolute -top-24 right-0 w-96 h-96 bg-violet-400/10 dark:bg-violet-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 -left-24 w-80 h-80 bg-indigo-300/10 dark:bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 relative z-10 pb-14 md:pb-20">
-        {/* Asymmetric Split-Screen Hero Layout (Stacked Portrait-First on Mobile, Split on Desktop) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          
-          {/* Right Column on Desktop (Shown First on Mobile for Visual Impact) */}
-          <div className="lg:col-span-5 lg:order-2 flex flex-col items-center justify-center relative">
-            <div className="relative group my-2 flex items-center justify-center">
-              
-              {/* Top-Left Kinetic Scroll & Tap Dial (Desktop) */}
-              <button
-                type="button"
-                onClick={handleKineticWidgetTap}
-                style={{
-                  transform: `translate(${mousePos.x * -10}px, ${mousePos.y * -10}px)`,
-                  transition: 'transform 0.15s ease-out',
-                }}
-                className={`hidden sm:flex absolute -top-4 -left-8 lg:-left-10 z-20 items-center gap-2.5 p-2 pr-3.5 rounded-full bg-white/95 dark:bg-[#141826]/95 backdrop-blur-sm border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:shadow-md hover:border-[#7C3AED]/60 cursor-pointer select-none group/dial transition-all duration-300 ${
-                  tapPulse ? 'scale-110 ring-4 ring-[#7C3AED]/25' : 'hover:scale-105'
-                }`}
-                title="Responds to scroll & tap — tap to explore"
-                aria-label="Interactive scroll progress indicator"
-              >
-                <div className="relative w-8 h-8 flex items-center justify-center">
-                  <svg className="w-8 h-8 -rotate-90" viewBox="0 0 40 40">
-                    <circle
-                      cx="20"
-                      cy="20"
-                      r="16"
-                      fill="none"
-                      className="stroke-slate-200 dark:stroke-slate-700"
-                      strokeWidth="2.5"
-                    />
-                    <circle
-                      cx="20"
-                      cy="20"
-                      r="16"
-                      fill="none"
-                      className="stroke-[#7C3AED] dark:stroke-[#A78BFA] transition-all duration-200"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeDasharray={circleCircumference}
-                      strokeDashoffset={strokeDashoffset}
-                    />
-                  </svg>
-                  <ArrowDown
-                    style={{ transform: `rotate(${scrollProgress * 1.8}deg)` }}
-                    className="w-3.5 h-3.5 text-[#7C3AED] dark:text-[#A78BFA] absolute transition-transform duration-200"
-                  />
-                </div>
-                <div className="text-left">
-                  <span className="block text-[10px] font-poppins font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 leading-none tabular-nums">
-                    {scrollProgress > 0 ? `${scrollProgress}% Read` : 'Scroll or Tap'}
-                  </span>
-                  <span className="block text-[9px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">
-                    Explore Canvas
-                  </span>
-                </div>
-              </button>
-
-              {/* Circular Profile Photo */}
-              <div className="relative w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full overflow-hidden border-2 border-slate-900/10 dark:border-white/15 shadow-xl bg-white dark:bg-slate-900 p-1.5 transition-colors">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
+          {/* Clean Circular Portrait (No Sticky Note, No Polaroid Frame) */}
+          <div className="lg:col-span-5 lg:order-2 flex justify-center lg:justify-end lg:pt-8">
+            <div
+              style={{
+                transform: `translate3d(${mousePos.x * 5}px, ${mousePos.y * 5}px, 0)`,
+                transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+              }}
+              className="flex flex-col items-center group"
+            >
+              <div className="w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full overflow-hidden ring-4 ring-[#F4E3E7] dark:ring-[#3A2B30] shadow-md bg-[#F6EFF1] dark:bg-[#1A1416]">
                 <img
                   src="/assets/profile.jpg"
-                  alt="Janvi Gupta — UI/UX and Visual Designer"
-                  className="w-full h-full object-cover rounded-full transition-transform duration-700 group-hover:scale-105"
+                  alt="Portrait of Janvi Gupta, UI/UX and Experience Designer"
+                  referrerPolicy="no-referrer"
                   loading="eager"
+                  className="w-full h-full object-cover rounded-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
               </div>
 
-              {/* Animated Cursor Badge: "This is Janvi 👋" */}
-              <div
-                style={{
-                  transform: `translate(${mousePos.x * 8}px, ${mousePos.y * 8}px)`,
-                  transition: 'transform 0.1s ease-out',
-                }}
-                className="absolute -top-1 -right-2 sm:-right-6 z-30 bg-[#111827] dark:bg-[#1E2235] text-white shadow-lg rounded-full px-3.5 py-1.5 flex items-center gap-2 select-none border border-slate-700/80 transition-all hover:scale-105"
-              >
-                <MousePointer className="w-3.5 h-3.5 text-[#A78BFA] fill-[#7C3AED]" />
-                <span className="font-poppins font-semibold text-xs tracking-tight whitespace-nowrap">
+              <div className="mt-4 inline-flex items-center gap-1.5 select-none">
+                <span className="font-poppins text-sm sm:text-base font-medium text-[#5A4F52] dark:text-[#CFC3C7]">
                   This is Janvi
                 </span>
-                <span className="animate-wave text-sm select-none" role="img" aria-label="waving hand">
+                <span className="animate-wave text-base" role="img" aria-label="waving hand">
                   👋
                 </span>
               </div>
-
-              {/* Interactive Sticky Note (Desktop) */}
-              <button
-                type="button"
-                style={{
-                  transform: `translate(${mousePos.x * 12}px, ${mousePos.y * 12}px)`,
-                  transition: 'transform 0.15s ease-out',
-                }}
-                onClick={() => setIsStickyExpanded(!isStickyExpanded)}
-                className={`hidden sm:block absolute -bottom-2 -right-8 lg:-right-10 z-20 cursor-pointer select-none transition-all duration-300 text-left ${
-                  isStickyExpanded ? 'scale-105' : 'hover:-translate-y-1'
-                }`}
-                title="Tap sticky note to expand"
-              >
-                <div className="p-3 rounded-xl bg-[#FEF9C3] dark:bg-[#3A3114] border border-amber-300/80 dark:border-amber-600/50 shadow-md max-w-[185px] text-amber-950 dark:text-amber-100 text-xs rotate-2">
-                  <div className="flex items-center justify-between text-[10px] text-amber-700/80 dark:text-amber-300/80 font-semibold mb-1">
-                    <span>✦ Studio Note</span>
-                    <span className="underline">tap</span>
-                  </div>
-                  <p className="font-medium leading-snug">
-                    {isStickyExpanded
-                      ? '“Clarity and empathy always win over decorative clutter.”'
-                      : '“User clarity > ornamental noise”'}
-                  </p>
-                </div>
-              </button>
-
-              {/* Wireframe Personal Trait Card (Desktop) */}
-              <button
-                type="button"
-                style={{
-                  transform: `translate(${mousePos.x * -12}px, ${mousePos.y * 10}px)`,
-                  transition: 'transform 0.15s ease-out',
-                }}
-                onClick={() => setIsWireframeExpanded(!isWireframeExpanded)}
-                className={`hidden sm:block absolute -bottom-4 -left-8 lg:-left-12 z-20 cursor-pointer select-none transition-all duration-300 text-left ${
-                  isWireframeExpanded ? 'scale-105' : 'hover:-translate-y-1'
-                }`}
-                title="Tap to inspect personal traits"
-              >
-                <div className="p-3 rounded-xl bg-white dark:bg-[#141826] border border-slate-200 dark:border-slate-700/80 shadow-md w-44 -rotate-2">
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 mb-2 border-b border-slate-100 dark:border-slate-800 pb-1 font-poppins font-semibold">
-                    <span className="text-[#7C3AED] dark:text-[#A78BFA]">Traits</span>
-                    <span>{isWireframeExpanded ? 'expanded' : 'tap'}</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    <div className="w-full h-6 bg-slate-50 dark:bg-slate-800/80 rounded-md border border-dashed border-violet-300 dark:border-violet-500/40 flex items-center justify-center">
-                      <span className="text-[10px] font-poppins font-bold text-slate-800 dark:text-slate-100 tracking-tight">
-                        Storyteller
-                      </span>
-                    </div>
-                    {isWireframeExpanded && (
-                      <div className="grid grid-cols-2 gap-1.5 pt-1">
-                        <div className="h-6 bg-violet-50 dark:bg-violet-950/60 rounded-md border border-violet-200 dark:border-violet-700/50 flex items-center justify-center text-[9px] text-violet-800 dark:text-violet-200 font-poppins font-bold">
-                          Empathy
-                        </div>
-                        <div className="h-6 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[9px] text-slate-800 dark:text-slate-200 font-poppins font-bold">
-                          UI/UX
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </button>
-            </div>
-
-            {/* Mobile Interactive Tap Chips (Clean layout for 360px-640px viewports) */}
-            <div className="flex sm:hidden flex-wrap items-center justify-center gap-2.5 mt-4">
-              <button
-                type="button"
-                onClick={() => setIsWireframeExpanded(!isWireframeExpanded)}
-                className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#141826] border border-slate-200 dark:border-slate-700 shadow-2xs text-xs font-poppins font-semibold text-slate-800 dark:text-slate-100 cursor-pointer"
-              >
-                {isWireframeExpanded ? 'Storyteller · Empathy · UI/UX' : 'Storyteller (tap)'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsStickyExpanded(!isStickyExpanded)}
-                className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#FEF9C3] dark:bg-[#3A3114] border border-amber-300/80 dark:border-amber-600/50 text-xs font-medium text-amber-950 dark:text-amber-100 cursor-pointer"
-              >
-                {isStickyExpanded ? 'Clarity > Noise' : '✦ Studio Note'}
-              </button>
             </div>
           </div>
 
-          {/* Left Column on Desktop: Editorial Story, Live IST Time & Location, and Actions */}
-          <div className="lg:col-span-7 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5">
-            
-            {/* Live Location & Indian Standard Time Row */}
-            <div className="hero-enter inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white/80 dark:bg-[#121623]/90 border border-slate-200/90 dark:border-slate-800 shadow-2xs transition-colors duration-200 hover:border-[#7C3AED]/40">
+          {/* Combined Introduction & Skills Column */}
+          <div className="lg:col-span-7 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div className="hero-enter mb-6">
               <IndianTimeClock variant="hero" />
             </div>
 
-            <div className="space-y-3 max-w-2xl">
-              {/* Small Editorial Introduction Label */}
-              <span className="hero-enter hero-delay-1 block text-[11px] font-poppins font-semibold tracking-[0.28em] uppercase text-slate-400 dark:text-slate-500">
-                INTRODUCTION
+            <span className="hero-enter hero-delay-1 text-[11px] font-medium tracking-[0.26em] uppercase text-[#7A6B70] dark:text-[#A39499] mb-3.5">
+              INTRODUCTION
+            </span>
+
+            <h1 className="hero-enter hero-delay-2 font-poppins font-bold text-4xl sm:text-5xl md:text-[3.35rem] text-[#1E1A1B] dark:text-[#F6EFF1] leading-[1.12] tracking-tight text-balance">
+              Hello, I&apos;m{' '}
+              <span className="text-[#9F475C] dark:text-[#E3A2B1]">
+                Janvi Gupta.
               </span>
+            </h1>
 
-              {/* Main Welcoming Heading */}
-              <h1 className="hero-enter hero-delay-2 text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold font-poppins text-[#111827] dark:text-white tracking-tight leading-[1.15] text-balance">
-                Hello, I&apos;m Janvi Gupta.
-              </h1>
+            <p className="hero-enter hero-delay-3 mt-4 text-base sm:text-lg font-medium text-[#5A4F52] dark:text-[#CFC3C7] tracking-tight">
+              UI/UX &amp; Experience Designer
+            </p>
 
-              {/* Updated Designation */}
-              <p className="hero-enter hero-delay-3 text-sm sm:text-base font-bold tracking-wide text-[#7C3AED] dark:text-[#A78BFA] font-poppins">
-                UI/UX &amp; Experience Designer
+            <p className="hero-enter hero-delay-4 mt-5 text-[15px] sm:text-base text-[#5A4F52] dark:text-[#CFC3C7] leading-[1.82] max-w-xl">
+              I&apos;m an ambivert by choice, someone who enjoys both the quiet moments and the energy of new experiences. Since childhood, I dreamt of becoming a pilot, but today, I let my creativity take flight through design. I&apos;ve always been an active and curious child, constantly immersing myself in something new, whether it was playing sports, getting lost in books, or putting my thoughts into words in my journal.
+            </p>
+
+            {/* Skills I have + Software Logos directly under Introduction paragraph */}
+            <div className="hero-enter hero-delay-4 mt-8 pt-7 border-t border-[#E8DCE0] dark:border-[#2E2528] w-full max-w-xl">
+              <h2 className="font-poppins font-bold text-base sm:text-lg text-[#1E1A1B] dark:text-[#F6EFF1] tracking-tight">
+                Skills I have
+              </h2>
+              <p className="mt-1.5 text-sm text-[#5A4F52] dark:text-[#CFC3C7] leading-relaxed">
+                {CORE_SKILLS.join(' · ')}
               </p>
 
-              {/* Updated Conversational Intro Copy */}
-              <p className="hero-enter hero-delay-4 text-base sm:text-[17px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                I enjoy exploring ideas and turning them into thoughtful, meaningful digital experiences. Beyond design, I&apos;m a sports enthusiast who loves staying active, trying new things and being involved in experiences that bring people together.
-              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                {TOOLS.map(({ name, Logo }) => (
+                  <div
+                    key={name}
+                    className="flex flex-col items-center gap-1.5 min-w-[54px]"
+                    title={name}
+                  >
+                    <div className="w-11 h-11 rounded-lg bg-white dark:bg-[#1A1517] border border-[#E8DCE0] dark:border-[#33272B] flex items-center justify-center shadow-[0_1px_2px_rgba(30,26,27,0.04)]">
+                      <Logo />
+                    </div>
+                    <span className="text-[11px] text-[#5A4F52] dark:text-[#CFC3C7] font-medium whitespace-nowrap">
+                      {name}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* Action Buttons (Touch-Friendly, Single-Line & Subtle Hover Lift) */}
-            <div className="hero-enter hero-delay-5 pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 w-full sm:w-auto">
+            <div className="hero-enter hero-delay-5 mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
               <a
-                href="https://drive.google.com/drive/folders/1_SAtcgPR2ocQhWOhpc3EnT3EwAED3JGr?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#111827] dark:bg-[#7C3AED] hover:bg-[#7C3AED] dark:hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-poppins font-bold tracking-wide transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
+                href="#projects"
+                className="group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-[#9F475C] hover:bg-[#873A4D] dark:bg-[#A64F64] dark:hover:bg-[#B85B71] text-white text-sm font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F4] dark:focus-visible:ring-offset-[#131011]"
               >
-                <FileText className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
-                <span>View Resume</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                <span>Selected Work</span>
+                <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
               </a>
 
               <a
-                href="#projects"
-                className="group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-white dark:bg-[#141826] hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-[#7C3AED]/50 dark:hover:border-[#A78BFA]/50 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-poppins font-bold tracking-wide border border-slate-300 dark:border-slate-700 transition-all duration-200 shadow-2xs hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-lg border border-[#D8C5CB] dark:border-[#3D3035] hover:border-[#9F475C] dark:hover:border-[#E3A2B1] text-[#1E1A1B] dark:text-[#F6EFF1] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] text-sm font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C]"
               >
-                <span>Check Out My Work</span>
-                <ArrowDown className="w-4 h-4 text-slate-500 dark:text-slate-400 transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-[#7C3AED] dark:group-hover:text-[#A78BFA]" />
+                <span>View Resume</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </div>
-
-        </div>
-      </div>
-
-      {/* Signature Rhythmic Editorial Marquee Strip */}
-      <div className="border-y border-slate-200/90 dark:border-slate-800 bg-white/80 dark:bg-[#0D101B]/90 py-3.5 overflow-hidden select-none">
-        <div className="animate-marquee flex items-center gap-8 text-[11px] sm:text-xs font-poppins font-bold tracking-[0.22em] text-slate-500 dark:text-slate-400 uppercase whitespace-nowrap">
-          {[...marqueePhrases, ...marqueePhrases].map((phrase, idx) => (
-            <span key={idx} className="inline-flex items-center gap-8">
-              <span>{phrase}</span>
-              <span className="text-[#7C3AED] dark:text-[#A78BFA]" aria-hidden="true">✦</span>
-            </span>
-          ))}
         </div>
       </div>
     </section>

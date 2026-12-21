@@ -1,155 +1,151 @@
 import React, { useState } from 'react';
-import { ExternalLink, ArrowUpRight, Layers, Palette, Layout } from 'lucide-react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
+import VyaapaarSaathiModal from './VyaapaarSaathiModal';
+
+const BEHANCE_URL = 'https://www.behance.net/janvigupta4';
+const SHOWCASE_URL = 'https://janvi-portfolio2.vercel.app/';
 
 export const ProjectsPlaceholder: React.FC = () => {
-  const [hoveredCard, setHoveredCard] = useState<number>(1);
-
-  const previewPillars = [
-    {
-      id: 0,
-      label: 'Case Studies',
-      subtitle: 'End-to-end UX research & flows',
-      icon: Layout,
-      accent: 'bg-violet-600',
-    },
-    {
-      id: 1,
-      label: 'Brand Campaigns',
-      subtitle: 'Visual identity & digital creatives',
-      icon: Palette,
-      accent: 'bg-indigo-600',
-    },
-    {
-      id: 2,
-      label: 'Interface Systems',
-      subtitle: 'Scalable UI kits & interactive screens',
-      icon: Layers,
-      accent: 'bg-purple-700',
-    },
-  ];
+  const [isCaseStudyOpen, setIsCaseStudyOpen] = useState(false);
 
   return (
     <section
       id="projects"
-      className="py-20 md:py-28 bg-[#FAFAF9] dark:bg-[#090B11] border-b border-slate-200/80 dark:border-slate-800/80 relative transition-colors duration-300"
+      className="py-24 md:py-32 bg-[#FAF7F4] dark:bg-[#131011] border-b border-[#E8DCE0] dark:border-[#2E2528] transition-colors duration-300"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        
-        {/* Section Header */}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Section Heading */}
         <ScrollReveal direction="up" distance="sm">
-          <div className="text-center mb-12 md:mb-14">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-black text-[#111827] dark:text-white tracking-tight uppercase">
-              CHECK OUT MY WORK
-            </h2>
-            <div className="w-16 h-1 bg-[#7C3AED] dark:bg-[#A78BFA] mx-auto mt-3 rounded-full" />
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E8DCE0] dark:border-[#2E2528]">
+            <div>
+              <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#9F475C] dark:text-[#E3A2B1] mb-3">
+                Featured Case Study
+              </p>
+              <h2 className="font-playfair font-semibold text-3xl sm:text-4xl md:text-[2.6rem] text-[#1E1A1B] dark:text-[#F6EFF1] tracking-tight">
+                Selected Work
+              </h2>
+            </div>
+
+            <a
+              href={BEHANCE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#5A4F52] dark:text-[#CFC3C7] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>All work on Behance</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           </div>
         </ScrollReveal>
 
-        {/* Tactile Layered Folder-Inspired Showcase Card */}
-        <ScrollReveal direction="up" distance="sm" delay={100}>
-          <div className="relative pt-5">
-            {/* Folder Tab Header Lip */}
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-t-2xl bg-[#16142A] dark:bg-[#171928] text-violet-200 text-xs font-poppins font-bold tracking-wider border-t border-x border-slate-800 ml-4 sm:ml-8">
-              <span className="w-2 h-2 rounded-xs bg-[#A78BFA]" />
-              <span>PORTFOLIO ARCHIVE · BEHANCE</span>
-            </div>
+        {/* Primary Featured Project: Vyaapaar Saathi (Unified Clean Card) */}
+        <ScrollReveal direction="up" distance="sm" delay={80}>
+          <article className="mt-12 rounded-2xl bg-white dark:bg-[#1C1618] border border-[#E8DCE0] dark:border-[#34282C] overflow-hidden shadow-sm">
+            <div className="p-6 sm:p-8 lg:p-10">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <p className="font-poppins text-[11px] font-semibold tracking-[0.22em] uppercase text-[#9F475C] dark:text-[#E3A2B1]">
+                  UI/UX CASE STUDY
+                </p>
+                <img
+                  src="/assets/case-study/vs-logo.png"
+                  alt="Vyaapaar Saathi logo"
+                  referrerPolicy="no-referrer"
+                  className="w-8 h-8 rounded-lg object-cover"
+                />
+              </div>
 
-            {/* Main Showcase Surface */}
-            <div className="relative rounded-3xl rounded-tl-xl sm:rounded-tl-3xl bg-gradient-to-br from-[#131126] via-[#1A1638] to-[#0F1220] text-white p-7 sm:p-12 md:p-14 border border-slate-800 shadow-2xl overflow-hidden group transition-all duration-500 hover:border-[#7C3AED]/60">
-              
-              {/* Subtle Ambient Glows */}
-              <div className="absolute -top-12 right-0 w-96 h-96 bg-[#7C3AED]/25 rounded-full blur-3xl pointer-events-none animate-float-1" />
-              <div className="absolute -bottom-12 left-0 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none animate-float-2" />
+              <button
+                type="button"
+                onClick={() => setIsCaseStudyOpen(true)}
+                className="w-full block rounded-xl overflow-hidden border border-[#EAE0E3] dark:border-[#33272B] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E41]"
+                aria-label="Open full Vyaapaar Saathi case study"
+              >
+                <img
+                  src="/assets/case-study/vs-hero.jpg"
+                  alt="Vyaapaar Saathi — Woman entrepreneur working at her sewing machine"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto block object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                />
+              </button>
 
-              {/* Dot Grid Overlay */}
-              <div
-                className="absolute inset-0 pointer-events-none opacity-[0.05]"
-                style={{
-                  backgroundImage: `radial-gradient(#FFFFFF 1.5px, transparent 1.5px)`,
-                  backgroundSize: '24px 24px',
-                }}
-              />
+              <div className="mt-7 max-w-3xl">
+                <h3 className="font-poppins font-bold text-3xl sm:text-4xl text-[#8B1E41] dark:text-[#E88FA6] tracking-tight">
+                  Vyaapaar Saathi
+                </h3>
 
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                
-                {/* Left Column: Exact Requested Copy & Actions */}
-                <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
-                  <p className="text-xl sm:text-2xl md:text-3xl font-poppins font-semibold text-white leading-snug max-w-xl mb-8 text-balance">
-                    Explore my published case studies, brand design campaigns, and digital interface systems.
-                  </p>
+                <p className="mt-4 text-[15px] sm:text-base text-[#5A4F52] dark:text-[#CFC3C7] leading-[1.8]">
+                  A digital finance companion for women entrepreneurs, simplifying everyday financial record-keeping while connecting them with relevant government loan schemes and financial opportunities.
+                </p>
 
-                  {/* Action Buttons */}
-                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 w-full sm:w-auto">
-                    <a
-                      href="https://www.behance.net/janvigupta4"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/btn min-h-[44px] inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-poppins text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-xl hover:shadow-[0_0_25px_rgba(124,58,237,0.55)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
-                      title="Open Janvi Gupta's Behance Portfolio"
-                    >
-                      <span className="w-5 h-5 rounded-md bg-white text-[#7C3AED] text-[10px] font-black flex items-center justify-center">
-                        Bē
-                      </span>
-                      <span>EXPLORE ON BEHANCE</span>
-                      <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                    </a>
-
-                    <a
-                      href="https://janvi-portfolio2.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-poppins text-xs font-bold uppercase tracking-wider border border-white/20 transition-all duration-300 backdrop-blur-md cursor-pointer hover:-translate-y-0.5 whitespace-nowrap"
-                    >
-                      <span>LIVE SHOWCASE</span>
-                      <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-                    </a>
-                  </div>
+                <div className="mt-6 pt-5 border-t border-[#EAE0E3] dark:border-[#2E2528] flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#1E1A1B] dark:text-[#F6EFF1]">
+                  <span className="font-medium">User Experience Design</span>
+                  <span className="text-[#D8C5CB] dark:text-[#403237]" aria-hidden="true">·</span>
+                  <span>
+                    <span className="text-[#6F6266] dark:text-[#A39499]">Field Research:</span>{' '}
+                    <span className="font-medium">Sector 21 Market, Gujarat</span>
+                  </span>
                 </div>
 
-                {/* Right Column: Interactive Layered Visual Cards representing the 3 disciplines */}
-                <div className="lg:col-span-5 flex flex-col gap-3">
-                  {previewPillars.map((pillar) => {
-                    const Icon = pillar.icon;
-                    const isFocused = hoveredCard === pillar.id;
-                    return (
-                      <a
-                        key={pillar.id}
-                        href="https://www.behance.net/janvigupta4"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onMouseEnter={() => setHoveredCard(pillar.id)}
-                        className={`flex items-center justify-between gap-4 p-4 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                          isFocused
-                            ? 'bg-white/15 border-violet-300/60 translate-x-1 shadow-lg'
-                            : 'bg-white/5 border-white/10 hover:bg-white/10'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3.5 min-w-0">
-                          <div className={`w-10 h-10 rounded-xl ${pillar.accent} text-white flex items-center justify-center shrink-0 shadow-md`}>
-                            <Icon className="w-5 h-5" />
-                          </div>
-                          <div className="min-w-0">
-                            <h3 className="font-poppins font-bold text-sm sm:text-base text-white truncate">
-                              {pillar.label}
-                            </h3>
-                            <p className="text-xs text-slate-300 truncate">
-                              {pillar.subtitle}
-                            </p>
-                          </div>
-                        </div>
-                        <ArrowUpRight className={`w-4 h-4 shrink-0 transition-transform duration-300 ${isFocused ? 'text-[#C4B5FD] translate-x-0.5 -translate-y-0.5' : 'text-slate-400'}`} />
-                      </a>
-                    );
-                  })}
-                </div>
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <button
+                    type="button"
+                    onClick={() => setIsCaseStudyOpen(true)}
+                    className="group min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#8B1E41] hover:bg-[#731836] dark:bg-[#9F3256] dark:hover:bg-[#B43D64] text-white text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E41]"
+                  >
+                    <span>Read Case Study</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </button>
 
+                  <a
+                    href={BEHANCE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg border border-[#D8C5CB] dark:border-[#3D3035] hover:border-[#8B1E41] dark:hover:border-[#E88FA6] text-[#1E1A1B] dark:text-[#F6EFF1] hover:text-[#8B1E41] dark:hover:text-[#E88FA6] text-sm font-medium transition-colors duration-200 whitespace-nowrap"
+                  >
+                    <span>Explore on Behance</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
+          </article>
         </ScrollReveal>
 
+        {/* Quiet Archive Row */}
+        <ScrollReveal direction="up" distance="sm" delay={120}>
+          <div className="mt-16 pt-8 border-t border-[#E8DCE0] dark:border-[#2E2528] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-[#5A4F52] dark:text-[#CFC3C7]">
+            <p>
+              More case studies and design explorations are available on Behance and the live showcase.
+            </p>
+            <div className="flex items-center gap-6 shrink-0">
+              <a
+                href={BEHANCE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[#1E1A1B] dark:text-[#F6EFF1] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] transition-colors whitespace-nowrap"
+              >
+                <span>Behance</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={SHOWCASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[#1E1A1B] dark:text-[#F6EFF1] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] transition-colors whitespace-nowrap"
+              >
+                <span>Live Showcase</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
+
+      <VyaapaarSaathiModal
+        isOpen={isCaseStudyOpen}
+        onClose={() => setIsCaseStudyOpen(false)}
+      />
     </section>
   );
 };

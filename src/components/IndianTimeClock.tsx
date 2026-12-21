@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Clock } from 'lucide-react';
 
 interface IndianTimeClockProps {
   variant?: 'hero' | 'footer';
@@ -15,7 +14,6 @@ export const IndianTimeClock: React.FC<IndianTimeClockProps> = ({ variant = 'her
           timeZone: 'Asia/Kolkata',
           hour: '2-digit',
           minute: '2-digit',
-          second: '2-digit',
           hour12: true,
         }).format(new Date());
         setIstTime(formatted);
@@ -25,19 +23,18 @@ export const IndianTimeClock: React.FC<IndianTimeClockProps> = ({ variant = 'her
     };
 
     updateClock();
-    const timer = setInterval(updateClock, 1000);
+    const timer = setInterval(updateClock, 15000);
     return () => clearInterval(timer);
   }, []);
 
   if (variant === 'footer') {
     return (
-      <div className="inline-flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
-        <MapPin className="w-3.5 h-3.5 text-[#7C3AED] dark:text-[#A78BFA] shrink-0" />
+      <div className="inline-flex items-center gap-2 text-xs text-[#5A4F52] dark:text-[#CFC3C7]">
         <span>India (IST)</span>
         {istTime && (
           <>
-            <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
-            <span className="tabular-nums font-semibold text-slate-800 dark:text-slate-100">
+            <span className="text-[#D4BFC6] dark:text-[#4A3B40]" aria-hidden="true">·</span>
+            <span className="tabular-nums text-[#1E1A1B] dark:text-[#F6EFF1] font-medium">
               {istTime}
             </span>
           </>
@@ -47,15 +44,11 @@ export const IndianTimeClock: React.FC<IndianTimeClockProps> = ({ variant = 'her
   }
 
   return (
-    <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600 dark:text-slate-300">
-      <span className="inline-flex items-center gap-1.5">
-        <MapPin className="w-3.5 h-3.5 text-[#7C3AED] dark:text-[#A78BFA] shrink-0" />
-        <span>India</span>
-      </span>
-      <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
-      <span className="inline-flex items-center gap-1.5 tabular-nums">
-        <Clock className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
-        <span>{istTime ? `${istTime} IST` : 'IST'}</span>
+    <div className="inline-flex items-center gap-2 text-xs text-[#5A4F52] dark:text-[#CFC3C7]">
+      <span>India</span>
+      <span className="text-[#D4BFC6] dark:text-[#4A3B40]" aria-hidden="true">·</span>
+      <span className="tabular-nums">
+        {istTime ? `${istTime} IST` : 'IST'}
       </span>
     </div>
   );
