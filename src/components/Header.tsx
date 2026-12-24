@@ -49,8 +49,8 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
         isScrolled
-          ? 'bg-[#FAF7F4]/95 dark:bg-[#131011]/95 backdrop-blur-sm border-b border-[#E8DCE0] dark:border-[#2E2528]'
-          : 'bg-[#FAF7F4]/80 dark:bg-[#131011]/80 border-b border-transparent'
+          ? 'bg-[#FAF7F4]/95 dark:bg-[#131011]/95 backdrop-blur-md border-b border-[#E8DCE0] dark:border-[#2E2528]'
+          : 'bg-[#fcf3f4]/90 dark:bg-[#140F12]/95 backdrop-blur-md border-b border-transparent'
       }`}
     >
       <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between md:justify-end gap-6">
@@ -58,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
         <button
           type="button"
           onClick={onToggleTheme}
-          className="md:hidden min-w-[44px] min-h-[44px] -ml-2 inline-flex items-center justify-center rounded-lg text-[#5A4F52] dark:text-[#CFC3C7] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] transition-colors cursor-pointer"
+          className="md:hidden min-w-[44px] min-h-[44px] -ml-2 inline-flex items-center justify-center rounded-lg text-[#5A4F52] dark:text-[#E2D7DB] hover:text-[#9F475C] dark:hover:text-[#F0AEC0] transition-colors cursor-pointer"
           aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         >
           {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -74,8 +74,8 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
                 href={link.href}
                 className={`relative py-1 text-[13px] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C] rounded-sm ${
                   isActive
-                    ? 'text-[#9F475C] dark:text-[#E3A2B1] font-semibold'
-                    : 'text-[#5A4F52] dark:text-[#CFC3C7] hover:text-[#1E1A1B] dark:hover:text-[#F6EFF1] font-medium'
+                    ? 'text-[#9F475C] dark:text-[#F0AEC0] font-semibold'
+                    : 'text-[#5A4F52] dark:text-[#E2D7DB] hover:text-[#1E1A1B] dark:hover:text-[#FFFFFF] font-medium'
                 }`}
               >
                 {link.label}
@@ -94,7 +94,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
           <button
             type="button"
             onClick={onToggleTheme}
-            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-[#5A4F52] dark:text-[#CFC3C7] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] hover:bg-[#F4E3E7]/70 dark:hover:bg-[#261D20] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C]"
+            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-[#5A4F52] dark:text-[#E2D7DB] hover:text-[#9F475C] dark:hover:text-[#F0AEC0] hover:bg-[#F4E3E7]/70 dark:hover:bg-[#261D20] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C]"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
           >

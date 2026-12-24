@@ -105,11 +105,21 @@ export const Hero: React.FC = () => {
       ref={heroRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative hero-ambient-bg pt-28 sm:pt-32 md:pt-36 pb-20 md:pb-24 border-b border-[#E8DCE0] dark:border-[#2E2528] transition-colors duration-300 overflow-x-clip"
+      className="relative isolate bg-[#fcf3f4] dark:bg-[#140F12] pt-28 sm:pt-32 md:pt-36 pb-20 md:pb-24 border-b border-[#E8DCE0] dark:border-[#2E2528] transition-colors duration-300 overflow-x-clip"
     >
+      {/* Drifting soft radial-gradient backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden z-0"
+      >
+        <div className="about-blob about-blob-1" />
+        <div className="about-blob about-blob-2" />
+        <div className="about-blob about-blob-3" />
+      </div>
+
       <div id="top" className="sr-only" aria-hidden="true" />
 
-      <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div className="relative z-10 w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Editorial Profile Portrait — Larger & Uncropped */}
           <div className="lg:col-span-5 lg:order-2 flex justify-center lg:justify-end">
@@ -168,9 +178,13 @@ export const Hero: React.FC = () => {
               UI/UX &amp; Experience Designer
             </p>
 
-            <div className="hero-enter hero-delay-3 mt-7 text-[15px] sm:text-[16.5px] font-light text-[#4B4144] dark:text-[#D5C9CD] leading-[1.82] max-w-xl">
-              <p>
-                I&apos;m an ambivert by choice, someone who enjoys both the quiet moments and the energy of new experiences. Since childhood, I dreamt of becoming a pilot, but today, I let my creativity take flight through design. I&apos;ve always been an active and curious child, constantly immersing myself in something new, whether it was playing sports, getting lost in books, or putting my thoughts into words in my journal.
+            <div className="hero-enter hero-delay-3 mt-7 text-[15px] sm:text-[16.5px] max-w-xl">
+              <p className="font-bricolage font-medium not-italic text-[#000000] dark:text-[#FAF4F6] leading-[1.82]">
+                I&apos;m an{' '}
+                <span className="about-highlight">ambivert by choice</span>, someone who enjoys both the quiet moments and the energy of new experiences.
+              </p>
+              <p className="mt-4 font-lora font-normal not-italic text-[#4f3d45] dark:text-[#D9C8CE] leading-[1.9]">
+                Since childhood, I dreamt of becoming a pilot, but today, I let my creativity take flight through design. I&apos;ve always been an active and curious child, constantly immersing myself in something new, whether it was playing sports, getting lost in books, or putting my thoughts into words in my journal.
               </p>
             </div>
 
@@ -188,7 +202,7 @@ export const Hero: React.FC = () => {
                 href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-[6px] border border-[#D8C5CB] dark:border-[#3D3035] hover:border-[#9F475C] dark:hover:border-[#E3A2B1] text-[#1E1A1B] dark:text-[#F6EFF1] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] text-sm font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C]"
+                className="group min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-[6px] border border-[#D8C5CB] dark:border-[#6B545D] hover:border-[#9F475C] dark:hover:border-[#E3A2B1] text-[#1E1A1B] dark:text-[#F6EFF1] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] text-sm font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C]"
               >
                 <span>View Resume</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

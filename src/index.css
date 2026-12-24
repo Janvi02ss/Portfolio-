@@ -70,6 +70,10 @@
   .font-nunito {
     font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
   }
+
+  .font-lora {
+    font-family: 'Lora', Georgia, serif;
+  }
 }
 
 /* Polaroid instant-print frame — used exclusively for personal gallery photos */
@@ -117,6 +121,76 @@
   background-image:
     radial-gradient(circle at 82% 38%, rgba(159, 71, 92, 0.22) 0%, rgba(159, 71, 92, 0.06) 38%, transparent 64%),
     radial-gradient(circle at 14% 18%, rgba(110, 48, 65, 0.14) 0%, transparent 48%);
+}
+
+/* Soft drifting radial-gradient blobs behind the About section */
+.about-blob {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.about-blob-1 {
+  top: -18vmax;
+  left: -12vmax;
+  background: radial-gradient(circle, #f7c3d2 0%, transparent 70%);
+  animation: aboutBlob1 14s ease-in-out infinite alternate;
+}
+
+.about-blob-2 {
+  top: -14vmax;
+  right: -12vmax;
+  background: radial-gradient(circle, #fbd9cf 0%, transparent 70%);
+  animation: aboutBlob2 18s ease-in-out infinite alternate;
+}
+
+.about-blob-3 {
+  bottom: -24vmax;
+  left: calc(50% - 30vmax);
+  background: radial-gradient(circle, #e9c6e4 0%, transparent 70%);
+  animation: aboutBlob3 22s ease-in-out infinite alternate;
+}
+
+@keyframes aboutBlob1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(12vmax, 9vmax, 0) scale(1.2); }
+}
+
+@keyframes aboutBlob2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-12vmax, 9vmax, 0) scale(1.2); }
+}
+
+@keyframes aboutBlob3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(12vmax, -9vmax, 0) scale(1.2); }
+}
+
+/* Soft pink highlighter stroke under the lower part of inline text */
+.about-highlight {
+  background-image: linear-gradient(transparent 58%, #f5b5c8 58%, #f5b5c8 93%, transparent 93%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 2px;
+}
+
+.dark .about-blob-1 {
+  background: radial-gradient(circle, rgba(178, 72, 108, 0.28) 0%, transparent 70%);
+}
+
+.dark .about-blob-2 {
+  background: radial-gradient(circle, rgba(168, 92, 82, 0.22) 0%, transparent 70%);
+}
+
+.dark .about-blob-3 {
+  background: radial-gradient(circle, rgba(128, 74, 138, 0.26) 0%, transparent 70%);
+}
+
+.dark .about-highlight {
+  background-image: linear-gradient(transparent 58%, rgba(218, 104, 146, 0.45) 58%, rgba(218, 104, 146, 0.45) 93%, transparent 93%);
 }
 
 /* Soft textured blush-rose stage for Freelance / Graphic Design Projects (#02) */
@@ -329,7 +403,8 @@
   .animate-wave,
   .animate-slide-left,
   .hero-enter,
-  .hero-portrait-enter {
+  .hero-portrait-enter,
+  .about-blob {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
