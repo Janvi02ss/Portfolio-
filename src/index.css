@@ -62,6 +62,14 @@
   .font-fraunces {
     font-family: 'Fraunces', Georgia, serif;
   }
+
+  .font-dm-serif {
+    font-family: 'DM Serif Display', Georgia, serif;
+  }
+
+  .font-nunito {
+    font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+  }
 }
 
 /* Polaroid instant-print frame — used exclusively for personal gallery photos */

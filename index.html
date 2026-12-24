@@ -12,7 +12,7 @@
     <!-- Google Fonts: Poppins + Plus Jakarta Sans + Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500&family=Fraunces:opsz,wght@9..144,300&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,300&family=Instrument+Serif:ital@0;1&family=Nunito:wght@500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
       (function () {
         try {
@@ -25,6 +25,97 @@
     </script>
   </head>
   <body class="bg-[#FAF7F4] dark:bg-[#131011] text-[#1E1A1B] dark:text-[#F6EFF1] antialiased selection:bg-[#F4E3E7] selection:text-[#6B2D3D] dark:selection:bg-[#9F475C]/40 dark:selection:text-[#FAF0F2] transition-colors duration-300">
+    <!-- Janvi Gupta loading screen -->
+    <style>
+      #jg-ld{position:fixed;inset:0;z-index:2147483647;color:#000;font-family:'Bricolage Grotesque',sans-serif;background-color:#f7d3dc;background-image:linear-gradient(#fff8 1px,transparent 1px),linear-gradient(90deg,#fff8 1px,transparent 1px);background-size:28px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px;animation:jg-grid 6s linear infinite;transition:opacity .3s ease}
+      @keyframes jg-grid{to{background-position:56px 56px}}
+      #jg-nm-wrap{position:relative;display:inline-block;max-width:100%}
+      #jg-nm{display:block;font-size:clamp(18px,4.5vw,30px);font-weight:500;line-height:1.4;white-space:nowrap;border:0;outline:0;box-shadow:none;-webkit-clip-path:inset(-6px 100% -6px -4px);clip-path:inset(-6px 100% -6px -4px);will-change:clip-path}
+      #jg-cur{position:absolute;top:52%;left:0;width:22px;height:22px;pointer-events:none;opacity:0;transition:opacity .2s ease;transform:translate3d(0,0,0);will-change:transform}
+    </style>
+    <div id="jg-ld">
+      <div id="jg-nm-wrap">
+        <span id="jg-nm">Janvi Gupta's portfolio</span>
+        <svg id="jg-cur" width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l6 16 3-7 7-3z" fill="#9b2c5a" stroke="#fff"/></svg>
+      </div>
+      <div id="jg-load" style="opacity:0;transition:opacity .5s;display:flex;flex-direction:column;align-items:center">
+        <div style="width:180px;height:6px;border-radius:6px;background:#fff;margin:40px 0 8px;overflow:hidden"><div id="jg-fl" style="height:6px;width:0;background:#9b2c5a"></div></div>
+        <div style="font-size:13px">loading <span id="jg-pc">0</span>%</div>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var $=function(i){return document.getElementById(i)},
+            ld=$('jg-ld'),
+            nm=$('jg-nm'),
+            cur=$('jg-cur'),
+            load=$('jg-load'),
+            fl=$('jg-fl'),
+            pc=$('jg-pc'),
+            root=document.documentElement,
+            old=root.style.overflow;
+        if(!ld||!nm||!cur||!load||!fl||!pc)return;
+        root.style.overflow='hidden';
+
+        var REVEAL_MS=2500,LOAD_MS=7500,s=null,started=false,loadShown=false;
+
+        function ease(x){
+          return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+        }
+
+        function tick(t){
+          if(!s)s=t;
+          var e=t-s;
+
+          var rev=Math.max(0,Math.min(e/REVEAL_MS,1));
+          var revEased=ease(rev);
+          var clipVal=rev>=1?'none':'inset(-6px '+((1-revEased)*100).toFixed(3)+'% -6px -4px)';
+          nm.style.webkitClipPath=clipVal;
+          nm.style.clipPath=clipVal;
+
+          var w=nm.offsetWidth;
+          cur.style.transform='translate3d('+(revEased*(w+2)).toFixed(2)+'px,0,0)';
+
+          var p=0;
+          if(e>=REVEAL_MS){
+            if(!loadShown){loadShown=true;load.style.opacity='1'}
+            p=Math.max(0,Math.min((e-REVEAL_MS)/LOAD_MS,1));
+          }
+          fl.style.width=(p*100).toFixed(2)+'%';
+          pc.textContent=Math.floor(p*100);
+
+          if(p<1){
+            requestAnimationFrame(tick);
+          }else{
+            fl.style.width='100%';
+            pc.textContent='100';
+            ld.style.opacity='0';
+            setTimeout(function(){ld.remove();root.style.overflow=old},350);
+          }
+        }
+
+        function start(){
+          if(started)return;
+          started=true;
+          cur.style.opacity='1';
+          requestAnimationFrame(tick);
+        }
+
+        var fallback=setTimeout(start,1000);
+        if(document.fonts&&document.fonts.load){
+          document.fonts.load("500 30px 'Bricolage Grotesque'").then(function(){
+            clearTimeout(fallback);
+            start();
+          },function(){
+            clearTimeout(fallback);
+            start();
+          });
+        }else{
+          clearTimeout(fallback);
+          start();
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -160,11 +160,11 @@ export const Hero: React.FC = () => {
               <IndianTimeClock variant="hero" />
             </div>
 
-            <h1 className="hero-enter hero-delay-1 font-extralight text-[2.65rem] sm:text-[3.75rem] md:text-[4.5rem] lg:text-[4.75rem] xl:text-[5.5rem] leading-[1.04] tracking-[-0.03em] whitespace-nowrap select-none text-black dark:text-[#F6EFF1]">
+            <h1 className="hero-enter hero-delay-1 font-dm-serif font-normal text-[2.65rem] sm:text-[3.75rem] md:text-[4.5rem] lg:text-[4.75rem] xl:text-[5.5rem] leading-[1.04] tracking-[-0.015em] whitespace-nowrap select-none text-black dark:text-[#F6EFF1]">
               Janvi Gupta
             </h1>
 
-            <p className="hero-enter hero-delay-2 mt-4 text-xs sm:text-[13px] font-medium tracking-[0.22em] uppercase text-[#5A4F52] dark:text-[#CFC3C7]">
+            <p className="hero-enter hero-delay-2 mt-4 font-nunito text-xs sm:text-[13px] font-medium tracking-[0.22em] uppercase text-[#5A4F52] dark:text-[#CFC3C7]">
               UI/UX &amp; Experience Designer
             </p>
 
