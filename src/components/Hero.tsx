@@ -124,14 +124,16 @@ export const Hero: React.FC = () => {
                   transform: `translate3d(${mousePos.x * 6}px, ${mousePos.y * 6}px, 0)`,
                   transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
-                className="group relative w-64 sm:w-72 md:w-80 lg:w-[22.5rem] xl:w-[25rem] aspect-[3/4] rounded-[26px] overflow-hidden border border-white/80 dark:border-[#3D2E34] bg-[#F2E6EA] dark:bg-[#1E1719] shadow-[0_24px_55px_-24px_rgba(30,20,24,0.28)] dark:shadow-[0_28px_60px_-24px_rgba(0,0,0,0.65)]"
+                className="group relative w-64 sm:w-72 md:w-80 lg:w-[24rem] xl:w-[26.5rem] aspect-[1134/1239] rounded-[24px] overflow-hidden border-[6px] border-white dark:border-[#2A2125] bg-[#1F1A18] shadow-[0_26px_58px_-22px_rgba(30,20,24,0.3)] dark:shadow-[0_28px_62px_-22px_rgba(0,0,0,0.68)]"
               >
                 <img
-                  src="/assets/profile.jpg"
+                  src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_3.38.15_PM_e35f47f9.jpeg"
                   alt="Portrait of Janvi Gupta, UI/UX and Experience Designer"
+                  width={1134}
+                  height={1239}
                   referrerPolicy="no-referrer"
                   loading="eager"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="w-full h-full object-contain block"
                 />
               </div>
 

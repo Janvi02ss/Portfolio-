@@ -177,7 +177,7 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                         </span>
                         <img
                           src="/assets/case-study/vs-logo.png"
-                          alt="Vyapaar Saathi logo"
+                          alt="Vyaapaar Saathi logo"
                           width={34}
                           height={34}
                           loading="lazy"
@@ -188,7 +188,7 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
 
                       {/* Refined Regular/Medium Project Heading */}
                       <h3 className="font-poppins font-normal text-2xl sm:text-[1.95rem] lg:text-[2.1rem] text-[#1E1A1B] dark:text-[#F6EFF1] tracking-[-0.02em] leading-[1.18]">
-                        Vyapaar Saathi
+                        Vyaapaar Saathi
                       </h3>
 
                       <p className="mt-1.5 text-sm font-medium text-[#9F475C] dark:text-[#E3A2B1]">
@@ -253,13 +253,13 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                     <a
                       href="/work/vyaapaar-saathi"
                       onClick={handleOpenVyaapaar}
-                      aria-label="Open full Vyapaar Saathi case study"
+                      aria-label="Open full Vyaapaar Saathi case study"
                       className="relative z-10 w-full block bg-white p-2.5 sm:p-3.5 rounded-[4px] shadow-[0_28px_60px_-18px_rgba(16,4,10,0.62)] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4DCE3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#3D1526] transition-transform duration-500 ease-out hover:-translate-y-1"
                     >
                       <div className="w-full overflow-hidden rounded-[2px] bg-[#FAF7F4]">
                         <img
                           src="/assets/case-study/vs-hero.jpg"
-                          alt="Vyapaar Saathi — Woman entrepreneur working at her sewing machine"
+                          alt="Vyaapaar Saathi — Woman entrepreneur working at her sewing machine"
                           width={1487}
                           height={699}
                           loading="lazy"
@@ -274,30 +274,87 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
             </div>
           )}
 
-          {/* Card 2: Freelance Projects (Centered Large Maroon Folder — Slides Up Over Vyaapaar Saathi on Desktop) */}
+          {/* Card 2: Graphic Design Projects (#02) — Matching Horizontal Editorial Split */}
           {isFreelanceVisible && (
             <div ref={folderWrapRef} className="relative z-20">
               <ScrollReveal direction="up" distance="sm">
-                <a
-                  href="/work/freelance-projects"
-                  onClick={handleOpenFolder}
-                  aria-label={`${freelance.title} — ${freelance.hint}`}
-                  className="group block w-full rounded-2xl bg-white dark:bg-[#1C1618] border border-[#E8DCE0] dark:border-[#34282C] hover:border-[#8B1E41] dark:hover:border-[#E88FA6] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E41] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F4] dark:focus-visible:ring-offset-[#131011]"
-                >
-                  <div className="p-6 sm:p-8 lg:p-10">
-                    {/* Top-left label aligned identically to UI/UX CASE STUDY */}
-                    <p className="font-poppins text-[11px] font-semibold tracking-[0.22em] uppercase text-[#9F475C] dark:text-[#E3A2B1] mb-6 sm:mb-8">
-                      {freelance.label}
-                    </p>
+                <article className="rounded-xl bg-white dark:bg-[#191417] border border-[#E8DCE0] dark:border-[#34282C] overflow-hidden shadow-[0_18px_46px_-28px_rgba(30,18,22,0.22)] dark:shadow-[0_24px_56px_-24px_rgba(0,0,0,0.65)]">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                    {/* LEFT COLUMN: Clean Editorial Information Panel */}
+                    <div className="lg:col-span-5 flex flex-col justify-between p-7 sm:p-9 lg:p-11 xl:p-12 bg-white dark:bg-[#181315]">
+                      <div>
+                        <div className="flex items-center justify-between gap-4 mb-7 sm:mb-9">
+                          <span
+                            aria-hidden="true"
+                            className="font-extralight text-5xl sm:text-[3.5rem] leading-none tracking-[-0.04em] text-[#1E1A1B]/85 dark:text-[#F6EFF1]/85 tabular-nums select-none"
+                          >
+                            #02
+                          </span>
+                        </div>
 
-                    {/* Centered Large Pure Maroon Folder */}
-                    <div className="flex flex-col items-center">
-                      <div className="folder-stage w-full flex justify-center">
+                        <h3 className="font-poppins font-normal text-2xl sm:text-[1.95rem] lg:text-[2.1rem] text-[#1E1A1B] dark:text-[#F6EFF1] tracking-[-0.02em] leading-[1.18]">
+                          Graphic Design Projects
+                        </h3>
+
+                        <p className="mt-1.5 text-sm font-medium text-[#9F475C] dark:text-[#E3A2B1]">
+                          Client Work / Freelance Projects
+                        </p>
+
+                        <p className="mt-4 text-[15px] text-[#5A4F52] dark:text-[#CFC3C7] leading-[1.7] max-w-md">
+                          A curated collection of client-based visual design work spanning print menus and social media stories.
+                        </p>
+
+                        {/* Structured Hairline Pointer Box */}
+                        <ul className="mt-6 border border-[#E6D9DD] dark:border-[#35282D] rounded-[4px] px-5 py-4 space-y-2.5 text-[13.5px] sm:text-sm text-[#3E3538] dark:text-[#DDD2D6] leading-[1.55]">
+                          <li className="flex items-start gap-2.5">
+                            <span aria-hidden="true" className="mt-[0.55em] w-1 h-1 rounded-full bg-[#9F475C] dark:bg-[#E3A2B1] shrink-0" />
+                            <span>
+                              <span className="font-medium text-[#1E1A1B] dark:text-[#F6EFF1]">Deliverables:</span>{' '}
+                              Menu Design, Social Media Stories
+                            </span>
+                          </li>
+                          <li className="flex items-start gap-2.5">
+                            <span aria-hidden="true" className="mt-[0.55em] w-1 h-1 rounded-full bg-[#9F475C] dark:bg-[#E3A2B1] shrink-0" />
+                            <span>
+                              <span className="font-medium text-[#1E1A1B] dark:text-[#F6EFF1]">Clients:</span>{' '}
+                              The Healthy Whisk, Ber Gourmet
+                            </span>
+                          </li>
+                          <li className="flex items-start gap-2.5">
+                            <span aria-hidden="true" className="mt-[0.55em] w-1 h-1 rounded-full bg-[#9F475C] dark:bg-[#E3A2B1] shrink-0" />
+                            <span>
+                              <span className="font-medium text-[#1E1A1B] dark:text-[#F6EFF1]">Focus:</span>{' '}
+                              Social media posts &amp; graphic design
+                            </span>
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div className="mt-8 flex flex-wrap items-center gap-4">
+                        <a
+                          href="/work/freelance-projects"
+                          onClick={handleOpenFolder}
+                          className="group min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-[5px] bg-[#8B1E41] hover:bg-[#731836] dark:bg-[#9F3256] dark:hover:bg-[#B43D64] text-white text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1E41] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#181315]"
+                        >
+                          <span>Open Projects</span>
+                          <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* RIGHT COLUMN: Textured Blush-Rose Stage Featuring the Maroon Folder */}
+                    <a
+                      href="/work/freelance-projects"
+                      onClick={handleOpenFolder}
+                      aria-label="Open Graphic Design Projects folder"
+                      className="lg:col-span-7 freelance-editorial-stage flex flex-col items-center justify-center p-8 sm:p-12 lg:p-14 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B1E41]"
+                    >
+                      <div className="relative z-10 folder-stage w-full flex justify-center">
                         <div
-                          className={`relative w-full max-w-[340px] sm:max-w-[420px] md:max-w-[480px] transition-transform duration-500 ease-out ${
+                          className={`relative w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[420px] transition-transform duration-500 ease-out ${
                             isFolderOpening
                               ? 'folder-opening'
-                              : 'group-hover:-translate-y-1.5'
+                              : 'group-hover:-translate-y-2 group-hover:scale-[1.02]'
                           }`}
                         >
                           <img
@@ -306,7 +363,7 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                             width={freelance.folderImage.width}
                             height={freelance.folderImage.height}
                             loading="lazy"
-                            className="w-full h-auto block select-none"
+                            className="w-full h-auto block select-none drop-shadow-[0_26px_38px_rgba(68,18,36,0.22)] dark:drop-shadow-[0_28px_46px_rgba(0,0,0,0.55)]"
                           />
 
                           {/* Subtle paper sheet peek behind folder front during hover/open */}
@@ -315,34 +372,18 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                             className={`pointer-events-none absolute left-[16%] right-[16%] top-[20%] h-8 rounded-t-md bg-[#FAF7F4] border border-[#E4D5DA] transition-transform duration-500 ease-out -z-10 ${
                               isFolderOpening
                                 ? '-translate-y-7 opacity-100'
-                                : 'translate-y-0 opacity-0 group-hover:-translate-y-2.5 group-hover:opacity-100'
+                                : 'translate-y-0 opacity-0 group-hover:-translate-y-3 group-hover:opacity-100'
                             }`}
                           />
                         </div>
                       </div>
 
-                      {/* Clean centered hint beneath the folder */}
-                      <span className="mt-5 min-h-[44px] inline-flex items-center gap-1.5 font-poppins text-sm font-semibold text-[#8B1E41] dark:text-[#E88FA6] transition-transform duration-200 group-hover:translate-x-0.5">
+                      <span className="relative z-10 mt-6 inline-flex items-center gap-1.5 font-poppins text-sm font-medium text-[#8B1E41] dark:text-[#E88FA6] transition-transform duration-200 group-hover:translate-x-0.5">
                         {freelance.hint}
                       </span>
-
-                      {/* Centered Tag Row Beneath Folder */}
-                      <ul
-                        className="mt-3 sm:mt-4 flex flex-wrap justify-center gap-2"
-                        aria-label="Project categories"
-                      >
-                        {freelance.tags.map((tag) => (
-                          <li
-                            key={tag}
-                            className="px-3 py-1.5 rounded-lg bg-[#FAF7F4] dark:bg-[#241D1F] border border-[#E8DCE0] dark:border-[#3A2B31] text-xs font-medium text-[#4A3F43] dark:text-[#DDD0D4]"
-                          >
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    </a>
                   </div>
-                </a>
+                </article>
               </ScrollReveal>
             </div>
           )}

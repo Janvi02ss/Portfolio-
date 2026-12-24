@@ -216,8 +216,8 @@ export const initialPortfolioData: PortfolioData = {
       role: "Graphic Design Intern",
       dates: "May 2026 – August 2026",
       responsibilities: [
-        "Collaborated with different companies and created social media creatives for different clients.",
-        "Worked on social media marketing and strategy."
+        "Partnered with diverse brands to craft eye-catching social media visuals tailored to each client's voice and audience.",
+        "Contributed to content planning and visual strategy, helping turn campaign ideas into cohesive brand stories."
       ],
       source_note: "Transcribed from the supplied CV; confirm the organisation spelling and dates before publishing.",
       isUncertainDatesOrName: true
@@ -229,10 +229,9 @@ export const initialPortfolioData: PortfolioData = {
       role: "Graphic Design Intern",
       dates: "November 2023 – May 2025",
       responsibilities: [
-        "Collaborated with different companies and created social media designs.",
-        "Worked on social media marketing and strategy.",
-        "Worked on a data analytics dashboard.",
-        "Supported banners, thumbnails, and social media campaigns."
+        "Collaborated across multiple client accounts to design engaging social media creatives, banners, thumbnails, and campaign visuals.",
+        "Supported end-to-end social media marketing strategy while keeping brand aesthetics sharp and consistent across platforms.",
+        "Contributed to the interface design of a data analytics dashboard, sharpening my eye for hierarchy, clarity, and usability."
       ],
       source_note: "Transcribed from the supplied CV; confirm the organisation spelling before publishing.",
       isUncertainDatesOrName: true
@@ -243,8 +242,8 @@ export const initialPortfolioData: PortfolioData = {
       role: "Graphic Designer",
       dates: "2022 – Present",
       responsibilities: [
-        "Created visual content for brand strategy clients through social media strategies, Meta Suite, and YouTube ads.",
-        "Managed projects from concept through design execution."
+        "Crafted visual content for brand strategy clients across social media campaigns, Meta Suite, and YouTube ads.",
+        "Guided each project independently from initial creative concepts through polished final execution."
       ],
       source_note: "Wording lightly edited for readability while retaining the supplied meaning.",
       isUncertainDatesOrName: false
