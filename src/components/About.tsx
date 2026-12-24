@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
-import ScrollReveal from './ScrollReveal';
 
 interface MemoryPhoto {
   src: string;
@@ -18,7 +17,7 @@ const MEMORY_PHOTOS: MemoryPhoto[] = [
     width: 1280,
     height: 960,
     sizeClass: 'w-[225px] sm:w-[265px] md:w-[290px]',
-    tiltClass: '-rotate-[2.4deg] translate-y-2',
+    tiltClass: '-rotate-[2.4deg] translate-y-1.5',
   },
   {
     src: '/assets/aistudio/Award_61eec4a3.jpeg',
@@ -26,7 +25,7 @@ const MEMORY_PHOTOS: MemoryPhoto[] = [
     width: 960,
     height: 1280,
     sizeClass: 'w-[195px] sm:w-[225px] md:w-[245px]',
-    tiltClass: 'rotate-[1.8deg] -translate-y-2',
+    tiltClass: 'rotate-[1.8deg] -translate-y-1.5',
   },
   {
     src: '/assets/aistudio/NLDS_Conference_5d9c8d5f.jpeg',
@@ -42,7 +41,7 @@ const MEMORY_PHOTOS: MemoryPhoto[] = [
     width: 960,
     height: 1280,
     sizeClass: 'w-[195px] sm:w-[225px] md:w-[245px]',
-    tiltClass: 'rotate-[2.6deg] translate-y-2.5',
+    tiltClass: 'rotate-[2.6deg] translate-y-2',
   },
   {
     src: '/assets/aistudio/NGO_7f014e13.jpeg',
@@ -66,7 +65,7 @@ const MEMORY_PHOTOS: MemoryPhoto[] = [
     width: 960,
     height: 1280,
     sizeClass: 'w-[195px] sm:w-[225px] md:w-[245px]',
-    tiltClass: '-rotate-[2.8deg] translate-y-2',
+    tiltClass: '-rotate-[2.6deg] translate-y-2',
   },
   {
     src: '/assets/aistudio/nlds_2_13e3de20.jpeg',
@@ -74,7 +73,7 @@ const MEMORY_PHOTOS: MemoryPhoto[] = [
     width: 960,
     height: 1280,
     sizeClass: 'w-[195px] sm:w-[225px] md:w-[245px]',
-    tiltClass: 'rotate-[2deg] -translate-y-2',
+    tiltClass: 'rotate-[2deg] -translate-y-1.5',
   },
   {
     src: '/assets/aistudio/MB_iLahi_3875e33a.jpeg',
@@ -98,7 +97,7 @@ const MEMORY_PHOTOS: MemoryPhoto[] = [
     width: 960,
     height: 1280,
     sizeClass: 'w-[195px] sm:w-[225px] md:w-[245px]',
-    tiltClass: '-rotate-[2.2deg] translate-y-2',
+    tiltClass: '-rotate-[2.2deg] translate-y-1.5',
   },
   {
     src: '/assets/aistudio/Spirituality_0a40927a.jpeg',
@@ -110,8 +109,48 @@ const MEMORY_PHOTOS: MemoryPhoto[] = [
   },
 ];
 
+// Three lines breaking after each comma with highlighted words ("memories", "stories", "who we are")
+const QUOTE_LINES = [
+  'Some moments become memories,',
+  'some memories become stories,',
+  'and some stories become a part of who we are.',
+];
+const FULL_QUOTE = QUOTE_LINES.join('\n');
+const FULL_QUOTE_SR = QUOTE_LINES.join(' ');
+const HIGHLIGHT_TERMS = ['memories', 'stories', 'who we are'];
+
+function renderHighlightedLine(text: string): React.ReactNode {
+  if (!text) return null;
+  const pattern = new RegExp(`(${HIGHLIGHT_TERMS.join('|')})`, 'gi');
+  const parts = text.split(pattern);
+  return parts.map((part, i) => {
+    const isHighlight = HIGHLIGHT_TERMS.some(
+      (term) => term.toLowerCase() === part.toLowerCase()
+    );
+    return isHighlight ? (
+      <span key={i} className="text-[#B52D66]">
+        {part}
+      </span>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    );
+  });
+}
+
 export const About: React.FC = () => {
   const [selectedPhoto, setSelectedPhoto] = useState<MemoryPhoto | null>(null);
+  const [isTouching, setIsTouching] = useState(false);
+  const [typedCount, setTypedCount] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? FULL_QUOTE.length
+        : 0;
+    }
+    return 0;
+  });
+
+  const quoteRef = useRef<HTMLDivElement>(null);
+  const hasPlayedRef = useRef(false);
 
   useEffect(() => {
     if (!selectedPhoto) return;
@@ -122,92 +161,167 @@ export const About: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedPhoto]);
 
+  // One-time typing animation (~50ms per character) triggered when quote scrolls into view
+  useEffect(() => {
+    const mq =
+      typeof window !== 'undefined' && window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+
+    if (mq?.matches) {
+      hasPlayedRef.current = true;
+      setTypedCount(FULL_QUOTE.length);
+      return;
+    }
+
+    const el = quoteRef.current;
+    if (!el || hasPlayedRef.current) return;
+
+    let timer: number | null = null;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting) && !hasPlayedRef.current) {
+          hasPlayedRef.current = true;
+          observer.disconnect();
+
+          let count = 0;
+          timer = window.setInterval(() => {
+            count += 1;
+            setTypedCount(count);
+            if (count >= FULL_QUOTE.length && timer !== null) {
+              window.clearInterval(timer);
+              timer = null;
+            }
+          }, 50);
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (timer !== null) window.clearInterval(timer);
+    };
+  }, []);
+
+  const visibleQuote = FULL_QUOTE.slice(0, typedCount);
+  const visibleLines = visibleQuote.split('\n');
+
   return (
     <section
       id="gallery"
-      className="py-20 md:py-24 bg-[#F6EFF1]/65 dark:bg-[#191416] border-b border-[#E8DCE0] dark:border-[#2E2528] relative overflow-hidden transition-colors duration-300"
+      className="pt-12 sm:pt-14 pb-8 gallery-dotted-bg border-b border-[#F2D5DF] relative overflow-x-clip"
     >
-      {/* Gallery Header */}
-      <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 mb-8 md:mb-10">
-        <ScrollReveal direction="up" distance="sm">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-[#E6D6DC] dark:border-[#2E2528]">
-            <h2 className="font-poppins font-medium text-xl sm:text-2xl md:text-[1.75rem] text-[#1E1A1B] dark:text-[#F6EFF1] leading-snug tracking-tight text-balance">
-              The moments that have made me.
-            </h2>
-            <p className="text-xs sm:text-sm text-[#7A6B70] dark:text-[#A39499] whitespace-nowrap shrink-0 tabular-nums">
-              Polaroid Collection · {MEMORY_PHOTOS.length} Photos
-            </p>
-          </div>
-        </ScrollReveal>
+      {/* Centred Heading — No label, no divider line */}
+      <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 mb-6 sm:mb-8 text-center">
+        <h2 className="font-bricolage font-medium text-2xl sm:text-3xl md:text-[2.1rem] text-[#4A1D33] leading-snug tracking-tight text-balance">
+          The moments that have made me.
+        </h2>
       </div>
 
-      {/* Continuous Right-to-Left Polaroid Gallery */}
-      <div className="relative w-full py-6 sm:py-8 gallery-track-wrap overflow-hidden">
+      {/* Polaroid Carousel — Smooth continuous scroll + touch swipeable on mobile */}
+      <div className="relative w-full overflow-x-clip">
+        {/* Very light edge fades */}
         <div
           aria-hidden="true"
-          className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-16 md:w-28 z-20 bg-gradient-to-r from-[#F7F1F2] dark:from-[#191416] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-12 md:w-16 z-20 bg-gradient-to-r from-[#FFF6F9]/85 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-16 md:w-28 z-20 bg-gradient-to-l from-[#F7F1F2] dark:from-[#191416] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-12 md:w-16 z-20 bg-gradient-to-l from-[#FFF6F9]/85 to-transparent"
         />
 
-        <div className="animate-slide-left items-center flex">
-          {[0, 1].map((setIndex) => (
-            <div
-              key={setIndex}
-              aria-hidden={setIndex === 1}
-              className="flex items-center gap-7 sm:gap-9 md:gap-11 pr-7 sm:pr-9 md:pr-11 py-5"
-            >
-              {MEMORY_PHOTOS.map((photo, idx) => {
-                const isLandscape = photo.width > photo.height;
-                const photoFrameAspect =
-                  photo.width / photo.height > 1.5
-                    ? 'aspect-[16/10]'
-                    : isLandscape
-                      ? 'aspect-[4/3]'
-                      : 'aspect-[3/4]';
+        <div
+          className="gallery-track-wrap w-full overflow-x-auto no-scrollbar touch-pan-x"
+          onTouchStart={() => setIsTouching(true)}
+          onTouchEnd={() => setIsTouching(false)}
+          onTouchCancel={() => setIsTouching(false)}
+        >
+          <div
+            className="animate-slide-left items-center flex"
+            style={isTouching ? { animationPlayState: 'paused' } : undefined}
+          >
+            {[0, 1].map((setIndex) => (
+              <div
+                key={setIndex}
+                aria-hidden={setIndex === 1}
+                className="flex items-center gap-6 sm:gap-8 md:gap-10 pr-6 sm:pr-8 md:pr-10 py-4"
+              >
+                {MEMORY_PHOTOS.map((photo, idx) => {
+                  const isLandscape = photo.width > photo.height;
+                  const photoFrameAspect =
+                    photo.width / photo.height > 1.5
+                      ? 'aspect-[16/10]'
+                      : isLandscape
+                        ? 'aspect-[4/3]'
+                        : 'aspect-[3/4]';
 
-                return (
-                  <button
-                    key={`${setIndex}-${idx}`}
-                    type="button"
-                    tabIndex={setIndex === 1 ? -1 : 0}
-                    onClick={() => setSelectedPhoto(photo)}
-                    className={`group relative shrink-0 polaroid-frame rounded-[3px] p-3 pb-10 sm:p-3.5 sm:pb-12 transition-all duration-500 ease-out hover:rotate-0 hover:-translate-y-2.5 hover:scale-[1.035] hover:z-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C] focus-visible:ring-offset-2 ${photo.sizeClass} ${photo.tiltClass}`}
-                    aria-label={setIndex === 0 ? `View photograph: ${photo.alt}` : undefined}
-                  >
-                    <div
-                      className={`w-full overflow-hidden rounded-[1px] bg-[#E8DFE2] ${photoFrameAspect}`}
+                  return (
+                    <button
+                      key={`${setIndex}-${idx}`}
+                      type="button"
+                      tabIndex={setIndex === 1 ? -1 : 0}
+                      onClick={() => setSelectedPhoto(photo)}
+                      className={`group relative shrink-0 gallery-polaroid-frame rounded-[3px] p-2.5 pb-9 sm:p-3 sm:pb-11 transition-transform duration-300 ease-out hover:rotate-0 hover:-translate-y-2 hover:z-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B52D66] focus-visible:ring-offset-2 ${photo.sizeClass} ${photo.tiltClass}`}
+                      aria-label={setIndex === 0 ? `View photograph: ${photo.alt}` : undefined}
                     >
-                      <img
-                        src={photo.src}
-                        alt={setIndex === 0 ? photo.alt : ''}
-                        width={photo.width}
-                        height={photo.height}
-                        loading="eager"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          ))}
+                      <div
+                        className={`w-full overflow-hidden rounded-[1px] bg-[#FFF0F5] ${photoFrameAspect}`}
+                      >
+                        <img
+                          src={photo.src}
+                          alt={setIndex === 0 ? photo.alt : ''}
+                          width={photo.width}
+                          height={photo.height}
+                          loading="eager"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Closing Personal Quote */}
-      <div className="max-w-3xl mx-auto px-5 sm:px-8 mt-8 text-center">
-        <ScrollReveal direction="up" distance="sm" delay={80}>
-          <blockquote>
-            <p className="font-editorial italic text-lg sm:text-xl md:text-[1.45rem] text-[#5A4F52] dark:text-[#CFC3C7] leading-relaxed tracking-tight text-balance">
-              Some moments become memories, some memories become stories, and some stories become a part of who we are.
-            </p>
-          </blockquote>
-        </ScrollReveal>
+      {/* Three-Line Typed Quote (Reserved Space Prevents Layout Shift) */}
+      <div
+        ref={quoteRef}
+        className="max-w-3xl mx-auto px-5 sm:px-8 mt-6 text-center"
+      >
+        <blockquote className="relative">
+          <span className="sr-only">{FULL_QUOTE_SR}</span>
+
+          {/* Invisible sizing ghost reserves exact 3-line height so nothing shifts */}
+          <p
+            aria-hidden="true"
+            className="invisible pointer-events-none select-none font-fraunces font-light not-italic text-lg sm:text-xl md:text-[1.45rem] leading-[1.5] text-[#4A1D33]"
+          >
+            {QUOTE_LINES.map((line, i) => (
+              <span key={i} className="block text-balance">
+                {line}
+              </span>
+            ))}
+          </p>
+
+          {/* Animated visual typed quote */}
+          <p
+            aria-hidden="true"
+            className="absolute inset-0 font-fraunces font-light not-italic text-lg sm:text-xl md:text-[1.45rem] leading-[1.5] text-[#4A1D33]"
+          >
+            {QUOTE_LINES.map((_, i) => (
+              <span key={i} className="block text-balance">
+                {renderHighlightedLine(visibleLines[i] || '')}
+              </span>
+            ))}
+          </p>
+        </blockquote>
       </div>
 
       {/* Polaroid Lightbox Viewer */}
@@ -217,12 +331,12 @@ export const About: React.FC = () => {
           aria-modal="true"
           aria-label={selectedPhoto.alt}
           onClick={() => setSelectedPhoto(null)}
-          className="fixed inset-0 z-50 bg-[#0F0C0D]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+          className="fixed inset-0 z-50 bg-[#230E18]/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
         >
           <button
             type="button"
             onClick={() => setSelectedPhoto(null)}
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 min-w-[44px] min-h-[44px] rounded-full bg-white/12 hover:bg-white/22 text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 min-w-[44px] min-h-[44px] rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border border-white/25 transition-colors cursor-pointer"
             aria-label="Close photograph viewer"
           >
             <X className="w-5 h-5" />
@@ -230,7 +344,7 @@ export const About: React.FC = () => {
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="polaroid-frame rounded-[3px] p-3.5 pb-12 sm:p-4 sm:pb-14 max-w-2xl w-auto cursor-default"
+            className="gallery-polaroid-frame rounded-[3px] p-3 pb-10 sm:p-4 sm:pb-12 max-w-2xl w-auto cursor-default"
           >
             <img
               src={selectedPhoto.src}

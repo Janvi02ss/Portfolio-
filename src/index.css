@@ -50,6 +50,18 @@
   .font-playfair {
     font-family: 'Playfair Display', Georgia, serif;
   }
+
+  .font-instrument-serif {
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+
+  .font-bricolage {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-fraunces {
+    font-family: 'Fraunces', Georgia, serif;
+  }
 }
 
 /* Polaroid instant-print frame — used exclusively for personal gallery photos */
@@ -151,6 +163,28 @@
 
 .dark .experience-grid-overlay {
   background-image: radial-gradient(rgba(227, 162, 177, 0.08) 1px, transparent 1px);
+}
+
+/* Very light pink dotted backdrop for "The moments that have made me." */
+.gallery-dotted-bg {
+  background-color: #FFF6F9;
+  background-image: radial-gradient(#F2C4D4 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+.gallery-polaroid-frame {
+  background-color: #FFFFFF;
+  border: 1px solid #F2D5DF;
+  box-shadow: 0 6px 18px -10px rgba(74, 29, 51, 0.14), 0 2px 6px -4px rgba(74, 29, 51, 0.08);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Translucent paper washi-tape strip for gallery polaroids */

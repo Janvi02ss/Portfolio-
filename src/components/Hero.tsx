@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import IndianTimeClock from './IndianTimeClock';
+import BrowserQuoteCard from './BrowserQuoteCard';
 
 const RESUME_URL = 'https://drive.google.com/drive/folders/1_SAtcgPR2ocQhWOhpc3EnT3EwAED3JGr?usp=sharing';
 
@@ -112,7 +113,12 @@ export const Hero: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Editorial Profile Portrait — Larger & Uncropped */}
           <div className="lg:col-span-5 lg:order-2 flex justify-center lg:justify-end">
-            <div className="hero-portrait-enter relative flex flex-col items-center">
+            <div className="hero-portrait-enter relative flex flex-col items-center w-full max-w-[26.5rem]">
+              {/* Small Browser-Window Quote Card directly above profile photo */}
+              <div className="w-full mb-5">
+                <BrowserQuoteCard />
+              </div>
+
               {/* Soft Ambient Blush Halo */}
               <div
                 aria-hidden="true"
@@ -154,13 +160,8 @@ export const Hero: React.FC = () => {
               <IndianTimeClock variant="hero" />
             </div>
 
-            <h1 className="hero-enter hero-delay-1 font-extralight text-[2.65rem] sm:text-[3.75rem] md:text-[4.5rem] lg:text-[4.75rem] xl:text-[5.5rem] leading-[1.04] tracking-[-0.03em] whitespace-nowrap select-none">
-              <span className="text-[#1E1A1B] dark:text-[#F6EFF1]">
-                Janvi
-              </span>{' '}
-              <span className="text-[#9F475C] dark:text-[#E3A2B1]">
-                Gupta
-              </span>
+            <h1 className="hero-enter hero-delay-1 font-extralight text-[2.65rem] sm:text-[3.75rem] md:text-[4.5rem] lg:text-[4.75rem] xl:text-[5.5rem] leading-[1.04] tracking-[-0.03em] whitespace-nowrap select-none text-black dark:text-[#F6EFF1]">
+              Janvi Gupta
             </h1>
 
             <p className="hero-enter hero-delay-2 mt-4 text-xs sm:text-[13px] font-medium tracking-[0.22em] uppercase text-[#5A4F52] dark:text-[#CFC3C7]">
