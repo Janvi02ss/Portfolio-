@@ -104,73 +104,100 @@ export const Hero: React.FC = () => {
       ref={heroRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative pt-28 sm:pt-32 md:pt-36 pb-20 md:pb-24 bg-[#FAF7F4] dark:bg-[#131011] border-b border-[#E8DCE0] dark:border-[#2E2528] transition-colors duration-300 overflow-x-clip"
+      className="relative hero-ambient-bg pt-28 sm:pt-32 md:pt-36 pb-20 md:pb-24 border-b border-[#E8DCE0] dark:border-[#2E2528] transition-colors duration-300 overflow-x-clip"
     >
       <div id="top" className="sr-only" aria-hidden="true" />
 
       <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
-          {/* Clean Circular Portrait (No Sticky Note, No Polaroid Frame) */}
-          <div className="lg:col-span-5 lg:order-2 flex justify-center lg:justify-end lg:pt-8">
-            <div
-              style={{
-                transform: `translate3d(${mousePos.x * 5}px, ${mousePos.y * 5}px, 0)`,
-                transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-              }}
-              className="flex flex-col items-center group"
-            >
-              <div className="w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full overflow-hidden ring-4 ring-[#F4E3E7] dark:ring-[#3A2B30] shadow-md bg-[#F6EFF1] dark:bg-[#1A1416]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Editorial Profile Portrait — Larger & Uncropped */}
+          <div className="lg:col-span-5 lg:order-2 flex justify-center lg:justify-end">
+            <div className="hero-portrait-enter relative flex flex-col items-center">
+              {/* Soft Ambient Blush Halo */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 rounded-[36px] bg-gradient-to-tr from-[#F2D5DD]/65 via-[#FAF0F2]/30 to-transparent dark:from-[#9F475C]/20 dark:via-transparent blur-xl -z-10"
+              />
+
+              <div
+                style={{
+                  transform: `translate3d(${mousePos.x * 6}px, ${mousePos.y * 6}px, 0)`,
+                  transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                }}
+                className="group relative w-64 sm:w-72 md:w-80 lg:w-[22.5rem] xl:w-[25rem] aspect-[3/4] rounded-[26px] overflow-hidden border border-white/80 dark:border-[#3D2E34] bg-[#F2E6EA] dark:bg-[#1E1719] shadow-[0_24px_55px_-24px_rgba(30,20,24,0.28)] dark:shadow-[0_28px_60px_-24px_rgba(0,0,0,0.65)]"
+              >
                 <img
                   src="/assets/profile.jpg"
                   alt="Portrait of Janvi Gupta, UI/UX and Experience Designer"
                   referrerPolicy="no-referrer"
                   loading="eager"
-                  className="w-full h-full object-cover rounded-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
 
               <div className="mt-4 inline-flex items-center gap-1.5 select-none">
-                <span className="font-poppins text-sm sm:text-base font-medium text-[#5A4F52] dark:text-[#CFC3C7]">
+                <span className="text-xs sm:text-sm font-normal tracking-wide text-[#6A5D61] dark:text-[#CFC3C7]">
                   This is Janvi
                 </span>
-                <span className="animate-wave text-base" role="img" aria-label="waving hand">
+                <span className="animate-wave text-sm" role="img" aria-label="waving hand">
                   👋
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Combined Introduction & Skills Column */}
+          {/* Monumental Light Typography & Personal Introduction */}
           <div className="lg:col-span-7 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left">
             <div className="hero-enter mb-6">
               <IndianTimeClock variant="hero" />
             </div>
 
-            <span className="hero-enter hero-delay-1 text-[11px] font-medium tracking-[0.26em] uppercase text-[#7A6B70] dark:text-[#A39499] mb-3.5">
-              INTRODUCTION
-            </span>
-
-            <h1 className="hero-enter hero-delay-2 font-poppins font-bold text-4xl sm:text-5xl md:text-[3.35rem] text-[#1E1A1B] dark:text-[#F6EFF1] leading-[1.12] tracking-tight text-balance">
-              Hello, I&apos;m{' '}
+            <h1 className="hero-enter hero-delay-1 font-extralight text-[2.65rem] sm:text-[3.75rem] md:text-[4.5rem] lg:text-[4.75rem] xl:text-[5.5rem] leading-[1.04] tracking-[-0.03em] whitespace-nowrap select-none">
+              <span className="text-[#1E1A1B] dark:text-[#F6EFF1]">
+                Janvi
+              </span>{' '}
               <span className="text-[#9F475C] dark:text-[#E3A2B1]">
-                Janvi Gupta.
+                Gupta
               </span>
             </h1>
 
-            <p className="hero-enter hero-delay-3 mt-4 text-base sm:text-lg font-medium text-[#5A4F52] dark:text-[#CFC3C7] tracking-tight">
+            <p className="hero-enter hero-delay-2 mt-4 text-xs sm:text-[13px] font-medium tracking-[0.22em] uppercase text-[#5A4F52] dark:text-[#CFC3C7]">
               UI/UX &amp; Experience Designer
             </p>
 
-            <p className="hero-enter hero-delay-4 mt-5 text-[15px] sm:text-base text-[#5A4F52] dark:text-[#CFC3C7] leading-[1.82] max-w-2xl">
-              I&apos;m an ambivert by choice, someone who enjoys both the quiet moments and the energy of new experiences. Since childhood, I dreamt of becoming a pilot, but today, I let my creativity take flight through design. I&apos;ve always been an active and curious child, constantly immersing myself in something new, whether it was playing sports, getting lost in books, or putting my thoughts into words in my journal.
-            </p>
+            <div className="hero-enter hero-delay-3 mt-7 text-[15px] sm:text-[16.5px] font-light text-[#4B4144] dark:text-[#D5C9CD] leading-[1.82] max-w-xl">
+              <p>
+                I&apos;m an ambivert by choice, someone who enjoys both the quiet moments and the energy of new experiences. Since childhood, I dreamt of becoming a pilot, but today, I let my creativity take flight through design. I&apos;ve always been an active and curious child, constantly immersing myself in something new, whether it was playing sports, getting lost in books, or putting my thoughts into words in my journal.
+              </p>
+            </div>
 
-            {/* Skills I have + Software Logos directly under Introduction paragraph */}
-            <div className="hero-enter hero-delay-4 mt-8 pt-7 border-t border-[#E8DCE0] dark:border-[#2E2528] w-full max-w-2xl">
-              <h2 className="font-poppins font-bold text-base sm:text-lg text-[#1E1A1B] dark:text-[#F6EFF1] tracking-tight">
+            {/* Primary & Secondary Actions */}
+            <div className="hero-enter hero-delay-4 mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <a
+                href="#projects"
+                className="group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-[6px] bg-[#9F475C] hover:bg-[#873A4D] dark:bg-[#A64F64] dark:hover:bg-[#B85B71] text-white text-sm font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F4] dark:focus-visible:ring-offset-[#131011]"
+              >
+                <span>Selected Work</span>
+                <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
+              </a>
+
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-[6px] border border-[#D8C5CB] dark:border-[#3D3035] hover:border-[#9F475C] dark:hover:border-[#E3A2B1] text-[#1E1A1B] dark:text-[#F6EFF1] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] text-sm font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C]"
+              >
+                <span>View Resume</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+
+            {/* Skills I have + Software Logos */}
+            <div className="hero-enter hero-delay-5 mt-10 pt-7 border-t border-[#E8DCE0] dark:border-[#2E2528] w-full max-w-xl">
+              <h2 className="font-poppins font-medium text-sm sm:text-[15px] text-[#1E1A1B] dark:text-[#F6EFF1] tracking-tight">
                 Skills I have
               </h2>
-              <p className="mt-1.5 text-sm text-[#5A4F52] dark:text-[#CFC3C7] leading-relaxed">
+              <p className="mt-1.5 text-[13.5px] text-[#5A4F52] dark:text-[#CFC3C7] leading-relaxed">
                 {CORE_SKILLS.join(' · ')}
               </p>
 
@@ -181,7 +208,7 @@ export const Hero: React.FC = () => {
                     className="flex flex-col items-center gap-1.5 min-w-[54px]"
                     title={name}
                   >
-                    <div className="w-11 h-11 rounded-lg bg-white dark:bg-[#1A1517] border border-[#E8DCE0] dark:border-[#33272B] flex items-center justify-center shadow-[0_1px_2px_rgba(30,26,27,0.04)]">
+                    <div className="w-11 h-11 rounded-lg bg-white dark:bg-[#1A1517] border border-[#E8DCE0] dark:border-[#33272B] flex items-center justify-center shadow-[0_1px_2px_rgba(30,26,27,0.04)] transition-transform duration-200 hover:-translate-y-0.5">
                       <Logo />
                     </div>
                     <span className="text-[11px] text-[#5A4F52] dark:text-[#CFC3C7] font-medium whitespace-nowrap">
@@ -190,26 +217,6 @@ export const Hero: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div className="hero-enter hero-delay-5 mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
-              <a
-                href="#projects"
-                className="group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-[#9F475C] hover:bg-[#873A4D] dark:bg-[#A64F64] dark:hover:bg-[#B85B71] text-white text-sm font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F4] dark:focus-visible:ring-offset-[#131011]"
-              >
-                <span>Selected Work</span>
-                <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
-              </a>
-
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group min-h-[44px] inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-lg border border-[#D8C5CB] dark:border-[#3D3035] hover:border-[#9F475C] dark:hover:border-[#E3A2B1] text-[#1E1A1B] dark:text-[#F6EFF1] hover:text-[#9F475C] dark:hover:text-[#E3A2B1] text-sm font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F475C]"
-              >
-                <span>View Resume</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
             </div>
           </div>
         </div>
