@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
       className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
         isScrolled
           ? 'bg-[#FAF7F4]/95 dark:bg-[#131011]/95 backdrop-blur-md border-b border-[#E8DCE0] dark:border-[#2E2528]'
-          : 'bg-[#fcf3f4]/90 dark:bg-[#140F12]/95 backdrop-blur-md border-b border-transparent'
+          : 'bg-[#FDFBFC]/90 dark:bg-[#140F12]/95 backdrop-blur-md border-b border-transparent'
       }`}
     >
       <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between md:justify-end gap-6">

@@ -446,7 +446,7 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                       href="/work/freelance-projects"
                       onClick={handleOpenFolder}
                       aria-label="Open Graphic Design Projects folder"
-                      className="lg:col-span-7 freelance-editorial-stage flex flex-col items-center justify-center p-8 sm:p-12 lg:p-14 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B1E41]"
+                      className="lg:col-span-7 freelance-editorial-stage flex flex-col items-center justify-center p-8 sm:p-12 lg:p-14 border-t lg:border-t-0 lg:border-l border-[#EFE5E8] dark:border-[#2E2528] group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B1E41]"
                     >
                       <div className="relative z-10 folder-stage w-full flex justify-center">
                         <div
@@ -475,10 +475,6 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                           />
                         </div>
                       </div>
-
-                      <span className="relative z-10 mt-6 inline-flex items-center gap-1.5 font-poppins text-sm font-medium text-[#8B1E41] dark:text-[#E88FA6] transition-transform duration-200 group-hover:translate-x-0.5">
-                        {freelance.hint}
-                      </span>
                     </a>
                   </div>
                 </article>

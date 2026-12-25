@@ -105,7 +105,7 @@ export const Hero: React.FC = () => {
       ref={heroRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative isolate bg-[#fcf3f4] dark:bg-[#140F12] pt-28 sm:pt-32 md:pt-36 pb-20 md:pb-24 border-b border-[#E8DCE0] dark:border-[#2E2528] transition-colors duration-300 overflow-x-clip"
+      className="relative isolate bg-[#FDFBFC] dark:bg-[#140F12] pt-28 sm:pt-32 md:pt-36 pb-20 md:pb-24 border-b border-[#E8DCE0] dark:border-[#2E2528] transition-colors duration-300 overflow-x-clip"
     >
       {/* Drifting soft radial-gradient backdrop */}
       <div
