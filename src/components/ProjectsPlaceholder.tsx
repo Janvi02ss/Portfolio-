@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
+import PhoneMockup from './PhoneMockup';
 import { FreelanceProject } from '../data/portfolioContent';
 
 const BEHANCE_URL = 'https://www.behance.net/janvigupta4';
@@ -10,6 +11,7 @@ interface ProjectsPlaceholderProps {
   freelance: FreelanceProject;
   onOpenFreelance: () => void;
   onOpenVyaapaarSaathi: () => void;
+  onOpenMIndicator: () => void;
 }
 
 export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
@@ -17,44 +19,57 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
   freelance,
   onOpenFreelance,
   onOpenVyaapaarSaathi,
+  onOpenMIndicator,
 }) => {
   const [isFolderOpening, setIsFolderOpening] = useState(false);
-  const [stackProgress, setStackProgress] = useState(0);
+  const [vsStackProgress, setVsStackProgress] = useState(0);
+  const [miStackProgress, setMiStackProgress] = useState(0);
 
-  const folderWrapRef = useRef<HTMLDivElement>(null);
   const vsWrapRef = useRef<HTMLDivElement>(null);
+  const miWrapRef = useRef<HTMLDivElement>(null);
+  const folderWrapRef = useRef<HTMLDivElement>(null);
   const openTimerRef = useRef<number | null>(null);
 
   const isVsVisible = projects.find((p) => p.id === 'vyaapaar-saathi')?.visible ?? true;
+  const isMiVisible = projects.find((p) => p.id === 'm-indicator')?.visible ?? true;
   const isFreelanceVisible =
     (projects.find((p) => p.id === 'freelance-projects')?.visible ?? true) && freelance.visible;
 
-  // Lightweight scroll-driven scale/dim for the pinned Vyaapaar Saathi card on desktop
+  // Lightweight scroll-driven scale/dim for pinned cards on desktop (untransformed sticky wrappers prevent scroll-back glitch)
   useEffect(() => {
-    if (!isVsVisible || !isFreelanceVisible) return;
-
     const mqDesktop = window.matchMedia('(min-width: 768px)');
     const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let rafId: number | null = null;
 
+    const calcProgress = (
+      pinnedEl: HTMLDivElement | null,
+      nextEl: HTMLDivElement | null,
+      stickyTop: number
+    ) => {
+      if (!pinnedEl || !nextEl) return 0;
+      const pinnedHeight = pinnedEl.offsetHeight;
+      const startY = stickyTop + pinnedHeight;
+      const endY = stickyTop + 40;
+      const nextTop = nextEl.getBoundingClientRect().top;
+      const raw = (startY - nextTop) / Math.max(1, startY - endY);
+      return Math.min(1, Math.max(0, raw));
+    };
+
     const updateProgress = () => {
       rafId = null;
       if (!mqDesktop.matches || mqReduce.matches) {
-        setStackProgress(0);
+        setVsStackProgress(0);
+        setMiStackProgress(0);
         return;
       }
-      const folderEl = folderWrapRef.current;
-      const vsEl = vsWrapRef.current;
-      if (!folderEl || !vsEl) return;
 
-      const stickyTop = 80; // matches md:top-20
-      const vsHeight = vsEl.offsetHeight; // untransformed height avoids scroll feedback loop
-      const startY = stickyTop + vsHeight;
-      const endY = stickyTop + 40;
-      const folderTop = folderEl.getBoundingClientRect().top;
-
-      const raw = (startY - folderTop) / Math.max(1, startY - endY);
-      setStackProgress(Math.min(1, Math.max(0, raw)));
+      const nextAfterVs = isMiVisible ? miWrapRef.current : folderWrapRef.current;
+      setVsStackProgress(isVsVisible ? calcProgress(vsWrapRef.current, nextAfterVs, 80) : 0);
+      setMiStackProgress(
+        isMiVisible && isFreelanceVisible
+          ? calcProgress(miWrapRef.current, folderWrapRef.current, 92)
+          : 0
+      );
     };
 
     const onScroll = () => {
@@ -76,7 +91,7 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
       mqDesktop.removeEventListener('change', onScroll);
       mqReduce.removeEventListener('change', onScroll);
     };
-  }, [isVsVisible, isFreelanceVisible]);
+  }, [isVsVisible, isMiVisible, isFreelanceVisible]);
 
   useEffect(() => {
     return () => {
@@ -87,7 +102,6 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
   }, []);
 
   const handleOpenFolder = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // Allow modified clicks (open in new tab/window) to behave natively
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
     }
@@ -115,8 +129,18 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
     onOpenVyaapaarSaathi();
   };
 
-  const vsScale = 1 - stackProgress * 0.04; // 1 -> 0.96
-  const vsOpacity = 1 - stackProgress * 0.15; // 1 -> 0.85
+  const handleOpenMIndicator = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onOpenMIndicator();
+  };
+
+  const vsScale = 1 - vsStackProgress * 0.04;
+  const vsOpacity = 1 - vsStackProgress * 0.14;
+  const miScale = 1 - miStackProgress * 0.04;
+  const miOpacity = 1 - miStackProgress * 0.14;
 
   return (
     <section
@@ -129,7 +153,7 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E8DCE0] dark:border-[#2E2528]">
             <div>
               <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#9F475C] dark:text-[#E3A2B1] mb-3">
-                Featured Case Study
+                Featured Case Studies
               </p>
               <h2 className="font-playfair font-semibold text-3xl sm:text-4xl md:text-[2.6rem] text-[#1E1A1B] dark:text-[#F6EFF1] tracking-tight">
                 Selected Work
@@ -150,12 +174,9 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
 
         {/* Stacked Project Cards */}
         <div className="mt-12 relative space-y-10 md:space-y-24">
-          {/* Card 1: Vyapaar Saathi — Horizontal Editorial Showcase Split */}
+          {/* Card 1: Vyaapaar Saathi — Horizontal Editorial Showcase Split */}
           {isVsVisible && (
-            <div
-              ref={vsWrapRef}
-              className="md:sticky md:top-20 z-10"
-            >
+            <div ref={vsWrapRef} className="md:sticky md:top-20 z-10">
               <article
                 className="rounded-xl bg-white dark:bg-[#191417] border border-[#E8DCE0] dark:border-[#34282C] overflow-hidden origin-top will-change-transform shadow-[0_18px_46px_-28px_rgba(30,18,22,0.22)] dark:shadow-[0_24px_56px_-24px_rgba(0,0,0,0.65)]"
                 style={{
@@ -167,7 +188,6 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                   {/* LEFT COLUMN: Clean Editorial Information Panel */}
                   <div className="lg:col-span-5 flex flex-col justify-between p-7 sm:p-9 lg:p-11 xl:p-12 bg-white dark:bg-[#181315]">
                     <div>
-                      {/* Top Index Number & App Icon */}
                       <div className="flex items-center justify-between gap-4 mb-7 sm:mb-9">
                         <span
                           aria-hidden="true"
@@ -186,7 +206,6 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                         />
                       </div>
 
-                      {/* Refined Regular/Medium Project Heading */}
                       <h3 className="font-poppins font-normal text-2xl sm:text-[1.95rem] lg:text-[2.1rem] text-[#1E1A1B] dark:text-[#F6EFF1] tracking-[-0.02em] leading-[1.18]">
                         Vyaapaar Saathi
                       </h3>
@@ -199,7 +218,6 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                         A digital platform designed to simplify financial and business record management for women entrepreneurs.
                       </p>
 
-                      {/* Structured Hairline Pointer Box */}
                       <ul className="mt-6 border border-[#E6D9DD] dark:border-[#35282D] rounded-[4px] px-5 py-4 space-y-2.5 text-[13.5px] sm:text-sm text-[#3E3538] dark:text-[#DDD2D6] leading-[1.55]">
                         <li className="flex items-start gap-2.5">
                           <span aria-hidden="true" className="mt-[0.55em] w-1 h-1 rounded-full bg-[#9F475C] dark:bg-[#E3A2B1] shrink-0" />
@@ -225,7 +243,6 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                       </ul>
                     </div>
 
-                    {/* Primary & Secondary Actions */}
                     <div className="mt-8 flex flex-wrap items-center gap-4">
                       <a
                         href="/work/vyaapaar-saathi"
@@ -248,39 +265,123 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                     </div>
                   </div>
 
-                  {/* RIGHT COLUMN: Textured Plum-Rose Showcase Stage + White Framed Mockup */}
-                  <div className="lg:col-span-7 vs-editorial-stage flex items-center justify-center p-6 sm:p-10 lg:p-12 xl:p-14">
-                    <a
-                      href="/work/vyaapaar-saathi"
-                      onClick={handleOpenVyaapaar}
-                      aria-label="Open full Vyaapaar Saathi case study"
-                      className="relative z-10 w-full block bg-white p-2.5 sm:p-3.5 rounded-[4px] shadow-[0_28px_60px_-18px_rgba(16,4,10,0.62)] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4DCE3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#3D1526] transition-transform duration-500 ease-out hover:-translate-y-1"
-                    >
-                      <div className="w-full overflow-hidden rounded-[2px] bg-[#FAF7F4]">
-                        <img
-                          src="/assets/case-study/vs-hero.jpg"
-                          alt="Vyaapaar Saathi — Woman entrepreneur working at her sewing machine"
-                          width={1487}
-                          height={699}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          className="w-full h-auto block object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    </a>
-                  </div>
+                  {/* RIGHT COLUMN: Full-Bleed Vyaapaar Saathi Smartphone Mockup (No Maroon Background) */}
+                  <a
+                    href="/work/vyaapaar-saathi"
+                    onClick={handleOpenVyaapaar}
+                    aria-label="Open full Vyaapaar Saathi case study"
+                    className="lg:col-span-7 relative block w-full aspect-[4/3] lg:aspect-auto lg:min-h-full overflow-hidden bg-[#FCF4F5] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B1E41]"
+                  >
+                    <img
+                      src="/assets/aistudio/Vyaapaar_Saathi_Smartphone_Mockup_7ea4a318.png"
+                      alt="Vyaapaar Saathi app displayed on a smartphone mockup"
+                      width={1448}
+                      height={1086}
+                      loading="lazy"
+                      className="w-full h-full block object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                    />
+                  </a>
                 </div>
               </article>
             </div>
           )}
 
-          {/* Card 2: Graphic Design Projects (#02) — Matching Horizontal Editorial Split */}
+          {/* Card 2: M-Indicator: AC Local Train Feature (#02) — Classroom Project */}
+          {isMiVisible && (
+            <div ref={miWrapRef} className="md:sticky md:top-[92px] z-20">
+              <article
+                className="rounded-xl bg-white dark:bg-[#191417] border border-[#E8DCE0] dark:border-[#34282C] overflow-hidden origin-top will-change-transform shadow-[0_18px_46px_-28px_rgba(18,24,44,0.26)] dark:shadow-[0_24px_56px_-24px_rgba(0,0,0,0.65)]"
+                style={{
+                  transform: `scale(${miScale.toFixed(4)})`,
+                  opacity: Number(miOpacity.toFixed(3)),
+                }}
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  {/* LEFT COLUMN: Clean Minimal Editorial Panel */}
+                  <div className="lg:col-span-5 flex flex-col justify-between p-7 sm:p-9 lg:p-11 xl:p-12 bg-white dark:bg-[#181315]">
+                    <div>
+                      <div className="flex items-center justify-between gap-4 mb-7 sm:mb-9">
+                        <span
+                          aria-hidden="true"
+                          className="font-extralight text-5xl sm:text-[3.5rem] leading-none tracking-[-0.04em] text-[#1E1A1B]/85 dark:text-[#F6EFF1]/85 tabular-nums select-none"
+                        >
+                          #02
+                        </span>
+                        <div className="flex items-center gap-1.5" aria-hidden="true">
+                          <span className="w-3 h-3 rounded-full bg-[#C4161C]" />
+                          <span className="w-3 h-3 rounded-full bg-[#1A4A99]" />
+                          <span className="w-3 h-3 rounded-full bg-[#F6EDC8] border border-[#D8CBA0]" />
+                        </div>
+                      </div>
+
+                      <h3 className="font-poppins font-normal text-2xl sm:text-[1.95rem] lg:text-[2.1rem] text-[#1E1A1B] dark:text-[#F6EFF1] tracking-[-0.02em] leading-[1.2]">
+                        M-Indicator: Enabling AC Local Train feature
+                      </h3>
+
+                      <p className="mt-4 text-[15px] text-[#5A4F52] dark:text-[#CFC3C7] leading-[1.7] max-w-md">
+                        Making AC local train timings and fares easier to find for Mumbai commuters.
+                      </p>
+
+                      {/* Structured Hairline Pointer Box matching Vyaapaar Saathi */}
+                      <ul className="mt-6 border border-[#E6D9DD] dark:border-[#35282D] rounded-[4px] px-5 py-4 space-y-2.5 text-[13.5px] sm:text-sm text-[#3E3538] dark:text-[#DDD2D6] leading-[1.55]">
+                        <li className="flex items-start gap-2.5">
+                          <span aria-hidden="true" className="mt-[0.55em] w-1 h-1 rounded-full bg-[#C4161C] shrink-0" />
+                          <span>
+                            <span className="font-medium text-[#1E1A1B] dark:text-[#F6EFF1]">Duration:</span>{' '}
+                            1 week
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-2.5">
+                          <span aria-hidden="true" className="mt-[0.55em] w-1 h-1 rounded-full bg-[#1A4A99] shrink-0" />
+                          <span>
+                            <span className="font-medium text-[#1E1A1B] dark:text-[#F6EFF1]">Applications Used:</span>{' '}
+                            Figma, Google Stitch, ChatGPT, Claude
+                          </span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="mt-8 flex flex-wrap items-center gap-4">
+                      <a
+                        href="/work/m-indicator"
+                        onClick={handleOpenMIndicator}
+                        className="group min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-[5px] bg-[#C4161C] hover:bg-[#A01217] text-white text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A4A99] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#181315]"
+                      >
+                        <span>View Project</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* RIGHT COLUMN: m-Indicator Blue/Crimson/Cream Stage + Opening Splash Phone Mockup (Card ONLY) */}
+                  <a
+                    href="/work/m-indicator"
+                    onClick={handleOpenMIndicator}
+                    aria-label="View M-Indicator AC Local Train Feature project"
+                    className="lg:col-span-7 mindicator-editorial-stage flex items-center justify-center p-8 sm:p-10 lg:p-12 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F6EDC8]"
+                  >
+                    <div className="relative z-10 w-[205px] sm:w-[225px] lg:w-[240px] transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.02]">
+                      <PhoneMockup
+                        src="/assets/aistudio/App_opening_c1019c8e.jpg"
+                        alt="m-Indicator app opening screen"
+                        width={1608}
+                        height={3496}
+                        aspectClass="aspect-[1608/3496]"
+                        loading="lazy"
+                      />
+                    </div>
+                  </a>
+                </div>
+              </article>
+            </div>
+          )}
+
+          {/* Card 3: Graphic Design Projects (#03) — Matching Horizontal Editorial Split */}
           {isFreelanceVisible && (
-            <div ref={folderWrapRef} className="relative z-20">
+            <div ref={folderWrapRef} className="relative z-30">
               <ScrollReveal direction="up" distance="sm">
                 <article className="rounded-xl bg-white dark:bg-[#191417] border border-[#E8DCE0] dark:border-[#34282C] overflow-hidden shadow-[0_18px_46px_-28px_rgba(30,18,22,0.22)] dark:shadow-[0_24px_56px_-24px_rgba(0,0,0,0.65)]">
                   <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                    {/* LEFT COLUMN: Clean Editorial Information Panel */}
                     <div className="lg:col-span-5 flex flex-col justify-between p-7 sm:p-9 lg:p-11 xl:p-12 bg-white dark:bg-[#181315]">
                       <div>
                         <div className="flex items-center justify-between gap-4 mb-7 sm:mb-9">
@@ -288,7 +389,7 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                             aria-hidden="true"
                             className="font-extralight text-5xl sm:text-[3.5rem] leading-none tracking-[-0.04em] text-[#1E1A1B]/85 dark:text-[#F6EFF1]/85 tabular-nums select-none"
                           >
-                            #02
+                            #03
                           </span>
                         </div>
 
@@ -304,7 +405,6 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                           A curated collection of client-based visual design work spanning print menus and social media stories.
                         </p>
 
-                        {/* Structured Hairline Pointer Box */}
                         <ul className="mt-6 border border-[#E6D9DD] dark:border-[#35282D] rounded-[4px] px-5 py-4 space-y-2.5 text-[13.5px] sm:text-sm text-[#3E3538] dark:text-[#DDD2D6] leading-[1.55]">
                           <li className="flex items-start gap-2.5">
                             <span aria-hidden="true" className="mt-[0.55em] w-1 h-1 rounded-full bg-[#9F475C] dark:bg-[#E3A2B1] shrink-0" />
@@ -342,7 +442,6 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                       </div>
                     </div>
 
-                    {/* RIGHT COLUMN: Textured Blush-Rose Stage Featuring the Maroon Folder */}
                     <a
                       href="/work/freelance-projects"
                       onClick={handleOpenFolder}
@@ -366,7 +465,6 @@ export const ProjectsPlaceholder: React.FC<ProjectsPlaceholderProps> = ({
                             className="w-full h-auto block select-none drop-shadow-[0_26px_38px_rgba(68,18,36,0.22)] dark:drop-shadow-[0_28px_46px_rgba(0,0,0,0.55)]"
                           />
 
-                          {/* Subtle paper sheet peek behind folder front during hover/open */}
                           <span
                             aria-hidden="true"
                             className={`pointer-events-none absolute left-[16%] right-[16%] top-[20%] h-8 rounded-t-md bg-[#FAF7F4] border border-[#E4D5DA] transition-transform duration-500 ease-out -z-10 ${

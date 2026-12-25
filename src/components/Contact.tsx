@@ -33,7 +33,7 @@ export const Contact: React.FC = () => {
               — I&apos;d love to hear from you!
             </h2>
             <p className="text-sm sm:text-base text-[#CFC3C7] mt-5">
-              Always up for good conversations, collaborations &amp; new ideas.
+              Always up for good conversations, coffee &amp; new ideas.
             </p>
           </ScrollReveal>
 

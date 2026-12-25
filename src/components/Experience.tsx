@@ -20,7 +20,7 @@ export const Experience: React.FC<ExperienceProps> = ({ experiences }) => {
 
       <div className="relative z-10 w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <ScrollReveal direction="up" distance="sm">
-          <div className="pb-9 border-b border-[#E8DCE0] dark:border-[#2E2528] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="pb-9 border-b border-[#E8DCE0] dark:border-[#2E2528]">
             <div>
               <p className="font-poppins text-[11px] font-medium tracking-[0.24em] uppercase text-[#9F475C] dark:text-[#E3A2B1] mb-3">
                 Career
@@ -29,10 +29,6 @@ export const Experience: React.FC<ExperienceProps> = ({ experiences }) => {
                 Experience
               </h2>
             </div>
-
-            <p className="text-sm font-normal text-[#6A5D61] dark:text-[#B8A8AE] max-w-sm">
-              Roles and collaborations shaping my visual craft and design thinking.
-            </p>
           </div>
         </ScrollReveal>
 

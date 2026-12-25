@@ -115,7 +115,6 @@ const QUOTE_LINES = [
   'some memories become stories,',
   'and some stories become a part of who we are.',
 ];
-const FULL_QUOTE = QUOTE_LINES.join('\n');
 const FULL_QUOTE_SR = QUOTE_LINES.join(' ');
 const HIGHLIGHT_TERMS = ['memories', 'stories', 'who we are'];
 
@@ -140,17 +139,14 @@ function renderHighlightedLine(text: string): React.ReactNode {
 export const About: React.FC = () => {
   const [selectedPhoto, setSelectedPhoto] = useState<MemoryPhoto | null>(null);
   const [isTouching, setIsTouching] = useState(false);
-  const [typedCount, setTypedCount] = useState(() => {
+  const [quoteVisible, setQuoteVisible] = useState(() => {
     if (typeof window !== 'undefined' && window.matchMedia) {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? FULL_QUOTE.length
-        : 0;
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
-    return 0;
+    return false;
   });
 
   const quoteRef = useRef<HTMLDivElement>(null);
-  const hasPlayedRef = useRef(false);
 
   useEffect(() => {
     if (!selectedPhoto) return;
@@ -161,53 +157,25 @@ export const About: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedPhoto]);
 
-  // One-time typing animation (~50ms per character) triggered when quote scrolls into view
+  // One-time gentle line-by-line reveal when quote scrolls into view
   useEffect(() => {
-    const mq =
-      typeof window !== 'undefined' && window.matchMedia
-        ? window.matchMedia('(prefers-reduced-motion: reduce)')
-        : null;
-
-    if (mq?.matches) {
-      hasPlayedRef.current = true;
-      setTypedCount(FULL_QUOTE.length);
-      return;
-    }
-
+    if (quoteVisible) return;
     const el = quoteRef.current;
-    if (!el || hasPlayedRef.current) return;
+    if (!el) return;
 
-    let timer: number | null = null;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting) && !hasPlayedRef.current) {
-          hasPlayedRef.current = true;
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setQuoteVisible(true);
           observer.disconnect();
-
-          let count = 0;
-          timer = window.setInterval(() => {
-            count += 1;
-            setTypedCount(count);
-            if (count >= FULL_QUOTE.length && timer !== null) {
-              window.clearInterval(timer);
-              timer = null;
-            }
-          }, 50);
         }
       },
       { threshold: 0.25 }
     );
 
     observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-      if (timer !== null) window.clearInterval(timer);
-    };
-  }, []);
-
-  const visibleQuote = FULL_QUOTE.slice(0, typedCount);
-  const visibleLines = visibleQuote.split('\n');
+    return () => observer.disconnect();
+  }, [quoteVisible]);
 
   return (
     <section
@@ -290,34 +258,27 @@ export const About: React.FC = () => {
         </div>
       </div>
 
-      {/* Three-Line Typed Quote (Reserved Space Prevents Layout Shift) */}
+      {/* Clean Three-Line Quote — No Box, No Lines, No Italics */}
       <div
         ref={quoteRef}
-        className="max-w-3xl mx-auto px-5 sm:px-8 mt-6 text-center"
+        className="max-w-3xl mx-auto px-5 sm:px-8 mt-7 text-center"
       >
         <blockquote className="relative">
           <span className="sr-only">{FULL_QUOTE_SR}</span>
 
-          {/* Invisible sizing ghost reserves exact 3-line height so nothing shifts */}
           <p
             aria-hidden="true"
-            className="invisible pointer-events-none select-none font-fraunces font-light not-italic text-lg sm:text-xl md:text-[1.45rem] leading-[1.5] text-[#4A1D33]"
+            className="font-fraunces font-light not-italic text-[1.08rem] sm:text-lg md:text-[1.28rem] leading-[1.58] text-[#4A1D33]"
           >
             {QUOTE_LINES.map((line, i) => (
-              <span key={i} className="block text-balance">
-                {line}
-              </span>
-            ))}
-          </p>
-
-          {/* Animated visual typed quote */}
-          <p
-            aria-hidden="true"
-            className="absolute inset-0 font-fraunces font-light not-italic text-lg sm:text-xl md:text-[1.45rem] leading-[1.5] text-[#4A1D33]"
-          >
-            {QUOTE_LINES.map((_, i) => (
-              <span key={i} className="block text-balance">
-                {renderHighlightedLine(visibleLines[i] || '')}
+              <span
+                key={i}
+                style={{ transitionDelay: `${i * 150}ms` }}
+                className={`block text-balance transition-all duration-700 ease-out motion-reduce:transition-none ${
+                  quoteVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2.5'
+                }`}
+              >
+                {renderHighlightedLine(line)}
               </span>
             ))}
           </p>

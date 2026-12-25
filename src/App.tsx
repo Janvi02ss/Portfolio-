@@ -6,6 +6,7 @@ import About from './components/About';
 import ProjectsPlaceholder from './components/ProjectsPlaceholder';
 import FreelanceProjectsPage from './components/FreelanceProjectsPage';
 import VyaapaarSaathiModal from './components/VyaapaarSaathiModal';
+import MIndicatorPage from './components/MIndicatorPage';
 import Experience from './components/Experience';
 import EducationAchievements from './components/EducationAchievements';
 import Contact from './components/Contact';
@@ -13,6 +14,7 @@ import Footer from './components/Footer';
 
 const FREELANCE_ROUTE = '/work/freelance-projects';
 const VYAAPAAR_ROUTE = '/work/vyaapaar-saathi';
+const MINDICATOR_ROUTE = '/work/m-indicator';
 
 function normalizePath(pathname: string): string {
   return pathname.length > 1 && pathname.endsWith('/')
@@ -72,6 +74,13 @@ export function App() {
     setRoute(VYAAPAAR_ROUTE);
   }, []);
 
+  const openMIndicatorRoute = useCallback(() => {
+    if (typeof window !== 'undefined' && normalizePath(window.location.pathname) !== MINDICATOR_ROUTE) {
+      window.history.pushState({}, '', MINDICATOR_ROUTE);
+    }
+    setRoute(MINDICATOR_ROUTE);
+  }, []);
+
   const backToWork = useCallback(() => {
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', '/#projects');
@@ -90,6 +99,16 @@ export function App() {
   if (route === VYAAPAAR_ROUTE) {
     return (
       <VyaapaarSaathiModal
+        onBack={backToWork}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
+  }
+
+  if (route === MINDICATOR_ROUTE) {
+    return (
+      <MIndicatorPage
         onBack={backToWork}
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -119,12 +138,13 @@ export function App() {
         {/* 2. Personal Gallery (iPhone Photos Album Style) */}
         <About />
 
-        {/* 3. Selected Work (Vyaapaar Saathi + Stacked Freelance Projects Folder Card) */}
+        {/* 3. Selected Work (Vyaapaar Saathi + M-Indicator + Graphic Design Projects) */}
         <ProjectsPlaceholder
           projects={data.projects}
           freelance={data.freelance}
           onOpenFreelance={openFreelanceRoute}
           onOpenVyaapaarSaathi={openVyaapaarRoute}
+          onOpenMIndicator={openMIndicatorRoute}
         />
 
         {/* 4. Experience (with locations) */}

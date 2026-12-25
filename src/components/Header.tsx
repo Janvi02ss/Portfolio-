@@ -114,6 +114,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
 
         {/* Mobile Right Actions */}
         <div className="flex md:hidden items-center gap-2">
+
           <a
             href={RESUME_URL}
             target="_blank"

@@ -211,7 +211,7 @@ export const Hero: React.FC = () => {
 
             {/* Skills I have + Software Logos */}
             <div className="hero-enter hero-delay-5 mt-10 pt-7 border-t border-[#E8DCE0] dark:border-[#2E2528] w-full max-w-xl">
-              <h2 className="font-poppins font-medium text-sm sm:text-[15px] text-[#1E1A1B] dark:text-[#F6EFF1] tracking-tight">
+              <h2 className="font-dm-serif font-normal text-xl sm:text-[1.4rem] text-[#1E1A1B] dark:text-[#F6EFF1] tracking-normal leading-snug">
                 Skills I have
               </h2>
               <p className="mt-1.5 text-[13.5px] text-[#5A4F52] dark:text-[#CFC3C7] leading-relaxed">

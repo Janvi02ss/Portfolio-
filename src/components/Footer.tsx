@@ -13,7 +13,11 @@ export const Footer: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
           <span className="text-[#FAF7F4] font-medium">Janvi Gupta</span>
           <span className="text-[#524248]" aria-hidden="true">·</span>
-          <span>© 2026</span>
+          <span>Copyright © 2026</span>
+          <span className="text-[#524248]" aria-hidden="true">·</span>
+          <span className="text-[#E0C7D0]">
+            Made with love &lt;3 — has my heart &amp; soul into it
+          </span>
           <span className="text-[#524248]" aria-hidden="true">·</span>
           <IndianTimeClock variant="footer" />
         </div>

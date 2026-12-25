@@ -74,6 +74,14 @@
   .font-lora {
     font-family: 'Lora', Georgia, serif;
   }
+
+  .font-hindi {
+    font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+  }
+
+  .font-inter-spec {
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  }
 }
 
 /* Polaroid instant-print frame — used exclusively for personal gallery photos */
@@ -106,6 +114,25 @@
   opacity: 0.22;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+/* Textured m-Indicator blue, crimson & cream stage for Card #02 */
+.mindicator-editorial-stage {
+  position: relative;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(246, 237, 200, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(196, 22, 28, 0.36) 0%, rgba(196, 22, 28, 0.08) 42%, transparent 66%),
+    linear-gradient(135deg, #102B5C 0%, #1A4A99 54%, #12336E 100%);
+}
+
+.mindicator-editorial-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='nm'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23nm)' opacity='0.85'/%3E%3C/svg%3E");
 }
 
 /* Subtle luminous blush wash for the About / Introduction section */
@@ -349,6 +376,25 @@
   animation-play-state: paused;
 }
 
+/* Smooth moving collage track for Freelance Projects showcase */
+@keyframes collageMarquee {
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-collage-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: collageMarquee 36s linear infinite;
+}
+
+.collage-track-wrap:hover .animate-collage-marquee,
+.collage-track-wrap:focus-within .animate-collage-marquee {
+  animation-play-state: paused;
+}
+
 /* Subtle Hero Entrance */
 @keyframes heroFadeUp {
   0% {
@@ -399,15 +445,60 @@
   transform: rotateX(-18deg) translateY(-6px) scale(1.03);
 }
 
+/* Gentle sheen sweep across the framed gallery quote card */
+@keyframes quoteCardSheen {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  20% { opacity: 0.65; }
+  55% { transform: translateX(180%) skewX(-18deg); opacity: 0; }
+  100% { transform: translateX(180%) skewX(-18deg); opacity: 0; }
+}
+
+.quote-card-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 198, 214, 0.28) 50%,
+    transparent 100%
+  );
+  animation: quoteCardSheen 6.5s ease-in-out infinite;
+}
+
+/* Soft iOS-style ambient blurred orb drift for M-Indicator page */
+@keyframes miOrbFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(4vw, 5vh, 0) scale(1.1); }
+}
+
+@keyframes miOrbFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-5vw, -4vh, 0) scale(1.12); }
+}
+
+.mi-orb-a {
+  animation: miOrbFloatA 16s ease-in-out infinite alternate;
+}
+
+.mi-orb-b {
+  animation: miOrbFloatB 20s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-wave,
   .animate-slide-left,
+  .animate-collage-marquee,
   .hero-enter,
   .hero-portrait-enter,
-  .about-blob {
+  .about-blob,
+  .quote-card-sheen,
+  .mi-orb-a,
+  .mi-orb-b {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .quote-card-sheen {
+    opacity: 0 !important;
   }
 
   .folder-opening {

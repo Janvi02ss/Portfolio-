@@ -145,6 +145,7 @@ export const initialPortfolioData: PortfolioData = {
   },
   projects: [
     { id: "vyaapaar-saathi", visible: true },
+    { id: "m-indicator", visible: true },
     { id: "freelance-projects", visible: true }
   ],
   freelance: {
