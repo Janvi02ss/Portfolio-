@@ -271,21 +271,21 @@ export const MIndicatorPage: React.FC<MIndicatorPageProps> = ({
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#F1F4FA] dark:bg-[#0E0D14] text-[#181920] dark:text-[#F6EFF1] transition-colors duration-300 overflow-x-clip">
-      {/* iOS-inspired layered frosted ambient backdrop — cohesive in both light & dark mode */}
+    <div className="relative min-h-screen flex flex-col bg-[#FAF8F6] dark:bg-[#0D0F16] text-[#181920] dark:text-[#F6EFF1] transition-colors duration-300 overflow-x-clip">
+      {/* Refined architectural editorial backdrop — cohesive in both light & dark modes */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        {/* Base luminous mesh tint */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(26,74,153,0.16),_transparent_56%),radial-gradient(ellipse_at_bottom_right,_rgba(196,22,28,0.14),_transparent_54%)] dark:bg-[radial-gradient(ellipse_at_top_left,_rgba(26,74,153,0.28),_transparent_58%),radial-gradient(ellipse_at_bottom_right,_rgba(196,22,28,0.22),_transparent_56%)]" />
+        {/* Whisper-fine dot grid for structured spatial rhythm */}
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(26,74,153,0.09)_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(155,189,242,0.065)_1px,transparent_1px)] [background-size:28px_28px] opacity-80" />
 
-        {/* Soft drifting color depth orbs seen behind frosted glass */}
-        <div className="mi-orb-a absolute -top-24 -left-24 w-[44rem] h-[44rem] rounded-full bg-[#6A9BE8]/35 dark:bg-[#1A4A99]/32 blur-[110px]" />
-        <div className="mi-orb-b absolute top-[18%] -right-28 w-[40rem] h-[40rem] rounded-full bg-[#E88A8E]/30 dark:bg-[#C4161C]/24 blur-[120px]" />
-        <div className="mi-orb-a absolute top-[50%] left-[8%] w-[46rem] h-[36rem] rounded-full bg-[#F6EDC8]/70 dark:bg-[#F6EDC8]/09 blur-[110px]" />
-        <div className="mi-orb-b absolute bottom-[-10%] right-[12%] w-[42rem] h-[42rem] rounded-full bg-[#7EA7EC]/30 dark:bg-[#1A4A99]/26 blur-[120px]" />
+        {/* Subtle layered radial gradients tuned to M-Indicator's blue / cream / crimson palette */}
+        <div className="mi-orb-a absolute -top-28 -left-24 w-[42rem] h-[42rem] rounded-full bg-[#1A4A99]/[0.11] dark:bg-[#1A4A99]/[0.26] blur-[120px]" />
+        <div className="mi-orb-b absolute top-[18%] -right-28 w-[38rem] h-[38rem] rounded-full bg-[#C4161C]/[0.075] dark:bg-[#C4161C]/[0.18] blur-[130px]" />
+        <div className="mi-orb-a absolute top-[52%] left-[14%] w-[44rem] h-[34rem] rounded-full bg-[#F6EDC8]/[0.52] dark:bg-[#F6EDC8]/[0.055] blur-[115px]" />
+        <div className="mi-orb-b absolute -bottom-24 right-[10%] w-[40rem] h-[40rem] rounded-full bg-[#1A4A99]/[0.09] dark:bg-[#1A4A99]/[0.22] blur-[125px]" />
       </div>
 
-      {/* Top Bar — iOS translucent frosted header */}
-      <header className="sticky top-0 z-40 bg-white/62 dark:bg-[#100F17]/68 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/75 dark:border-white/10 shadow-[0_1px_20px_-10px_rgba(26,74,153,0.16)]">
+      {/* Top Bar — clean frosted header matching the page backdrop */}
+      <header className="sticky top-0 z-40 bg-[#FAF8F6]/78 dark:bg-[#0D0F16]/78 backdrop-blur-2xl backdrop-saturate-150 border-b border-[#E4E0DC]/80 dark:border-white/10">
         <div className="w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between gap-4">
           <a
             href="/#projects"
@@ -433,12 +433,9 @@ export const MIndicatorPage: React.FC<MIndicatorPageProps> = ({
           <h2 className="text-xs sm:text-[13px] font-semibold tracking-[0.22em] uppercase text-[#C4161C] dark:text-[#F28A8E] mb-3.5 px-1">
             03 · Problem Statement
           </h2>
-          <div className="rounded-3xl bg-[#1A4A99]/95 dark:bg-[#1A4A99]/88 backdrop-blur-2xl border border-white/20 text-white p-7 sm:p-11 shadow-[0_24px_56px_-26px_rgba(26,74,153,0.62)]">
-            <p className="font-playfair italic text-xl sm:text-2xl lg:text-[1.68rem] leading-[1.58]">
+          <div className="rounded-3xl bg-gradient-to-br from-[#1A4A99] via-[#153F85] to-[#102E63] border border-white/15 text-white p-7 sm:p-11 shadow-[0_24px_56px_-26px_rgba(26,74,153,0.55)]">
+            <p className="font-bricolage font-normal not-italic text-xl sm:text-2xl lg:text-[1.6rem] leading-[1.58] tracking-[-0.01em] text-white/95">
               “New and occasional commuters cannot easily find AC local train timings and fares on M-Indicator, which causes confusion.”
-            </p>
-            <p className="mt-4 pt-4 border-t border-white/22 font-hindi text-base sm:text-lg text-[#F6EDC8] leading-[1.75]">
-              नए और कभी-कभार सफ़र करने वाले यात्रियों को M-Indicator पर एसी लोकल का समय और किराया आसानी से नहीं मिलता, जिससे उलझन होती है।
             </p>
           </div>
         </section>
