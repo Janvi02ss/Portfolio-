@@ -135,10 +135,7 @@ export function App() {
         {/* 1. Combined Introduction & Skills */}
         <Hero />
 
-        {/* 2. Personal Gallery (iPhone Photos Album Style) */}
-        <About />
-
-        {/* 3. Selected Work (Vyaapaar Saathi + M-Indicator + Graphic Design Projects) */}
+        {/* 2. Selected Work (Vyaapaar Saathi + M-Indicator + Graphic Design Projects) */}
         <ProjectsPlaceholder
           projects={data.projects}
           freelance={data.freelance}
@@ -146,6 +143,9 @@ export function App() {
           onOpenVyaapaarSaathi={openVyaapaarRoute}
           onOpenMIndicator={openMIndicatorRoute}
         />
+
+        {/* 3. Personal Gallery (The moments that have made me.) */}
+        <About />
 
         {/* 4. Experience (with locations) */}
         <Experience experiences={data.experience} />

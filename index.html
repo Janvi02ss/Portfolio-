@@ -38,10 +38,6 @@
         <span id="jg-nm">Janvi Gupta's portfolio</span>
         <svg id="jg-cur" width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l6 16 3-7 7-3z" fill="#9b2c5a" stroke="#fff"/></svg>
       </div>
-      <div id="jg-load" style="opacity:0;transition:opacity .5s;display:flex;flex-direction:column;align-items:center">
-        <div style="width:180px;height:6px;border-radius:6px;background:#fff;margin:40px 0 8px;overflow:hidden"><div id="jg-fl" style="height:6px;width:0;background:#9b2c5a"></div></div>
-        <div style="font-size:13px">loading <span id="jg-pc">0</span>%</div>
-      </div>
     </div>
     <script>
       (function(){
@@ -49,15 +45,12 @@
             ld=$('jg-ld'),
             nm=$('jg-nm'),
             cur=$('jg-cur'),
-            load=$('jg-load'),
-            fl=$('jg-fl'),
-            pc=$('jg-pc'),
             root=document.documentElement,
             old=root.style.overflow;
-        if(!ld||!nm||!cur||!load||!fl||!pc)return;
+        if(!ld||!nm||!cur)return;
         root.style.overflow='hidden';
 
-        var REVEAL_MS=2500,LOAD_MS=7500,s=null,started=false,loadShown=false;
+        var REVEAL_MS=2500,HOLD_MS=450,s=null,started=false;
 
         function ease(x){
           return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
@@ -76,19 +69,9 @@
           var w=nm.offsetWidth;
           cur.style.transform='translate3d('+(revEased*(w+2)).toFixed(2)+'px,0,0)';
 
-          var p=0;
-          if(e>=REVEAL_MS){
-            if(!loadShown){loadShown=true;load.style.opacity='1'}
-            p=Math.max(0,Math.min((e-REVEAL_MS)/LOAD_MS,1));
-          }
-          fl.style.width=(p*100).toFixed(2)+'%';
-          pc.textContent=Math.floor(p*100);
-
-          if(p<1){
+          if(e<REVEAL_MS+HOLD_MS){
             requestAnimationFrame(tick);
           }else{
-            fl.style.width='100%';
-            pc.textContent='100';
             ld.style.opacity='0';
             setTimeout(function(){ld.remove();root.style.overflow=old},350);
           }
