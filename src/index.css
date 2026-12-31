@@ -278,6 +278,19 @@
   background-size: 22px 22px;
 }
 
+/* Minimal dotted backdrop matching portfolio palette for Mentor Feedback */
+.feedback-dotted-bg {
+  background-color: #FAF7F4;
+  background-image: radial-gradient(rgba(159, 71, 92, 0.14) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+}
+
+.dark .feedback-dotted-bg {
+  background-color: #131011;
+  background-image: radial-gradient(rgba(227, 162, 177, 0.085) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+}
+
 .gallery-polaroid-frame {
   background-color: #FFFFFF;
   border: 1px solid #F2D5DF;

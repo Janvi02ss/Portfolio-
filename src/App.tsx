@@ -9,6 +9,7 @@ import VyaapaarSaathiModal from './components/VyaapaarSaathiModal';
 import MIndicatorPage from './components/MIndicatorPage';
 import Experience from './components/Experience';
 import EducationAchievements from './components/EducationAchievements';
+import MentorFeedback from './components/MentorFeedback';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -153,7 +154,10 @@ export function App() {
         {/* 5. Education (Leadership removed) */}
         <EducationAchievements education={data.education} />
 
-        {/* 6. Contact */}
+        {/* 6. Mentor Feedback (scrolls continuously above Contact, no nav link) */}
+        <MentorFeedback />
+
+        {/* 7. Contact */}
         <Contact />
       </main>
 
